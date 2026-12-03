@@ -1,0 +1,42 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do I need Making Tax Digital? Free MTD start date checker | Tally Quarter</title><meta name="description" content="Type in your self-employment and property turnover to see when Making Tax Digital for Income Tax applies to you: April 2026, 2027 or 2028. Free, no sign-up.">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="in"><a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34"><span>Tally Quarter<small>Simple MTD records for sole traders and landlords</small></span></a>
+<nav><a href="./#what">The tracker</a><a href="bank-statement-to-mtd.html">Free bank tool</a><a href="do-i-need-mtd.html">Do I need MTD?</a><a href="spreadsheets-and-bridging-software.html">Spreadsheets + MTD</a><a href="about.html">About</a></nav></div></header>
+<main>
+<p class="eyebrow">Free checker</p>
+<h1>Do I need Making Tax Digital for Income Tax?</h1>
+<p>HMRC looks at your <b>qualifying income</b>: your self-employment turnover plus your UK and foreign property income, <b>before expenses</b>. Wages from a job, pensions, dividends and savings interest don't count. It uses the figures from your tax return two years before each start date.</p>
+<div class="card">
+<p><label>2024-25 tax return: self-employment turnover (£)<br><input id="se24" inputmode="decimal" placeholder="0"></label></p>
+<p><label>2024-25 tax return: property income before expenses (£)<br><input id="pr24" inputmode="decimal" placeholder="0"></label></p>
+<p><label>2025-26 tax return: self-employment turnover (£)<br><input id="se25" inputmode="decimal" placeholder="0"></label></p>
+<p><label>2025-26 tax return: property income before expenses (£)<br><input id="pr25" inputmode="decimal" placeholder="0"></label></p>
+<p><label>2026-27 (estimate if not filed): self-employment turnover (£)<br><input id="se26" inputmode="decimal" placeholder="0"></label></p>
+<p><label>2026-27 (estimate if not filed): property income before expenses (£)<br><input id="pr26" inputmode="decimal" placeholder="0"></label></p>
+<p><button class="btn" id="go" type="button">Check my start date</button></p>
+<p id="out" aria-live="polite"></p>
+</div>
+<h2>The rules this checker uses</h2>
+<table><tr><th>You must start</th><th>If qualifying income was over</th><th>On the return for</th></tr>
+<tr><td>6 April 2026</td><td>£50,000</td><td>2024-25</td></tr>
+<tr><td>6 April 2027</td><td>£30,000</td><td>2025-26</td></tr>
+<tr><td>6 April 2028</td><td>£20,000</td><td>2026-27</td></tr></table>
+<p>Some people are exempt or can apply for an exemption (for example if it isn't reasonably practical for you to use digital tools). This page is a quick guide, not tax advice: confirm with HMRC's own tool, <a href="https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax">Find out if and when you need to use Making Tax Digital for Income Tax</a>. Rules checked on gov.uk in December 2026.</p>
+<h2>In scope? Keep your records in a spreadsheet</h2>
+<p>You need digital records and a quarterly update to HMRC. If you'd rather not pay monthly for accounting software, a spreadsheet plus HMRC-recognised bridging software is allowed. <a href="./">The Tally Quarter tracker</a> sorts your income and costs into HMRC categories and quarters for you (£7 one-off, free sample available). See also <a href="mtd-deadlines-2027-28.html">the 2027-28 quarterly deadlines</a>.</p>
+
+</main><footer class="site"><div class="in">
+<p><b>Tally Quarter</b> · Spreadsheet tools for Making Tax Digital for Income Tax. <a href="about.html">About, contact, refunds and privacy</a> · <a href="mtd-deadlines-2026-27.html">2026-27 deadlines</a> · <a href="mtd-deadlines-2027-28.html">2027-28 deadlines</a> · <a href="bank-statement-to-mtd.html">Bank statement tool</a> · <a href="do-i-need-mtd.html">MTD checker</a></p>
+<p>Payments and downloads are handled securely by Gumroad. Tally Quarter is not affiliated with HMRC, and nothing on this site is tax advice. Rules checked against GOV.UK in December 2026.</p>
+</div></footer><script>
+function v(id){var x=parseFloat((document.getElementById(id).value||'0').replace(/[£,\s]/g,''));return isNaN(x)?0:x;}
+function f(n){return '£'+n.toLocaleString('en-GB',{maximumFractionDigits:0});}
+document.getElementById('go').onclick=function(){
+ var a=v('se24')+v('pr24'),b=v('se25')+v('pr25'),c=v('se26')+v('pr26'),m;
+ if(a>50000)m='Your 2024-25 qualifying income was '+f(a)+', over £50,000, so you should already be using MTD from <b>6 April 2026</b>.';
+ else if(b>30000)m='Your 2025-26 qualifying income was '+f(b)+', over £30,000, so you start on <b>6 April 2027</b>. Sign up before then, and your first quarterly update is due by 7 August 2027.';
+ else if(c>20000)m='Your 2026-27 qualifying income is '+f(c)+', over £20,000, so you start on <b>6 April 2028</b>.';
+ else m='Based on these figures you are not required to join by April 2028 (qualifying income at or under the threshold each year). You can still join voluntarily.';
+ document.getElementById('out').innerHTML=m;};
+</script></body></html>

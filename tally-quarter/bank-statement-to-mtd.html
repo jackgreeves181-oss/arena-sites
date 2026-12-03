@@ -1,0 +1,132 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free bank statement to MTD quarterly totals tool | Tally Quarter</title><meta name="description" content="Upload your business bank CSV and get Making Tax Digital quarterly totals by HMRC category. Free, no sign-up, your data never leaves your browser.">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="in"><a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34"><span>Tally Quarter<small>Simple MTD records for sole traders and landlords</small></span></a>
+<nav><a href="./#what">The tracker</a><a href="bank-statement-to-mtd.html">Free bank tool</a><a href="do-i-need-mtd.html">Do I need MTD?</a><a href="spreadsheets-and-bridging-software.html">Spreadsheets + MTD</a><a href="about.html">About</a></nav></div></header>
+<main>
+<p class="eyebrow">Free tool</p>
+<h1>Bank statement to MTD quarterly totals</h1>
+<p class="lead">Upload the CSV export from your business bank account. The tool suggests an HMRC category for every line, you check and change them, and it adds up each category per quarter: the figures your Making Tax Digital quarterly update needs.</p>
+<p class="note"><b>Your bank data never leaves your device.</b> The file is read by your own browser; nothing is uploaded, stored or sent anywhere. No sign-up.</p>
+
+<div class="card">
+<p><label><b>1. Your bank CSV</b><br><input type="file" id="file" accept=".csv,text/csv"></label></p>
+<p class="muted" style="margin:.2em 0">Most UK banks offer "Export" or "Download statement" as CSV (Starling, Monzo, Tide, Barclays, HSBC, Lloyds, NatWest and others). No file to hand? <button type="button" class="linkbtn" id="demo">Try it with example data</button>.</p>
+<p><label><b>Tax year</b><br><select id="ty"></select></label></p>
+<div id="map" hidden>
+<p><b>2. Check the columns</b> (we guessed; change them if they're wrong)</p>
+<div class="maps">
+<label>Date<br><select id="cDate"></select></label>
+<label>Description<br><select id="cDesc"></select></label>
+<label>Amount (+ in, - out)<br><select id="cAmt"></select></label>
+<label>or Paid in<br><select id="cIn"></select></label>
+<label>and Paid out<br><select id="cOut"></select></label>
+</div>
+</div>
+<p id="msg" class="muted" aria-live="polite"></p>
+</div>
+
+<div id="res" hidden>
+<h2>3. Quarterly totals</h2>
+<p class="muted">Only lines in the chosen tax year are counted. Lines marked "Not business" or "Not sorted yet" are left out.</p>
+<div class="scroll"><table id="tot"></table></div>
+<p id="warn" class="note" hidden></p>
+<p><button class="btn" type="button" id="dl">Download categorised lines (.csv)</button></p>
+<p class="muted">The download has the same columns as the Tally Quarter tracker's ledgers (Date, Description, Category, Amount), so you can paste your lines straight in and keep going all year.</p>
+<div class="card"><b>Keep this up all year in one file.</b> The <a href="./">Tally Quarter MTD tracker</a> has income, expense and landlord ledgers with these same HMRC categories, quarters filled in automatically and a running summary. <a class="btn" href="https://felixgask.gumroad.com/l/a08-mtd-tracker">Get the tracker, £7</a><a class="btn alt" href="MTD-Tracker-Free-Sample.xlsx" download>Free sample</a></div>
+<h2>4. Check each line</h2>
+<p class="muted">Change any category that's wrong. Personal spending, transfers between your own accounts, tax payments and loans received are not business income or costs: mark them "Not business".</p>
+<div class="scroll"><table id="rows"></table></div>
+</div>
+
+<h2>How the suggestions work</h2>
+<p>The tool looks for common words in each description (for example fuel stations, train companies, phone networks, software and bank fees) and picks the matching HMRC self-employment category. Money coming in is suggested as turnover unless it looks like a transfer or refund. It can't know your business, so <b>always check every line</b>: a supermarket shop could be stock or your weekly groceries. Equipment you'll keep for years is usually claimed through capital allowances, not as an expense.</p>
+<h2>What to do with the totals</h2>
+<p>Your quarterly update is sent through HMRC-recognised software. If you keep records in a spreadsheet, that means <a href="spreadsheets-and-bridging-software.html">bridging software</a>, which reads your totals and submits them. Deadlines for standard quarters: 7 August, 7 November, 7 February and 7 May. See <a href="mtd-deadlines-2027-28.html">all the dates</a>.</p>
+<p class="muted">A free helper for record-keeping, not tax advice, and not connected to HMRC. Category names follow HMRC's self-employment headings, checked on GOV.UK in December 2026.</p>
+</main><footer class="site"><div class="in">
+<p><b>Tally Quarter</b> · Spreadsheet tools for Making Tax Digital for Income Tax. <a href="about.html">About, contact, refunds and privacy</a> · <a href="mtd-deadlines-2026-27.html">2026-27 deadlines</a> · <a href="mtd-deadlines-2027-28.html">2027-28 deadlines</a> · <a href="bank-statement-to-mtd.html">Bank statement tool</a> · <a href="do-i-need-mtd.html">MTD checker</a></p>
+<p>Payments and downloads are handled securely by Gumroad. Tally Quarter is not affiliated with HMRC, and nothing on this site is tax advice. Rules checked against GOV.UK in December 2026.</p>
+</div></footer><script>(function(){
+var INC=["Turnover (sales/fees)","Other business income"];
+var EXP=["Cost of goods bought for resale","Construction industry subcontractors","Wages, salaries and staff costs","Car, van and travel expenses","Rent, rates, power and insurance","Repairs and maintenance","Phone, stationery and office costs","Business entertainment (usually NOT allowable)","Advertising and marketing","Interest on bank and other loans","Bank, credit card and finance charges","Irrecoverable debts written off","Accountancy, legal and professional fees","Other business expenses"];
+var NB="Not business",NS="Not sorted yet";
+var RULES=[
+ [/\b(shell|bp|esso|texaco|jet|gulf|murco|fuel|petrol|diesel|parking|ncp|ringgo|paybyphone|justpark|dvla|congestion|ulez|toll|trainline|lner|gwr|avanti|northern rail|southern|thameslink|tfl|uber|bolt|addison lee|national express|megabus|easyjet|ryanair|british airways|premier inn|travelodge|halfords|kwik fit|mot\b|car wash)/i,"Car, van and travel expenses"],
+ [/\b(ee|o2|vodafone|three|giffgaff|bt\b|bt group|plusnet|virgin media|sky broadband|talktalk|royal mail|post office|stamps|staples|ryman|viking|printer|ink|zoom|microsoft|google ?workspace|gsuite|adobe|dropbox|xero|quickbooks|freeagent|canva|apple\.com|icloud|godaddy|ionos|123-reg|wix|squarespace|namecheap|github|slack)/i,"Phone, stationery and office costs"],
+ [/\b(facebook|fb\.me|meta ads|google ads|adwords|instagram|tiktok ads|linkedin|yell|checkatrade|mybuilder|rated people|bark\.com|vistaprint|moo\.com|mailchimp)/i,"Advertising and marketing"],
+ [/\b(screwfix|toolstation|wickes|travis perkins|jewson|selco|b ?& ?q|howdens|city plumbing|plumbase|cef|edmundson|wolseley|topps tiles|buildbase|materials)/i,"Cost of goods bought for resale"],
+ [/\b(accountant|accountancy|bookkeep|solicitor|legal|companies house|ico fee|fca)/i,"Accountancy, legal and professional fees"],
+ [/\b(insurance|insure|simply business|hiscox|axa|aviva|direct line|rent\b|business rates|council|octopus|british gas|edf|eon|e\.on|ovo|scottish power|water)/i,"Rent, rates, power and insurance"],
+ [/\b(fee|charge|commission|stripe|sumup|zettle|izettle|paypal fee|square fee|overdraft|interest charged|monthly account)/i,"Bank, credit card and finance charges"],
+ [/\b(repair|maintenance|service plan)/i,"Repairs and maintenance"],
+ [/\b(cis\b|subcontract)/i,"Construction industry subcontractors"],
+ [/\b(wages|salary|payroll)/i,"Wages, salaries and staff costs"],
+ [/\b(hmrc|self assessment|transfer|tfr|to savings|from savings|pot\b|atm|cash withdrawal|netflix|spotify|disney|amazon prime)/i,NB]
+];
+var INRULES=[[/\b(hmrc|refund|transfer|tfr|from savings|pot\b|loan|interest paid|cashback)/i,NB],[/\b(interest)/i,"Other business income"]];
+var $=function(i){return document.getElementById(i)};
+var data=[],head=[],rows=[];
+var ty=$('ty'),now=new Date(),y0=now.getMonth()<3||(now.getMonth()==3&&now.getDate()<6)?now.getFullYear()-1:now.getFullYear();
+[y0-1,y0,y0+1].forEach(function(y){var o=document.createElement('option');o.value=y;o.textContent=y+'-'+String(y+1).slice(2)+' (6 Apr '+y+' to 5 Apr '+(y+1)+')';if(y==y0)o.selected=true;ty.appendChild(o)});
+function parseCSV(t){var out=[],row=[],f='',q=false;t=t.replace(/^﻿/,'');
+ for(var i=0;i<t.length;i++){var c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);f='';if(row.join('').trim())out.push(row);row=[]}else f+=c}
+ row.push(f);if(row.join('').trim())out.push(row);return out}
+var MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function pDate(s){s=(s||'').trim();var m;
+ if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return new Date(+m[1],m[2]-1,+m[3]);
+ if(m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/)){var y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1])}
+ if(m=s.match(/^(\d{1,2})[ \-]([A-Za-z]{3})[A-Za-z]*[ \-,]*(\d{2,4})/)){var y2=+m[3];if(y2<100)y2+=2000;var mo=MON[m[2].toLowerCase()];if(mo!=null)return new Date(y2,mo,+m[1])}
+ return null}
+function pNum(s){if(s==null)return NaN;s=String(s).trim();if(!s)return NaN;var neg=/^\(.*\)$/.test(s)||/-/.test(s)||/\bDR\b/i.test(s);var n=parseFloat(s.replace(/[^0-9.]/g,''));return isNaN(n)?NaN:(neg?-n:n)}
+function guess(re){for(var i=0;i<head.length;i++)if(re.test(head[i]))return i;return -1}
+function fill(sel,v){sel.innerHTML='';var o=document.createElement('option');o.value=-1;o.textContent='(none)';sel.appendChild(o);head.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h||('Column '+(i+1));sel.appendChild(o)});sel.value=v}
+function load(text){data=parseCSV(text);
+ if(data.length<2){msg('That file has no rows we can read. Is it a CSV export?');return}
+ head=data[0].map(function(h){return h.trim()});
+ var d=guess(/date/i),ds=guess(/desc|narrat|details|reference|payee|name|merchant|memo/i),a=guess(/^amount|^value|amount\s*\(|^amt/i),pin=guess(/paid in|money in|credit|^in$/i),pout=guess(/paid out|money out|debit|^out$/i);
+ if(a<0&&pin<0)a=guess(/amount/i);
+ fill($('cDate'),d);fill($('cDesc'),ds);fill($('cAmt'),pin>=0&&pout>=0?-1:a);fill($('cIn'),pin);fill($('cOut'),pout);
+ $('map').hidden=false;build()}
+function cat(desc,amt){var R=amt>=0?INRULES:RULES;for(var i=0;i<R.length;i++)if(R[i][0].test(desc))return R[i][1];return amt>=0?INC[0]:NS}
+function build(){var ci=+$('cDate').value,cd=+$('cDesc').value,ca=+$('cAmt').value,cin=+$('cIn').value,cout=+$('cOut').value;rows=[];var bad=0;
+ for(var r=1;r<data.length;r++){var L=data[r],dt=pDate(L[ci]),amt;
+  if(ca>=0)amt=pNum(L[ca]);else{var a1=pNum(L[cin]),a2=pNum(L[cout]);amt=(isNaN(a1)?0:Math.abs(a1))-(isNaN(a2)?0:Math.abs(a2));if(isNaN(a1)&&isNaN(a2))amt=NaN}
+  if(!dt||isNaN(amt)||amt==0){bad++;continue}
+  var desc=cd>=0?(L[cd]||'').trim():'';rows.push({d:dt,desc:desc,amt:amt,cat:cat(desc,amt)})}
+ rows.sort(function(a,b){return a.d-b.d});
+ if(!rows.length){msg('We could not find dates and amounts. Check the column choices above.');$('res').hidden=true;return}
+ msg('Read '+rows.length+' transactions'+(bad?' (skipped '+bad+' lines with no date or amount)':'')+'.');
+ drawRows();tot();$('res').hidden=false}
+function q(d){var y=+ty.value,s=new Date(y,3,6),b=[new Date(y,6,6),new Date(y,9,6),new Date(y+1,0,6),new Date(y+1,3,6)];if(d<s||d>=b[3])return 0;for(var i=0;i<4;i++)if(d<b[i])return i+1}
+function money(n){return(n<0?'-':'')+'£'+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fd(d){return('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
+function opts(amt,cur){var L=(amt>=0?INC:EXP).concat([NB,NS]);if(L.indexOf(cur)<0)L.unshift(cur);return L.map(function(c){return'<option'+(c==cur?' selected':'')+'>'+c+'</option>'}).join('')}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function drawRows(){var h='<tr><th>Date</th><th>Description</th><th>Amount</th><th>Qtr</th><th>Category</th></tr>';
+ rows.forEach(function(r,i){var qq=q(r.d);h+='<tr'+(qq?'':' class="out"')+'><td>'+fd(r.d)+'</td><td>'+esc(r.desc)+'</td><td class="n">'+money(r.amt)+'</td><td>'+(qq?'Q'+qq:'other year')+'</td><td><select data-i="'+i+'" aria-label="Category">'+opts(r.amt,r.cat)+'</select></td></tr>'});
+ $('rows').innerHTML=h}
+function tot(){var T={},inT=[0,0,0,0,0],exT=[0,0,0,0,0],ns=0;
+ rows.forEach(function(r){var qq=q(r.d);if(!qq)return;if(r.cat==NS){ns++;return}if(r.cat==NB)return;
+  (T[r.cat]=T[r.cat]||[0,0,0,0,0]);var v=Math.abs(r.amt);T[r.cat][qq-1]+=v;T[r.cat][4]+=v;var X=INC.indexOf(r.cat)>=0?inT:exT;X[qq-1]+=v;X[4]+=v});
+ var h='<tr><th>Category</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Year</th></tr>';
+ function line(n,a,b){return'<tr'+(b?' class="b"':'')+'><td>'+n+'</td>'+a.map(function(v){return'<td class="n">'+(v?money(v):'-')+'</td>'}).join('')+'</tr>'}
+ INC.forEach(function(c){if(T[c])h+=line(c,T[c])});h+=line('Total income',inT,1);
+ EXP.forEach(function(c){if(T[c])h+=line(c,T[c])});h+=line('Total expenses',exT,1);
+ h+=line('Profit',inT.map(function(v,i){return v-exT[i]}),1);$('tot').innerHTML=h;
+ var w=$('warn');if(ns){w.hidden=false;w.innerHTML='<b>'+ns+' line'+(ns>1?'s':'')+' still "Not sorted yet"</b> and left out of the totals. Pick a category for each below.'}else w.hidden=true}
+function msg(t){$('msg').textContent=t}
+$('rows').addEventListener('change',function(e){var i=e.target.getAttribute('data-i');if(i!=null){rows[i].cat=e.target.value;tot()}});
+['cDate','cDesc','cAmt','cIn','cOut'].forEach(function(id){$(id).addEventListener('change',build)});
+ty.addEventListener('change',function(){if(rows.length){drawRows();tot()}});
+$('file').addEventListener('change',function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){load(rd.result)};rd.readAsText(f)});
+$('demo').addEventListener('click',function(){var y=+ty.value;function d(dd,mm,yy){return dd+'/'+mm+'/'+yy}
+ load(['Date,Description,Amount',d('08','04',y)+',INVOICE 1041 J SMITH,850.00',d('11','04',y)+',SCREWFIX DIRECT,-142.60',d('15','04',y)+',SHELL KINGS ROAD,-68.20',d('20','04',y)+',EE LIMITED,-32.00',d('02','05',y)+',TESCO STORES,-54.10',d('09','05',y)+',INVOICE 1042 ACME LTD,1200.00',d('14','05',y)+',SIMPLY BUSINESS INSURANCE,-24.50',d('28','05',y)+',TRANSFER TO SAVINGS,-500.00',d('03','06',y)+',CHECKATRADE,-60.00',d('19','06',y)+',MONTHLY ACCOUNT FEE,-5.00',d('12','07',y)+',INVOICE 1043 B PATEL,640.00',d('22','07',y)+',TOOLSTATION,-88.35',d('05','08',y)+',BP CONNECT,-71.90',d('16','08',y)+',HMRC SELF ASSESSMENT,-1200.00',d('10','10',y)+',INVOICE 1044 R JONES,980.00'].join('\n'))});
+$('dl').addEventListener('click',function(){function c(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+ var L=[['Date','Description','Category','Amount (GBP)','Quarter']];rows.forEach(function(r){var qq=q(r.d);L.push([fd(r.d),r.desc,r.cat,Math.abs(r.amt).toFixed(2),qq?'Q'+qq:'other year'])});
+ var blob=new Blob(['\ufeff'+L.map(function(x){return x.map(c).join(',')}).join('\r\n')],{type:'text/csv'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='mtd-categorised-'+ty.value+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)});
+})();
+</script></body></html>
