@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATR stop loss: how to set a volatility-based stop (free calculator)</title><meta name="description" content="How to set an ATR stop loss, with a free calculator that gives the stop price and position size for your risk per trade, a worked example and common mistakes.">
+<style>
+:root{--bg:#0f1419;--card:#18202a;--text:#e6edf3;--muted:#9aa7b4;--accent:#4cc38a;--warn:#f0b429;--line:#2a3542}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px}
+h1{font-size:2rem;line-height:1.2;margin:.5em 0}h2{margin-top:2em}
+.notice{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+label{display:block;font-size:.9rem;color:var(--muted);margin-top:10px}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b1016;color:var(--text);font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.out{font-size:1.1rem}.out b{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#06130c;font-weight:700;padding:12px 20px;border-radius:8px;text-decoration:none}
+.muted{color:var(--muted);font-size:.9rem}ul{padding-left:1.2em}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted);font-size:.85rem}
+</style>
+<style>pre{background:#0b1016;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:.85rem} a{color:var(--accent)} .btn{color:#06130c}</style>
+<style>.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}.top nav{display:flex;flex-wrap:wrap;gap:4px 16px}.top nav a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:6px 0}.top nav a:hover{color:var(--text)}footer a{color:var(--accent)}</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><span>Risk-First</span></a><nav><a href="../position-sizing/">Position sizing</a><a href="../why-backtests-lie/">Backtests</a><a href="../risk-of-ruin/">Risk of ruin</a><a href="../free-risk-label/">Free script</a><a href="../about/">About</a></nav></header>
+<p class="notice"><b>Education only, not financial advice.</b> Trading involves risk of loss, and leveraged products can lose money quickly. Nothing here tells you what or when to trade.</p>
+<h1>ATR stop loss: how to set a volatility-based stop (with calculator)</h1>
+<p>A fixed stop of, say, 2% ignores how much a market normally moves. On a quiet day it may be far too wide; on a volatile one, ordinary noise hits it. An ATR stop sizes the stop to recent volatility instead, and then position sizing keeps the money at risk the same.</p>
+<h2>What ATR is</h2>
+<p>Average True Range (ATR) is the average size of a bar's full range, including gaps from the previous close, usually over 14 bars. If a daily chart shows ATR(14) = 2.40, the market has recently moved about 2.40 a day from extreme to extreme.</p>
+<h2>The ATR stop</h2>
+<p><b>Long stop = entry − (ATR × multiple)</b>. <b>Short stop = entry + (ATR × multiple)</b>. Multiples between 1.5 and 3 are common starting points; a bigger multiple means fewer stops from noise but a smaller position for the same risk. No multiple is "best" for every market, so test the one you use with costs included.</p>
+<div class="card">
+<div class="grid">
+<div><label for="acct">Account size</label><input id="acct" type="number" value="10000" min="0" step="100"></div>
+<div><label for="riskp">Risk per trade (%)</label><input id="riskp" type="number" value="1" min="0.1" max="10" step="0.1"></div>
+<div><label for="entry">Entry price</label><input id="entry" type="number" value="50" min="0" step="0.01"></div>
+<div><label for="atr">ATR value</label><input id="atr" type="number" value="1.2" min="0" step="0.01"></div>
+<div><label for="mult">ATR multiple</label><input id="mult" type="number" value="2" min="0.5" max="10" step="0.5"></div>
+<div><label for="side">Direction</label><select id="side"><option value="1">Long</option><option value="-1">Short</option></select></div>
+</div>
+<p class="out" id="aout" aria-live="polite"></p>
+<p class="muted">Units are rounded down. Shares and spot crypto only (value of a 1.0 move = 1). Gaps and slippage can make real losses larger than planned.</p>
+</div>
+<h2>Worked example</h2>
+<p>Account 10,000, risk 1% = 100. Entry 50.00, ATR 1.20, multiple 2: the stop is 2.40 away at 47.60. Size = 100 ÷ 2.40 = <b>41 shares</b>. If volatility doubles to ATR 2.40, the stop moves to 45.20, the size halves to 20 shares, and the planned loss stays about 100. That is the point: volatility changes the size, not the risk.</p>
+<h2>Common mistakes</h2>
+<p>- <b>Moving the stop further away</b> once in a trade. The size was calculated for the original stop, so the risk is now bigger than planned.</p>
+<p>- <b>Using ATR from one timeframe and trading another.</b> A 5-minute ATR stop on a daily swing trade will be hit by noise.</p>
+<p>- <b>Forgetting costs.</b> Spreads and fees add to every loss, especially with tight stops.</p>
+<p>- <b>Treating ATR as a signal.</b> It measures movement, not direction.</p>
+<h2>On your TradingView chart</h2>
+<p>The <a href="../#toolkit">Risk-First Toolkit (£12)</a> includes a Pine Script that draws the ATR stop, the position size for your risk % and R-multiple targets directly on the chart, plus a backtest template with costs switched on. To see what your stop and risk mean over a long run, try the free <a href="../risk-of-ruin/">risk of ruin calculator</a>.</p>
+
+<footer>
+<p><b>Risk-First</b> · Risk tools and plain-English education for self-directed traders. <a href="../about/">About, contact, refunds and privacy</a></p>
+<p>Educational material only. Not financial advice and not a recommendation to buy, sell or hold anything. Trading involves risk of loss. Any backtest results produced with these tools are hypothetical and do not predict future results.</p>
+<p>Some links on this site may be affiliate links; where they are, the page says so next to the link.</p>
+</footer>
+<script>
+(function(){const $=id=>document.getElementById(id);
+function calc(){const a=+$('acct').value,rp=+$('riskp').value/100,e=+$('entry').value,atr=+$('atr').value,m=+$('mult').value,s=+$('side').value;
+ const dist=atr*m; if(!(a>0&&rp>0&&e>0&&dist>0)){$('aout').textContent='Enter positive numbers to see the stop and size.';return}
+ const stop=e-s*dist, risk=a*rp, units=Math.floor(risk/dist*1000)/1000, whole=Math.floor(risk/dist);
+ $('aout').innerHTML='Stop: <b>'+stop.toFixed(2)+'</b> ('+dist.toFixed(2)+' away, '+(dist/e*100).toFixed(2)+'% of price)'+
+ '<br>Money at risk: <b>'+risk.toFixed(2)+'</b>'+
+ '<br>Size: <b>'+whole+'</b> whole units (or '+units+' fractional) · position value about '+(whole*e).toFixed(0)+
+ (stop<=0?'<br><b>Warning:</b> the stop is at or below zero; the ATR multiple is too large for this price.':'');}
+document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',calc));calc();})();
+</script></div></body></html>
