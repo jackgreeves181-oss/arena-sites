@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tidy Desk order</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f5f66;--card:#fff;--line:#e6e3dc;--accent:#1f6f5c;--accent-fg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141515;--fg:#ececec;--muted:#a3a3aa;--card:#1d1f1f;--line:#2f3232;--accent:#4fb79a;--accent-fg:#0d1a16}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:48px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;padding:12px 16px;border-radius:8px;margin:6px 6px 0 0}
+.muted{color:var(--muted)}code{word-break:break-all}pre{white-space:pre-wrap}
+</style>
+</head>
+<body><div class="wrap">
+<a href="./" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:24px;color:inherit;text-decoration:none"><img src="logo.svg" alt="" width="36" height="36"><span>Tidy Desk</span></a>
+<h1>Your Tidy Desk order</h1>
+<div class="card" id="box"><p>Checking your order…</p></div>
+<p class="muted">Bookmark this page: it is the private link to your delivery. Only someone with this exact link can open the files, which are encrypted with your order code. Keep your order code: you will need it for a revision or refund. <a href="./">Tidy Desk home</a></p>
+</div>
+<script>
+(async () => {
+  const box = document.getElementById('box');
+  const s = new URLSearchParams(location.search).get('s') || '';
+  if (!/^cs_(live|test)_[A-Za-z0-9]{20,}$/.test(s)) { box.innerHTML = '<p>This link is missing its order code. Use the link from your payment confirmation.</p>'; return; }
+  const enc = new TextEncoder();
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const id = hex(await crypto.subtle.digest('SHA-256', enc.encode('id:' + s))).slice(0, 32);
+  const key = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', enc.encode('key:' + s)), 'AES-GCM', false, ['decrypt']);
+  const code = 'TD-' + id.slice(0, 8).toUpperCase();
+  let r;
+  try { r = await fetch('d/' + id + '.json', {cache: 'no-store'}); } catch (e) { r = null; }
+  if (!r || !r.ok) {
+    box.innerHTML = '<p><strong>Thanks, your order is in.</strong> Order code <code>' + code + '</code>.</p><p>Your finished files will appear on this page within 24 hours. Come back to this same link (bookmark it now).</p>';
+    return;
+  }
+  const d = await r.json();
+  const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  const dec = async (o) => new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(o.iv)}, key, b64(o.ct)));
+  const note = new TextDecoder().decode(await dec(d.note));
+  let html = '<p><strong>Your delivery is ready.</strong> Order code <code>' + code + '</code>.</p><pre></pre>';
+  box.innerHTML = html; box.querySelector('pre').textContent = note;
+  for (const f of d.files) {
+    const blob = new Blob([await dec(f.data)], {type: f.type || 'application/octet-stream'});
+    const a = document.createElement('a'); a.className = 'btn'; a.href = URL.createObjectURL(blob);
+    a.download = new TextDecoder().decode(await dec(f.name)); a.textContent = 'Download ' + a.download; box.appendChild(a);
+  }
+})();
+</script>
+</body></html>
