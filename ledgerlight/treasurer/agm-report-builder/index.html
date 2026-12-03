@@ -1,0 +1,65 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AGM treasurer&#x27;s report builder: receipts and payments account</title><meta name="description" content="Free online tool for club, PTA and charity treasurers: enter your receipts, payments and opening balance and print a receipts and payments account for your AGM. No sign-up, runs in your browser."><link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/ledgerlight/treasurer/agm-report-builder/">
+<link rel="icon" href="/arena-sites/ledgerlight/assets/logo.svg"><link rel="stylesheet" href="/arena-sites/ledgerlight/assets/site.css">
+<meta property="og:title" content="Free AGM treasurer&#x27;s report builder: receipts and payments account"><meta property="og:description" content="Free online tool for club, PTA and charity treasurers: enter your receipts, payments and opening balance and print a receipts and payments account for your AGM. No sign-up, runs in your browser."></head><body><main>
+<header class="top"><a class="brand" href="/arena-sites/ledgerlight/treasurer/"><img src="/arena-sites/ledgerlight/assets/logo.svg" alt="">Ledgerlight<small>for Treasurers</small></a>
+<nav><a href="/arena-sites/ledgerlight/treasurer/agm-report-builder/">AGM report builder</a><a href="/arena-sites/ledgerlight/treasurer/#guides">Guides</a><a href="https://felixgask.gumroad.com/l/a06-club-treasurer-workbook">Workbook</a><a href="/arena-sites/ledgerlight/about.html">About</a></nav></header>
+<h1>AGM Treasurer's Report Builder</h1>
+<p>Type your year's totals by category and print a clean <strong>receipts and payments account</strong> for your AGM, with opening and closing balances and a check against your bank. Free, no sign-up. Everything stays in your browser (saved on this device only).</p>
+<div class="card noprint">
+<div class="grid2"><div><label for="org">Group name</label><input id="org" placeholder="e.g. Riverside Cricket Club"></div>
+<div><label for="ye">Financial year end</label><input id="ye" type="date"></div>
+<div><label for="open">Total cash and bank at start of year (£)</label><input id="open" inputmode="decimal" placeholder="0.00"></div>
+<div><label for="bank">Actual cash and bank at year end (£, optional check)</label><input id="bank" inputmode="decimal" placeholder="from your statements"></div></div>
+<h3>Receipts (money in)</h3><div class="grid2 muted"><span>Category</span><span>Amount for the year (£)</span></div><div id="rin"></div><p><button class="btn ghost" id="addr" type="button">+ Add receipt line</button></p>
+<h3>Payments (money out)</h3><div class="grid2 muted"><span>Category</span><span>Amount for the year (£)</span></div><div id="pin"></div><p><button class="btn ghost" id="addp" type="button">+ Add payment line</button></p>
+<p class="muted">Leave out transfers between your own accounts (for example banking the cash tin): they are not receipts or payments.</p>
+<p><button class="btn" id="go" type="button">Update report</button> &nbsp; <button class="btn ghost" id="pr" type="button">Print or save as PDF</button> &nbsp; <button class="btn ghost" id="clr" type="button">Start again</button></p></div>
+<div class="card" id="out" aria-live="polite"></div>
+<div class="noprint">
+<h2>Don't have the totals yet?</h2>
+<p>If your records are a pile of bank statements and receipts, the free <a href="/arena-sites/ledgerlight/treasurer/free/ledgerlight-treasurer-cash-book.xlsx">Treasurer's Cash Book</a> adds them up by category for you as you go.</p>
+<div class="card"><h2 style="margin-top:0">Want the whole year done for you?</h2>
+<p>The <strong>Club Treasurer's Workbook</strong> builds this from your cash book automatically, and adds the statement of balances, bank reconciliation, restricted funds, budget vs actual and a handover checklist. Excel, LibreOffice or Google Sheets.</p>
+<p><span class="price">£12</span> <span class="muted">one-off · instant download · 14-day refund</span></p>
+<a class="btn" href="https://felixgask.gumroad.com/l/a06-club-treasurer-workbook">Get the workbook</a> &nbsp; <a class="btn ghost" href="/arena-sites/ledgerlight/treasurer/free/ledgerlight-treasurer-cash-book.xlsx">Free cash book</a></div>
+<h2>Common questions</h2>
+<p><strong>What goes in "cash and bank at start of year"?</strong> The total of every bank account, savings account and cash tin on the first day of your financial year. It should match last year's closing figure.</p>
+<p><strong>Is this enough for the Charity Commission?</strong> Charities in England and Wales with income up to £250,000 may prepare receipts and payments accounts, usually with a statement of assets and liabilities alongside. Check the Commission's guidance (CC16) and your constitution for what yours needs.</p>
+<p><strong>Do I include money we're owed or bills not yet paid?</strong> Not in the receipts and payments account itself, which is cash only. List them separately in a statement of assets and liabilities (the <a href="https://felixgask.gumroad.com/l/a06-club-treasurer-workbook">workbook</a> has one).</p>
+<p>Read more: <a href="../receipts-and-payments-account-template/">how a receipts and payments account works</a>.</p></div>
+
+<script>
+(function(){
+var R=["Membership subscriptions","Donations","Fundraising events","Grants","Bank interest"],P=["Rent and hire","Equipment","Insurance and affiliation","Event costs","Admin and printing"];
+function row(t,label){var d=document.createElement('div');d.className='grid2 line';d.innerHTML='<input aria-label="Category" value="'+label.replace(/"/g,'&quot;')+'" placeholder="Category"><input aria-label="Amount" inputmode="decimal" placeholder="0.00">';document.getElementById(t).appendChild(d);return d}
+function load(){var s=null;try{s=JSON.parse(localStorage.getItem('ll-agm')||'null')}catch(e){}
+ if(s){['org','ye','open','bank'].forEach(function(k){document.getElementById(k).value=s[k]||''});s.r.forEach(function(x){var d=row('rin',x[0]);d.children[1].value=x[1]});s.p.forEach(function(x){var d=row('pin',x[0]);d.children[1].value=x[1]})}
+ else{R.forEach(function(l){row('rin',l)});P.forEach(function(l){row('pin',l)})}}
+function num(v){v=String(v||'').replace(/[£,\s]/g,'');var n=parseFloat(v);return isNaN(n)?0:n}
+function f(n){return (n<0?'(':'')+'£'+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+(n<0?')':'')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lines(t){return Array.prototype.map.call(document.querySelectorAll('#'+t+' .line'),function(d){return[d.children[0].value,d.children[1].value]})}
+function build(){var org=document.getElementById('org').value||'Your group',ye=document.getElementById('ye').value,op=num(document.getElementById('open').value),bank=document.getElementById('bank').value;
+ var r=lines('rin'),p=lines('pin'),tr=0,tp=0,h='';
+ var yd=ye?new Date(ye+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'[year end]';
+ h+='<h2 style="margin-top:0">'+esc(org)+'</h2><p><strong>Receipts and payments account for the year ended '+yd+'</strong></p><table><tr><th>Receipts</th><th class="n"></th></tr>';
+ r.forEach(function(x){if(num(x[1])){tr+=num(x[1]);h+='<tr><td>'+esc(x[0])+'</td><td class="n">'+f(num(x[1]))+'</td></tr>'}});
+ h+='<tr class="tot"><td>Total receipts</td><td class="n">'+f(tr)+'</td></tr><tr><th>Payments</th><th></th></tr>';
+ p.forEach(function(x){if(num(x[1])){tp+=num(x[1]);h+='<tr><td>'+esc(x[0])+'</td><td class="n">'+f(num(x[1]))+'</td></tr>'}});
+ var cl=op+tr-tp;
+ h+='<tr class="tot"><td>Total payments</td><td class="n">'+f(tp)+'</td></tr><tr><td>Net receipts / (payments)</td><td class="n">'+f(tr-tp)+'</td></tr><tr><td>Cash and bank balances at start of year</td><td class="n">'+f(op)+'</td></tr><tr class="tot"><td>Cash and bank balances at end of year</td><td class="n">'+f(cl)+'</td></tr></table>';
+ if(bank!==''){var d=Math.round((num(bank)-cl)*100)/100;h+='<p class="noprint note">'+(d===0?'✓ Agrees to your actual bank and cash total of '+f(num(bank))+'.':'⚠ Your actual bank and cash total is '+f(num(bank))+', a difference of '+f(d)+'. Check for missing entries, transfers counted as income, bank charges or uncleared cheques. A <a href="../bank-reconciliation/">bank reconciliation</a> will find it.')+'</p>'}
+ h+='<p style="margin-top:28px">Approved by the committee on ____________ and signed on its behalf:</p><p>Treasurer: ______________________ &nbsp; Independent examiner: ______________________</p>';
+ document.getElementById('out').innerHTML=h;
+ try{localStorage.setItem('ll-agm',JSON.stringify({org:org,ye:ye,open:document.getElementById('open').value,bank:bank,r:r,p:p}))}catch(e){}}
+document.getElementById('addr').onclick=function(){row('rin','')};document.getElementById('addp').onclick=function(){row('pin','')};
+document.getElementById('go').onclick=function(){build();document.getElementById('out').scrollIntoView({behavior:'smooth'})};
+document.getElementById('pr').onclick=function(){build();window.print()};
+document.getElementById('clr').onclick=function(){try{localStorage.removeItem('ll-agm')}catch(e){}location.reload()};
+document.addEventListener('input',function(){build()});load();build();
+})();
+</script>
+<footer><p><strong>Ledgerlight</strong> makes simple money tools for volunteer treasurers and small organisations. Run by Felix in the UK. <a href="/arena-sites/ledgerlight/about.html">About, contact and refunds</a>.</p>
+<p>Guides are general information about receipts and payments accounts, not legal, tax or accounting advice. Always follow your own constitution and your regulator's rules.</p></footer>
+</main></body></html>
