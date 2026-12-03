@@ -1,0 +1,143 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Late Payment Interest Calculator (UK, free) | Brightdesk</title><meta name="description" content="Free UK late payment interest calculator: work out statutory interest (8% + base rate) and £40/£70/£100 compensation on a late invoice, then copy a ready-written claim email."><link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/brightdesk/tools/late-payment-interest-calculator/">
+<meta property="og:title" content="Late Payment Interest Calculator (UK, free) | Brightdesk"><meta property="og:description" content="Free UK late payment interest calculator: work out statutory interest (8% + base rate) and £40/£70/£100 compensation on a late invoice, then copy a ready-written claim email."><meta property="og:type" content="website"><meta property="og:url" content="https://jackgreeves181-oss.github.io/arena-sites/brightdesk/tools/late-payment-interest-calculator/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{--bg:#fbfaf6;--fg:#1c1f1d;--mut:#5a605b;--acc:#1f5a40;--acc2:#f4b740;--card:#fff;--bd:#e5e2d9;--soft:#f1efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141614;--fg:#ecebe5;--mut:#a5aaa4;--acc:#7cc4a0;--acc2:#f4b740;--card:#1d201e;--bd:#323632;--soft:#1a1d1b}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--acc)}img{max-width:100%;height:auto}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--bd);background:var(--bg)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font:700 1.2rem Fraunces,Georgia,serif}.brand svg{width:34px;height:34px}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a{color:var(--fg);text-decoration:none;white-space:nowrap;font-weight:500;font-size:.95rem}nav a:hover{color:var(--acc)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;letter-spacing:-.01em}h1{font-size:clamp(2rem,5vw,3rem);margin:.2em 0 .3em}h2{font-size:1.6rem;margin:1.8em 0 .5em}
+.hero{padding:56px 0 24px}.hero p.lead{font-size:1.2rem;color:var(--mut);max-width:640px}
+.kicker{display:inline-block;background:var(--soft);border:1px solid var(--bd);border-radius:99px;padding:3px 12px;font-size:.85rem;color:var(--mut)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:24px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .thumb{background:var(--soft);aspect-ratio:4/3;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding:16px 16px 0}
+.card .thumb img{width:78%;box-shadow:0 4px 18px rgba(0,0,0,.12);border-radius:3px}
+.card .body{padding:18px;display:flex;flex-direction:column;flex:1}.card h3{font-size:1.15rem;margin:0 0 6px}.card p{margin:0 0 12px;color:var(--mut);font-size:.95rem}
+.price{font-weight:600;font-size:1.25rem;margin:auto 0 12px}.price s{color:var(--mut);font-weight:400;font-size:1rem;margin-left:6px}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:11px 18px;border-radius:9px;font-weight:600;text-align:center;border:0}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+@media (prefers-color-scheme:dark){.btn{color:#0f2419}.btn.ghost{color:var(--acc)}}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.trust{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:32px 0;padding:20px;background:var(--soft);border-radius:14px}
+.trust b{display:block;font-size:1rem}.trust span{color:var(--mut);font-size:.92rem}
+.band{background:var(--soft);border-radius:14px;padding:24px;margin:32px 0}
+.prod{display:grid;gap:32px;grid-template-columns:1fr 1fr;align-items:start;margin-top:24px}@media (max-width:760px){.prod{grid-template-columns:1fr}}
+.mbuy{display:none;align-items:center;gap:14px;margin:0 0 18px}@media (max-width:760px){.mbuy{display:flex}}
+.shots{display:grid;gap:12px;grid-template-columns:1fr 1fr}.shots img{border:1px solid var(--bd);border-radius:6px;background:#fff}
+.buybox{position:sticky;top:16px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px}
+ul.check{list-style:none;padding:0}ul.check li{padding-left:28px;position:relative;margin:6px 0}ul.check li:before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:7px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
+details{border-bottom:1px solid var(--bd);padding:12px 0}summary{cursor:pointer;font-weight:600}
+article{max-width:720px}blockquote{margin:1em 0;padding:12px 18px;background:var(--soft);border-left:4px solid var(--acc2);border-radius:6px}
+.crumb{font-size:.9rem;color:var(--mut);margin-top:24px}.crumb a{color:var(--mut)}
+footer.site{margin-top:64px;border-top:1px solid var(--bd);padding:28px 0 40px;font-size:.9rem;color:var(--mut)}
+footer.site .cols{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}footer.site a{color:var(--mut)}</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f5a40"/><circle cx="32" cy="34" r="12" fill="#f4b740"/><g stroke="#f4b740" stroke-width="3.5" stroke-linecap="round"><path d="M32 12v6M15 19l4 4M49 19l-4 4M10 34h5M49 34h5"/></g><rect x="8" y="40" width="48" height="16" fill="#1f5a40"/><path d="M8 41h48" stroke="#fbfaf6" stroke-width="4" stroke-linecap="round"/><path d="M16 41v11M48 41v11" stroke="#fbfaf6" stroke-width="3.5" stroke-linecap="round"/></svg><span>Brightdesk</span></a>
+<nav><a href="../../tools/late-payment-interest-calculator/">Interest calculator</a><a href="../../#templates">Templates</a><a href="../../guides/">Guides</a><a href="../../about/">About</a></nav></div></header>
+<main class="wrap"><p class="crumb"><a href="../../">Home</a> / <a href="../../guides/">Free tools &amp; guides</a></p>
+<article style="max-width:780px"><span class="kicker">Free tool for UK freelancers and small businesses</span>
+<h1>Late payment interest calculator (UK)</h1>
+<p class="lead" style="font-size:1.15rem;color:var(--mut)">A business client paid late, or still hasn't paid? UK law lets you add <b>statutory interest of 8% plus the Bank of England base rate</b>, and a fixed <b>£40, £70 or £100</b> compensation on top. Work out exactly what you can claim, then copy a ready-written claim email with your figures filled in.</p>
+
+<div class="calc">
+<div class="fields">
+<label>Invoice total, including VAT (£)<input id="amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="1200.00"></label>
+<label>Payment was due on<input id="due" type="date"></label>
+<label>Paid on (leave blank if still unpaid)<input id="paid" type="date"></label>
+<label>Invoice number (optional)<input id="inv" type="text" placeholder="INV-0042"></label>
+</div>
+<div id="out" class="result" aria-live="polite"><p style="margin:0;color:var(--mut)">Enter the invoice total and the due date to see what you can claim.</p></div>
+</div>
+
+<div id="mail" style="display:none"><h2>Your claim email</h2>
+<p style="color:var(--mut)">Edit the [brackets], then send it to the person who approves payments. Send the interest and compensation as a <b>new invoice</b> that refers to the original one.</p>
+<textarea id="mailtxt" rows="16" spellcheck="true"></textarea>
+<div class="row"><button class="btn" type="button" id="copy">Copy email</button><span id="copied" style="color:var(--mut);align-self:center"></span></div>
+<div class="band"><h3 style="margin-top:0">Still no payment after this?</h3><p>The <b>35 Client Email Scripts</b> include the follow-ups for day 7, 14 and 30, the final notice before small claims, plus scripts for deposits, scope creep and rate rises. Word + PDF, edit and send.</p>
+<div class="row"><a class="btn" href="../../templates/email-scripts/">See the 35 Email Scripts, £5</a><a class="btn ghost" href="../../templates/bundle/">Stop it happening next time: full bundle, £13</a></div></div>
+</div>
+
+<h2>How the calculation works</h2>
+<ul class="check">
+<li><b>Interest rate:</b> 8% plus the Bank of England base rate. The base rate used is the one in force on the last <b>31 December</b> (for invoices that became late from January to June) or <b>30 June</b> (July to December). That rate then stays fixed for the whole debt.</li>
+<li><b>Simple interest, daily:</b> invoice total × rate ÷ 365 × days late, counted from the day after the due date.</li>
+<li><b>Compensation per invoice:</b> £40 for debts up to £999.99, £70 for £1,000 to £9,999.99, £100 for £10,000 or more. You can charge it once per invoice.</li>
+<li><b>No agreed payment date?</b> Payment becomes late 30 days after the client got your invoice or you delivered the work, whichever is later. Enter that date as the due date.</li>
+</ul>
+<h2>When you can't use it</h2>
+<ul>
+<li>The client is a consumer, not a business (this law covers business-to-business only).</li>
+<li>Your contract sets its own late payment interest rate: use that instead.</li>
+<li>The invoice is genuinely disputed.</li>
+<li>More than 6 years have passed since payment was due.</li>
+</ul>
+<p style="font-size:.92rem;color:var(--mut)">Sources: <a href="https://www.gov.uk/late-commercial-payments-interest-debt-recovery">GOV.UK: late commercial payments</a>, <a href="https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp">Bank of England Bank Rate history</a> (checked 3 December 2026), <a href="https://www.smallbusinesscommissioner.gov.uk/interest-calculator-guidance-page/">Small Business Commissioner guidance</a>. This tool is a guide, not legal advice. For large or disputed debts, get professional advice.</p>
+
+<div class="band"><h3 style="margin-top:0">Free: Change Request Form</h3><p>Most late payments start with a fuzzy scope. This one-page form turns "one more small thing" into a priced change the client signs off.</p><a class="btn ghost" href="https://felixgask.gumroad.com/l/a01-free-change-request">Get it free</a></div>
+</article>
+<style>
+.calc{display:grid;gap:20px;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px;margin:24px 0}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.fields label{display:block;font-weight:600;font-size:.95rem;margin-bottom:14px}
+.fields input,textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px}
+textarea{font-size:.95rem;line-height:1.5;margin-bottom:12px}
+.result{background:var(--soft);border-radius:12px;padding:18px}
+.result table{width:100%;border-collapse:collapse;font-size:.97rem}.result td{padding:6px 0;border-bottom:1px solid var(--bd)}.result td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.result .total td{font-weight:700;font-size:1.1rem;border-bottom:0;padding-top:10px}
+.result .note{font-size:.85rem;color:var(--mut);margin:10px 0 0}
+button.btn{cursor:pointer;font:inherit;font-weight:600}
+</style>
+<script>
+const RATES=[["2026-11-05", 4.0], ["2025-12-18", 3.75], ["2025-08-07", 4.0], ["2025-05-08", 4.25], ["2025-02-06", 4.5], ["2024-11-07", 4.75], ["2024-08-01", 5.0], ["2023-08-03", 5.25], ["2023-06-22", 5.0], ["2023-05-11", 4.5], ["2023-03-23", 4.25], ["2023-02-02", 4.0], ["2022-12-15", 3.5], ["2022-11-03", 3.0], ["2022-09-22", 2.25], ["2022-08-04", 1.75], ["2022-06-16", 1.25], ["2022-05-05", 1.0], ["2022-03-17", 0.75], ["2022-02-03", 0.5], ["2021-12-16", 0.25], ["2020-03-19", 0.1], ["2020-03-11", 0.25], ["2018-08-02", 0.75], ["2017-11-02", 0.5], ["2016-08-04", 0.25], ["2009-03-05", 0.5], ["2009-02-05", 1.0], ["2009-01-08", 1.5], ["2008-12-04", 2.0], ["2008-11-06", 3.0], ["2008-10-08", 4.5], ["2008-04-10", 5.0], ["2008-02-07", 5.25]];const CHECKED="2026-11-05";const TODAY_DATA="2026-12-03";
+const $=id=>document.getElementById(id);
+const gbp=n=>"£"+n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const iso=d=>d.toISOString().slice(0,10);
+const nice=s=>new Date(s+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+function rateOn(s){for(const [d,r] of RATES) if(d<=s) return r; return null;}
+function refDate(due){const late=new Date(due+"T00:00:00Z");late.setUTCDate(late.getUTCDate()+1);const y=late.getUTCFullYear(),m=late.getUTCMonth();return m<6?(y-1)+"-12-31":y+"-06-30";}
+function calc(){
+ const amt=parseFloat($("amt").value),due=$("due").value;const out=$("out");
+ if(!(amt>0)||!due){out.innerHTML='<p style="margin:0;color:var(--mut)">Enter the invoice total and the due date to see what you can claim.</p>';$("mail").style.display="none";return;}
+ const paid=$("paid").value||iso(new Date());
+ const days=Math.round((new Date(paid+"T00:00:00Z")-new Date(due+"T00:00:00Z"))/864e5);
+ if(days<=0){out.innerHTML='<p style="margin:0">That payment isn\'t late yet, so there\'s nothing to claim. Payment becomes late the day after the due date.</p>';$("mail").style.display="none";return;}
+ const ref=refDate(due);const base=rateOn(ref);const prov=ref>TODAY_DATA;const rate=base+8;
+ const daily=amt*rate/100/365;const interest=Math.round(daily*days*100)/100;
+ const comp=amt<1000?40:(amt<10000?70:100);const total=interest+comp;
+ out.innerHTML=`<table><tr><td>Days late</td><td>${days}</td></tr><tr><td>Base rate on ${nice(ref)}</td><td>${base}%</td></tr>
+ <tr><td>Statutory interest rate</td><td>${rate}% a year</td></tr><tr><td>Daily interest</td><td>${gbp(daily)}</td></tr>
+ <tr><td>Interest to date</td><td>${gbp(interest)}</td></tr><tr><td>Fixed compensation</td><td>${gbp(comp)}</td></tr>
+ <tr class="total"><td>You can claim</td><td>${gbp(total)}</td></tr></table>
+ <p class="note">On top of the original ${gbp(amt)}. ${$("paid").value?"":"Still unpaid: interest keeps adding "+gbp(daily)+" a day. "}${prov?"Provisional: the base rate for this date isn't fixed yet; check it after "+nice(ref)+". ":""}</p>`;
+ const inv=$("inv").value.trim()||"[invoice number]";const still=!$("paid").value;
+ $("mailtxt").value=`Subject: Invoice ${inv}: late payment interest and compensation
+
+Hi [name],
+
+Invoice ${inv} for ${gbp(amt)} was due on ${nice(due)}${still?" and is still unpaid":" and was paid on "+nice(paid)}, ${days} days late.
+
+As the Late Payment of Commercial Debts (Interest) Act 1998 allows, I've added statutory interest at ${rate}% a year (8% plus the Bank of England base rate of ${base}%) and the fixed compensation for a debt of this size:
+
+- Interest for ${days} days: ${gbp(interest)}${still?" (rising by "+gbp(daily)+" a day until paid)":""}
+- Compensation: ${gbp(comp)}
+- Total now due: ${gbp(total+(still?amt:0))}
+
+I've attached invoice [new invoice number] for the interest and compensation. ${still?"Please pay the original invoice and the new one by [date, 7 days from now].":"Please pay it by [date, 14 days from now]."} You can pay by [bank transfer details / payment link].
+
+If there's a problem with the invoice, or you'd like to agree a payment plan, reply to this email and we'll sort it out.
+
+Thanks,
+[Your name]
+[Business name]`;
+ $("mail").style.display="block";
+}
+["amt","due","paid","inv"].forEach(id=>$(id).addEventListener("input",calc));
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("mailtxt").value);$("copied").textContent="Copied.";}catch(e){$("mailtxt").select();$("copied").textContent="Press Ctrl+C to copy.";}});
+</script></main>
+<footer class="site"><div class="wrap cols"><div><b style="color:var(--fg)">Brightdesk Templates</b><br>Calm, ready-to-use paperwork for freelancers.<br>Secure checkout and instant download by Gumroad.</div>
+<div><a href="../../about/">About &amp; contact</a><br><a href="../../refunds/">Refunds, licence &amp; terms</a><br><a href="../../guides/">Free guides</a></div>
+<div>Templates, not legal, tax or financial advice.<br>&copy; 2026 Brightdesk Templates</div></div></footer></body></html>
