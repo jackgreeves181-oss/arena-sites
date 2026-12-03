@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free TradingView Pine script: position size Risk Label</title><meta name="description" content="Free Pine Script v5 indicator that shows risk-based position size for a stop price you choose. Copy, paste, add to chart.">
+<style>
+:root{--bg:#0f1419;--card:#18202a;--text:#e6edf3;--muted:#9aa7b4;--accent:#4cc38a;--warn:#f0b429;--line:#2a3542}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px}
+h1{font-size:2rem;line-height:1.2;margin:.5em 0}h2{margin-top:2em}
+.notice{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+label{display:block;font-size:.9rem;color:var(--muted);margin-top:10px}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b1016;color:var(--text);font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.out{font-size:1.1rem}.out b{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#06130c;font-weight:700;padding:12px 20px;border-radius:8px;text-decoration:none}
+.muted{color:var(--muted);font-size:.9rem}ul{padding-left:1.2em}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted);font-size:.85rem}
+</style>
+<style>pre{background:#0b1016;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:.85rem} a{color:var(--accent)} .btn{color:#06130c}</style>
+<style>.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}.top nav{display:flex;flex-wrap:wrap;gap:4px 16px}.top nav a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:6px 0}.top nav a:hover{color:var(--text)}footer a{color:var(--accent)}</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><span>Risk-First</span></a><nav><a href="../position-sizing/">Position sizing</a><a href="../why-backtests-lie/">Backtests</a><a href="../free-risk-label/">Free script</a><a href="../about/">About</a></nav></header>
+<p class="notice"><b>Education only, not financial advice.</b> Trading involves risk of loss, and leveraged products can lose money quickly. Nothing here tells you what or when to trade.</p>
+<h1>Free Pine script: Risk Label</h1>
+<p>A small, free TradingView indicator that shows, on your chart, how many units you could hold so that a stop at a price you choose loses about your chosen % of the account. Pine Script v5, works on a free TradingView account. Free to use and share with this header kept.</p>
+<h2>Install (2 minutes)</h2>
+<ol><li>Open a chart on TradingView and click <b>Pine Editor</b> at the bottom.</li><li>Delete what's there, paste the code below, click <b>Save</b>, then <b>Add to chart</b>.</li><li>Open the indicator's settings and enter your account size, risk % and stop price.</li></ol>
+<pre><code>// Risk-First: Risk Label (free)
+// (c) Risk-First. Free to use and share; please keep this header.
+// EDUCATIONAL TOOL ONLY. NOT FINANCIAL ADVICE. Trading involves risk of loss.
+// Shows the size that loses about your chosen % of the account if price reaches
+// the stop price you enter. It does not tell you whether or when to trade.
+// Gaps, slippage, spreads and fees can make real losses bigger than shown.
+// Full toolkit (ATR stop, R targets, key levels, trend dashboard, backtest template):
+// https://jackgreeves181-oss.github.io/arena-sites/risk-first/
+//@version=5
+indicator(&quot;RF Risk Label (free)&quot;, shorttitle=&quot;RF Label&quot;, overlay=true)
+
+acct       = input.float(10000, &quot;Account size&quot;, minval=1)
+riskPct    = input.float(1.0, &quot;Risk per trade (%)&quot;, minval=0.01, maxval=100, step=0.1)
+stopPrice  = input.price(0.0, &quot;Stop price (0 = not set)&quot;)
+pointValue = input.float(1.0, &quot;Value of a 1.0 price move per unit&quot;, minval=0.0000001)
+wholeUnits = input.bool(true, &quot;Round down to whole units&quot;)
+
+entry    = close
+dist     = stopPrice &gt; 0 ? math.abs(entry - stopPrice) : na
+riskCash = acct * riskPct / 100
+rawSize  = dist &gt; 0 ? riskCash / (dist * pointValue) : na
+size     = wholeUnits ? math.floor(rawSize) : rawSize
+realRisk = size * dist * pointValue
+
+plot(stopPrice &gt; 0 ? stopPrice : na, &quot;Stop&quot;, color=color.red, style=plot.style_stepline)
+
+var table t = table.new(position.top_right, 2, 3, bgcolor=color.new(color.black, 20), border_width=1)
+if barstate.islast
+    msg = stopPrice &gt; 0 ? str.tostring(size, &quot;#.####&quot;) : &quot;set a stop price&quot;
+    table.cell(t, 0, 0, &quot;Size&quot;, text_color=color.white)
+    table.cell(t, 1, 0, msg, text_color=color.lime)
+    table.cell(t, 0, 1, &quot;Risk if stopped&quot;, text_color=color.white)
+    table.cell(t, 1, 1, stopPrice &gt; 0 ? str.tostring(realRisk, &quot;#.##&quot;) : &quot;-&quot;, text_color=color.white)
+    table.cell(t, 0, 2, &quot;Not advice&quot;, text_color=color.gray)
+    table.cell(t, 1, 2, &quot;risk of loss&quot;, text_color=color.gray)
+</code></pre>
+<h2>Want more?</h2>
+<p>The <a href="../#toolkit">Risk-First Toolkit (£12)</a> has the full version (ATR-based stop, R-multiple targets and lines, alerts), plus Key Levels, a multi-timeframe Trend Dashboard, an Honest Backtest Template with costs on and in/out-of-sample windows, and a PDF guide. No signals and no promised results.</p>
+<footer>
+<p><b>Risk-First</b> · Risk tools and plain-English education for self-directed traders. <a href="../about/">About, contact, refunds and privacy</a></p>
+<p>Educational material only. Not financial advice and not a recommendation to buy, sell or hold anything. Trading involves risk of loss. Any backtest results produced with these tools are hypothetical and do not predict future results.</p>
+<p>Some links on this site may be affiliate links; where they are, the page says so next to the link.</p>
+</footer>
+</div></body></html>

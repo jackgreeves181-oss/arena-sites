@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk-First: free position size calculator and honest TradingView tools</title>
+<meta name="description" content="Free position size calculator (by % risk and stop distance), plus Pine Script tools for risk-based sizing, key levels and honest backtesting. Education only, not financial advice.">
+<style>
+:root{--bg:#0f1419;--card:#18202a;--text:#e6edf3;--muted:#9aa7b4;--accent:#4cc38a;--warn:#f0b429;--line:#2a3542}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px}
+h1{font-size:2rem;line-height:1.2;margin:.5em 0}h2{margin-top:2em}
+.notice{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+label{display:block;font-size:.9rem;color:var(--muted);margin-top:10px}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b1016;color:var(--text);font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.out{font-size:1.1rem}.out b{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#06130c;font-weight:700;padding:12px 20px;border-radius:8px;text-decoration:none}
+.muted{color:var(--muted);font-size:.9rem}ul{padding-left:1.2em}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted);font-size:.85rem}
+</style>
+<style>.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}.top nav{display:flex;flex-wrap:wrap;gap:4px 16px}.top nav a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:6px 0}.top nav a:hover{color:var(--text)}footer a{color:var(--accent)}</style>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+</head>
+<body><div class="wrap">
+<header class="top"><a class="brand" href="./"><img src="./favicon.svg" alt="" width="28" height="28"><span>Risk-First</span></a><nav><a href="./position-sizing/">Position sizing</a><a href="./why-backtests-lie/">Backtests</a><a href="./free-risk-label/">Free script</a><a href="./about/">About</a></nav></header>
+<p class="notice"><b>Education only, not financial advice.</b> Trading involves risk of loss, and leveraged products can lose money quickly. Nothing here tells you what or when to trade.</p>
+
+<h1>How big should this position be?</h1>
+<p>Decide how much of your account you're willing to lose if you're wrong, decide where your stop goes, and the size follows. Free, runs in your browser, nothing is sent anywhere.</p>
+
+<div class="card" id="calc">
+<div class="grid">
+<div><label for="acct">Account size</label><input id="acct" type="number" value="10000" min="0" step="any"></div>
+<div><label for="risk">Risk per trade (%)</label><input id="risk" type="number" value="1" min="0" step="0.1"></div>
+<div><label for="entry">Entry price</label><input id="entry" type="number" value="50" step="any"></div>
+<div><label for="stop">Stop price</label><input id="stop" type="number" value="47.6" step="any"></div>
+<div><label for="pv">Value of a 1.0 price move per unit</label><input id="pv" type="number" value="1" step="any" title="1 for shares and spot crypto; the contract point value for futures"></div>
+<div><label for="round">Units</label><select id="round"><option value="1">Whole units</option><option value="0">Fractional</option></select></div>
+</div>
+<p class="out" id="result"></p>
+<p class="muted">Gaps, slippage, spreads and fees can make a real loss bigger than this. A stop is not a guarantee.</p>
+</div>
+
+<h2 id="toolkit">Risk-First Toolkit for TradingView</h2>
+<p>The same idea, on your chart, plus three more tools that make the expensive mistakes harder to make. Pine Script v5, works on a free TradingView account.</p>
+<ul>
+<li><b>Position Size &amp; ATR Stop:</b> risk-based size, stop price, real risk after rounding and R targets in a table.</li>
+<li><b>Key Levels:</b> previous day and week highs, lows and closes, plus today's open, with alerts. No repainting.</li>
+<li><b>Trend Dashboard:</b> Up / Down / Mixed on four timeframes, from closed bars only.</li>
+<li><b>Honest Backtest Template:</b> commission and slippage on by default, risk-based sizing, in-sample and out-of-sample windows.</li>
+<li><b>PDF guide:</b> install steps, a worked sizing example, how to read the Strategy Tester and a 10-point honest-backtesting checklist.</li>
+</ul>
+<p><b>No signals, no "winning strategy", no promised results.</b> If a script doesn't compile or doesn't do what the guide says, you get a fix or a refund.</p>
+<p><a class="btn" id="buy" href="https://buy.stripe.com/eVq3cw7BidUp6sw4Bd7wA0f">Get the toolkit: £12</a></p>
+<p class="muted">One-time payment of £12 through Stripe (card, Apple Pay, Google Pay). Instant download: a ZIP with 4 Pine Script v5 files (.pine) and a 5-page PDF guide. 14-day refund if it is not for you; see <a href="about/#refunds" style="color:#4cc38a">refunds</a>.</p>
+
+<p class="muted"><a href="position-sizing/" style="color:#4cc38a">Position sizing, explained</a> · <a href="why-backtests-lie/" style="color:#4cc38a">Why backtests lie</a> · <a href="free-risk-label/" style="color:#4cc38a">Free Pine script</a></p>
+<footer>
+<p><b>Risk-First</b> · Risk tools and plain-English education for self-directed traders. <a href="./about/">About, contact, refunds and privacy</a></p>
+<p>Educational material only. Not financial advice and not a recommendation to buy, sell or hold anything. Trading involves risk of loss. Any backtest results produced with these tools are hypothetical and do not predict future results.</p>
+<p>Some links on this site may be affiliate links; where they are, the page says so next to the link.</p>
+</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function fmt(n,d){return isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:d}):'-'}
+function calc(){
+ const a=+$('acct').value,r=+$('risk').value,e=+$('entry').value,s=+$('stop').value,pv=+$('pv').value||1,whole=$('round').value==='1';
+ const dist=Math.abs(e-s),budget=a*r/100;
+ if(!(dist>0)||!(budget>0)){$('result').textContent='Enter an entry and a stop that differ, and a risk above zero.';return}
+ let size=budget/(dist*pv); if(whole) size=Math.floor(size);
+ const real=size*dist*pv,val=size*e*pv,side=s<e?'long':'short';
+ $('result').innerHTML=`Size: <b>${fmt(size,4)}</b> units (${side}). Risk if stopped: <b>${fmt(real,2)}</b> of ${fmt(budget,2)} budget. Position value: ${fmt(val,2)}`+(val>a?' <span style="color:#f0b429">(bigger than your account: that needs leverage, which raises risk)</span>':'');
+}
+document.querySelectorAll('#calc input,#calc select').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+</body></html>

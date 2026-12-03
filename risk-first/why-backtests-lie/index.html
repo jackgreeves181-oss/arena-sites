@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why your backtest looks better than reality (and a 10-point check)</title><meta name="description" content="Five ways TradingView backtests flatter a strategy: costs, size, overfitting, too few trades, repainting. Plus a 10-point honest-backtest checklist.">
+<style>
+:root{--bg:#0f1419;--card:#18202a;--text:#e6edf3;--muted:#9aa7b4;--accent:#4cc38a;--warn:#f0b429;--line:#2a3542}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px}
+h1{font-size:2rem;line-height:1.2;margin:.5em 0}h2{margin-top:2em}
+.notice{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+label{display:block;font-size:.9rem;color:var(--muted);margin-top:10px}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b1016;color:var(--text);font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.out{font-size:1.1rem}.out b{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#06130c;font-weight:700;padding:12px 20px;border-radius:8px;text-decoration:none}
+.muted{color:var(--muted);font-size:.9rem}ul{padding-left:1.2em}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted);font-size:.85rem}
+</style>
+<style>pre{background:#0b1016;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:.85rem} a{color:var(--accent)} .btn{color:#06130c}</style>
+<style>.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}.top nav{display:flex;flex-wrap:wrap;gap:4px 16px}.top nav a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:6px 0}.top nav a:hover{color:var(--text)}footer a{color:var(--accent)}</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><span>Risk-First</span></a><nav><a href="../position-sizing/">Position sizing</a><a href="../why-backtests-lie/">Backtests</a><a href="../free-risk-label/">Free script</a><a href="../about/">About</a></nav></header>
+<p class="notice"><b>Education only, not financial advice.</b> Trading involves risk of loss, and leveraged products can lose money quickly. Nothing here tells you what or when to trade.</p>
+<h1>Why your backtest looks better than reality (and a 10-point check)</h1>
+<p>A backtest is a story about the past told by your own code. It&#x27;s easy to tell a flattering one. Here are the five ways that usually happens, and how to catch each one.</p>
+<h2>1. Costs left out</h2>
+<p>TradingView strategies default to zero commission and zero slippage. A system that trades often can go from &quot;great&quot; to &quot;losing&quot; once you add 0.05% to 0.1% per side and a tick or two of slippage. <b>Fix:</b> set commission and slippage in <i>Settings &gt; Properties</i> to your broker&#x27;s real numbers before you look at any result.</p>
+<h2>2. Unrealistic size</h2>
+<p>&quot;100% of equity per trade&quot; hides how deep drawdowns get. <b>Fix:</b> size each trade by risk: a fixed % of equity divided by the stop distance. A 1% risk per trade makes results comparable across markets.</p>
+<h2>3. Tuned on the data it&#x27;s judged on</h2>
+<p>Try 200 parameter combinations and one will look brilliant by chance. <b>Fix:</b> split the history. Tune on the earlier part (in-sample), then run the later part (out-of-sample) once, without re-tuning, and judge on that.</p>
+<h2>4. Too few trades</h2>
+<p>Twelve trades tell you almost nothing. <b>Fix:</b> look for at least 30 to 50 trades, across more than one market and at least one bad period.</p>
+<h2>5. Repainting and look-ahead</h2>
+<p>Indicators that use current-bar values from a higher timeframe, or that change their past values, look perfect historically and fail live. <b>Fix:</b> use completed higher-timeframe bars only, and watch a script on a live chart for a few days before trusting it.</p>
+<h2>The 10-point check</h2>
+<ol>
+<li>Real commission, spread and slippage.</li>
+<li>Risk-based position size.</li>
+<li>30 to 50+ trades.</li>
+<li>Parameters picked in-sample only.</li>
+<li>Out-of-sample run once.</li>
+<li>More than one market or period, including a bad one.</li>
+<li>No look-ahead or repainting.</li>
+<li>A few trades checked bar by bar.</li>
+<li>A max drawdown you could actually sit through.</li>
+<li>A written rule for when you&#x27;d stop.</li>
+</ol>
+<p>The <b>Risk-First Toolkit</b> includes a TradingView strategy template with costs on by default, risk-based sizing and in-sample / out-of-sample windows built in. It doesn&#x27;t contain a strategy that &quot;works&quot;; it gives your own idea a fair test. <a href="../#toolkit">Get the toolkit (£12)</a></p>
+<footer>
+<p><b>Risk-First</b> · Risk tools and plain-English education for self-directed traders. <a href="../about/">About, contact, refunds and privacy</a></p>
+<p>Educational material only. Not financial advice and not a recommendation to buy, sell or hold anything. Trading involves risk of loss. Any backtest results produced with these tools are hypothetical and do not predict future results.</p>
+<p>Some links on this site may be affiliate links; where they are, the page says so next to the link.</p>
+</footer>
+</div></body></html>
