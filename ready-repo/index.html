@@ -3,63 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent-Ready Repo Kit: AGENTS.md & CLAUDE.md templates | Ready Repo</title>
-<meta name="description" content="Make your codebase easy for AI coding agents: AGENTS.md / CLAUDE.md templates for 9 stacks, Cursor and Copilot rule files, Claude Code permission presets, a repo audit script and an AGENTS.md generator.">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<meta property="og:title" content="Agent-Ready Repo Kit: AGENTS.md & CLAUDE.md templates | Ready Repo"><meta property="og:description" content="Make your codebase easy for AI coding agents: AGENTS.md / CLAUDE.md templates for 9 stacks, Cursor and Copilot rule files, Claude Code permission presets, a repo audit script and an AGENTS.md generator."><meta property="og:type" content="website">
-<style>:root{--bg:#f7f8fb;--fg:#141a2b;--mut:#525a6e;--card:#fff;--bd:#dfe3ec;--acc:#2a4bb3;--acc-fg:#fff;--amber:#c98a12;--code:#eef1f7}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--fg:#e8ebf3;--mut:#a2a9bb;--card:#161d2d;--bd:#2a3347;--acc:#8fa8ff;--acc-fg:#0f1420;--amber:#f5b942;--code:#1c2438}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--acc)}.wrap{max-width:820px;margin:0 auto;padding:0 16px}
-header.top{border-bottom:1px solid var(--bd)}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font:700 1.15rem ui-monospace,"SF Mono",Menlo,Consolas,monospace}.brand svg{width:32px;height:32px}
-nav a{color:var(--fg);text-decoration:none;margin-left:16px;font-size:.95rem}nav a:first-child{margin-left:0}nav a:hover{color:var(--acc)}
-h1,h2,h3{line-height:1.2;letter-spacing:-.01em}h1{font-size:clamp(1.9rem,6vw,2.7rem);margin:.2em 0 .35em}h2{font-size:1.5rem;margin:2em 0 .5em}
-.hero{padding:48px 0 8px}.lead{font-size:1.15rem;color:var(--mut)}
-.kicker{display:inline-block;font:600 .8rem ui-monospace,Menlo,Consolas,monospace;color:var(--amber);letter-spacing:.04em;text-transform:uppercase}
-.btn{display:inline-block;background:var(--acc);color:var(--acc-fg);padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:600}
-.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--bd)}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px 22px}
-.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}.trust div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:.92rem;color:var(--mut)}.trust b{display:block;color:var(--fg)}
-ul{padding-left:20px}li{margin:6px 0}
-code,pre{background:var(--code);border-radius:6px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}code{padding:1px 5px}pre{padding:14px;overflow-x:auto}
-details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
-.muted{color:var(--mut);font-size:.93rem}
-footer.site{margin-top:64px;border-top:1px solid var(--bd);padding:24px 0 40px;font-size:.9rem;color:var(--mut)}footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}</style>
+<title>Agent-Ready Repo Kit · Ready Repo</title>
+<meta name="description" content="AGENTS.md and CLAUDE.md templates for 9 stacks, Cursor and Copilot rule files, Claude Code permission presets, a repo audit script and an AGENTS.md generator. £9, instant download.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16213e"/><path d="M20 18h-6v28h6M44 18h6v28h-6" fill="none" stroke="#e9edf7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 33l6 6 13-14" fill="none" stroke="#f5b942" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ready Repo</a>
-<nav><a href="#kit">The kit</a><a href="#free">Free tools</a><a href="about/">About</a></nav></div></header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="favicon.svg" alt="">Ready Repo</a>
+  <nav><a href="#kit">The kit</a><a href="#free">Free</a><a href="about.html">About</a></nav>
+</div></header>
 <main class="wrap">
 <section class="hero">
-<span class="kicker">For developers using Claude Code, Codex, Cursor &amp; Copilot</span>
+<span class="eyebrow">For Claude Code, Codex, Cursor and Copilot</span>
 <h1>Make your repo easy for AI coding agents</h1>
-<p class="lead">Coding agents arrive in your codebase with no memory. A good <code>AGENTS.md</code> tells them how to build, test and behave, so they stop guessing, skipping tests and touching files they shouldn't. The Agent-Ready Repo Kit gets you one in about 15 minutes.</p>
-<div class="row"><a class="btn" href="https://buy.stripe.com/8x2eVe1cU8A59EI9Vx7wA04">Get the kit for £9</a><a class="btn alt" href="#free">Try the free tools</a></div>
-<div class="trust">
-<div><b>Instant download</b>Your link and zip password appear the moment you pay.</div>
-<div><b>14-day refund</b>Not useful to you? Full refund, no questions.</div>
-<div><b>Secure checkout</b>Card, Apple Pay and Google Pay via Stripe.</div>
+<p class="lead">Coding agents arrive in your codebase with no memory. A good <code>AGENTS.md</code> tells them how to build, test and behave, so they stop guessing. This kit gets you one in about 15 minutes.</p>
+<div class="row">
+  <a class="btn" href="https://felixgask.gumroad.com/l/a07-agent-ready-kit">Get the kit for £9</a>
+  <a class="btn alt" href="#free">Try the free sample</a>
 </div>
+<p class="note">Instant download · 14-day no-questions refund · Use it in unlimited repos</p>
 </section>
 
 <h2 id="kit">What's in the kit</h2>
-<div class="card">
-<ul>
-<li><strong>The Agent-Ready Repo Guide:</strong> what goes in an instruction file, in what order, and how to write rules agents actually follow.</li>
-<li><strong>9 stack templates</strong> with real commands and conventions: Node + TypeScript, Next.js, Python, Django, Go, Rust, Rails, monorepo and data science.</li>
-<li><strong>One file, every tool:</strong> pointer files for <code>CLAUDE.md</code>, Cursor <code>.mdc</code> rules, <code>copilot-instructions.md</code>, <code>GEMINI.md</code> and Aider, so you maintain a single <code>AGENTS.md</code>.</li>
-<li><strong>3 Claude Code permission presets</strong> (cautious, balanced, CI) that allow tests and block secrets and destructive commands.</li>
-<li><strong>Repo audit script:</strong> scores your repo out of 100 and lists the top fixes.</li>
-<li><strong>AGENTS.md generator:</strong> detects your stack, package manager and scripts, and drafts the file with real commands filled in.</li>
-<li>A nested-directory example and an 18-point checklist.</li>
-</ul>
-<p class="muted">26 files in one .zip: plain Markdown, JSON and two dependency-free Python 3.8+ scripts. Nothing to install and no network calls. Use it in as many of your own or your employer's repos as you like.</p>
+<div class="grid">
+  <div class="card"><h3>The guide</h3><p>What goes in an agent instruction file, in what order, and how to write rules agents actually follow.</p></div>
+  <div class="card"><h3>9 stack templates</h3><p>Node + TypeScript, Next.js, Python, Django, Go, Rust, Rails, monorepo and data science, with real commands.</p></div>
+  <div class="card"><h3>One file, every tool</h3><p>Pointer files for CLAUDE.md, Cursor <code>.mdc</code>, Copilot, GEMINI.md and Aider, so you maintain a single AGENTS.md.</p></div>
+  <div class="card"><h3>Permission presets</h3><p>Three Claude Code settings files (cautious, balanced, CI) that allow tests and block secrets and destructive commands.</p></div>
+  <div class="card"><h3>Repo audit script</h3><p>Scores your repo out of 100 for agent-readiness and lists the top fixes.</p></div>
+  <div class="card"><h3>AGENTS.md generator</h3><p>Detects your stack, package manager and scripts, then drafts the file with your real commands filled in.</p></div>
 </div>
+<p class="note">Also included: a nested-directory example and an 18-point checklist. Delivered as one .zip (39 files) of plain Markdown, JSON and two dependency-free Python 3.8+ scripts. Nothing to install, no network calls.</p>
 
-<h2>What the generator drafts for you</h2>
-<p>Point it at a repo and it fills in the commands an agent needs, ready for you to review:</p>
+<h2>What the generator gives you</h2>
 <pre>$ python3 tools/agents_md_generator.py . --stdout
 | Task | Command |
 |---|---|
@@ -68,30 +45,34 @@ footer.site{margin-top:64px;border-top:1px solid var(--bd);padding:24px 0 40px;f
 | Test (one file) | `pnpm vitest run path/to/file.test.ts` |
 | Type-check | `npx tsc --noEmit` |
 | Check everything before you finish | `pnpm test &amp;&amp; pnpm lint &amp;&amp; npx tsc --noEmit` |</pre>
-<p class="muted">Example output for a pnpm + Vitest + TypeScript project. Your table depends on what the generator finds in your repo.</p>
+<p class="note">Example output for a pnpm + Vitest + TypeScript project.</p>
 
-<h2 id="free">Free tools: try before you buy</h2>
-<p>These come straight from the kit and are yours to keep:</p>
+<h2 id="free">Free sample</h2>
+<p>Try before you buy. These three files come straight from the kit:</p>
 <ul>
-<li><a href="free/AGENTS.md">AGENTS.md base template</a>: fill in the blanks.</li>
-<li><a href="free/agent_ready_audit.py">Repo audit script</a>: run <code>python3 agent_ready_audit.py /path/to/repo</code> for a score out of 100 and the top fixes.</li>
-<li><a href="free/agent-ready-checklist.md">Agent-ready checklist</a>: 18 points to tick off.</li>
+<li><a href="free/AGENTS.md">AGENTS.md base template</a></li>
+<li><a href="free/agent_ready_audit.py">Repo audit script</a>: run <code>python3 agent_ready_audit.py /path/to/repo</code></li>
+<li><a href="free/agent-ready-checklist.md">Agent-ready checklist</a></li>
 </ul>
 
+<h2>Get the full kit</h2>
+<div class="card price">
+  <span class="amt">£9</span>
+  <div><strong>Agent-Ready Repo Kit</strong><br><span class="note">One-off payment. Instant download by email after checkout.</span></div>
+  <a class="btn" href="https://felixgask.gumroad.com/l/a07-agent-ready-kit">Buy now</a>
+</div>
+
 <h2>Questions</h2>
-<details><summary>How do I get the files?</summary><p>Pay on the secure Stripe page. The confirmation page shows your download link and the zip password straight away. The zip opens with the built-in tools on Windows, macOS and Linux. Save the password with the file.</p></details>
-<details><summary>Which tools does it work with?</summary><p>Anything that reads <code>AGENTS.md</code> (Codex, Cursor, Gemini CLI, Aider and more) plus Claude Code and GitHub Copilot through the included pointer files.</p></details>
-<details><summary>Can I use it at work?</summary><p>Yes. One purchase covers your own and your employer's repositories, and you can commit the templates freely. Please don't resell or redistribute the kit itself.</p></details>
-<details><summary>What will my card statement say?</summary><p>Payments are processed by Stripe on our seller's account, so your statement shows <code>BUYMEACOFF* READY REPO</code>.</p></details>
-<details><summary>What if it isn't right for me?</summary><p>Ask within 14 days and you get a full refund. See <a href="terms/">refunds and licence</a>.</p></details>
-
-<div class="row"><a class="btn" href="https://buy.stripe.com/8x2eVe1cU8A59EI9Vx7wA04">Get the kit for £9</a></div>
-
+<dl class="faq">
+<dt>Which tools does it work with?</dt><dd>Anything that reads AGENTS.md (Codex, Cursor, Copilot coding agent, Jules, Aider and others), plus Claude Code and Gemini CLI through the included pointer files.</dd>
+<dt>Can I use it at work?</dt><dd>Yes. Use it in as many of your own or your employer's repositories as you like, and commit the templates freely. Please don't resell the kit itself.</dd>
+<dt>How do I pay and download?</dt><dd>Checkout is handled securely by Gumroad. You get the download link on screen and by email straight away.</dd>
+<dt>What if it isn't useful?</dt><dd>Reply to your receipt within 14 days and you'll get a full refund, no questions asked.</dd>
+</dl>
 </main>
-<footer class="site"><div class="wrap cols">
-<div><b style="color:var(--fg)">Ready Repo</b><br>Tools that make codebases easy for AI coding agents.</div>
-<div><a href="about/">About &amp; contact</a><br><a href="terms/">Refunds, licence &amp; privacy</a><br><a href="free/">Free tools</a></div>
-<div>Not affiliated with Anthropic, OpenAI, GitHub, Google or Cursor; product names belong to their owners.<br>&copy; 2026 Ready Repo</div>
+<footer><div class="wrap">
+<p>© 2026 Ready Repo · <a href="about.html">About, terms, refunds and privacy</a></p>
+<p>Not affiliated with Anthropic, OpenAI, GitHub, Google or Anysphere; product names belong to their owners.</p>
 </div></footer>
 </body>
 </html>
