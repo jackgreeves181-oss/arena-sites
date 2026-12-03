@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to clean a messy CSV export in Google Sheets | Tidy Desk</title>
+<meta name="description" content="Fix stray spaces, SHOUTING names, mixed date formats, currency text and duplicate rows in a CSV export, using only built-in Google Sheets tools.">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f5f66;--card:#fff;--line:#e6e3dc;--accent:#1f6f5c;--accent-fg:#fff;--code:#f2efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#141515;--fg:#ececec;--muted:#a3a3aa;--card:#1d1f1f;--line:#2f3232;--accent:#4fb79a;--accent-fg:#0d1a16;--code:#262929}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{padding:48px 0 24px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:40px 0 12px}
+p.lead{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:640px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column}
+.card h3{margin:0 0 4px;font-size:18px}
+.price{font-size:28px;font-weight:700;margin:4px 0 8px}
+.card ul{padding-left:18px;margin:0 0 16px;color:var(--muted);flex:1}
+.btn{display:inline-block;text-align:center;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;padding:12px 16px;border-radius:8px}
+.btn:hover{filter:brightness(1.08)}
+pre{background:var(--code);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+ol li{margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:28px}.brand img{width:36px;height:36px}.brand small{font-weight:400;color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;padding:40px 0;border-top:1px solid var(--line);margin-top:48px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a href="../../" style="text-decoration:none;color:inherit"><div class="brand"><img src="../../logo.svg" alt=""><span>Tidy Desk <small>· small jobs, done properly</small></span></div></a>
+<h1>How to clean a messy CSV export in Google Sheets</h1>
+<p class="lead">Fix stray spaces, SHOUTING names, mixed date formats, currency text and duplicate rows in a CSV export, using only built-in Google Sheets tools.</p>
+</header>
+<p>Work on a copy: File &gt; Make a copy first, then do each step in a new column so you can check it before replacing the original.</p>
+<h2>1. Remove stray spaces</h2>
+<p>Data &gt; Data cleanup &gt; Trim whitespace. Or, in a new column: <code>=TRIM(A2)</code>.</p>
+<h2>2. Fix name capitals</h2>
+<pre>=PROPER(TRIM(A2))</pre>
+<p>Check names like McDonald or O'Neil by hand afterwards: PROPER gets them close, not always exact.</p>
+<h2>3. Lower-case email addresses</h2>
+<pre>=LOWER(TRIM(B2))</pre>
+<h2>4. Turn "£1,200.00" into a number</h2>
+<pre>=VALUE(REGEXREPLACE(TO_TEXT(E2), "[£$,\s]", ""))</pre>
+<h2>5. Make dates consistent</h2>
+<p>Set File &gt; Settings &gt; Locale to United Kingdom <em>before</em> importing, so 03/11/2025 is read as 3 November. Then format the column as Format &gt; Number &gt; Custom date and time, <code>yyyy-mm-dd</code>. Dates that stay left-aligned are still text: <code>=DATEVALUE(C2)</code> converts most of them.</p>
+<h2>6. Remove duplicate rows</h2>
+<p>Select the data, then Data &gt; Data cleanup &gt; Remove duplicates. Tick only the columns that define a duplicate (usually the email address).</p>
+<h2>7. Keep a change log</h2>
+<p>Before deleting anything, copy the removed rows to a "Removed" tab. If someone asks where a customer went, you have the answer.</p>
+
+<h2>Rather not do it yourself?</h2>
+<p>Send us the sheet and we fix it for a fixed £29, back within 24 hours, with a note on what was wrong. <a href="../../#prices">See prices</a>.</p>
+<footer><strong>Tidy Desk</strong> · fixed-price spreadsheet fixes and clean-ups · <a href="../../" style="color:inherit">Home</a></footer>
+</div>
+</body>
+</html>

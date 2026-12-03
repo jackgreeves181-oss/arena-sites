@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why VLOOKUP returns #N/A, and how to fix it | Tidy Desk</title>
+<meta name="description" content="The five causes behind almost every #N/A from VLOOKUP in Excel and Google Sheets, how to spot each one, and the formula that fixes it.">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f5f66;--card:#fff;--line:#e6e3dc;--accent:#1f6f5c;--accent-fg:#fff;--code:#f2efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#141515;--fg:#ececec;--muted:#a3a3aa;--card:#1d1f1f;--line:#2f3232;--accent:#4fb79a;--accent-fg:#0d1a16;--code:#262929}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{padding:48px 0 24px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:40px 0 12px}
+p.lead{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:640px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column}
+.card h3{margin:0 0 4px;font-size:18px}
+.price{font-size:28px;font-weight:700;margin:4px 0 8px}
+.card ul{padding-left:18px;margin:0 0 16px;color:var(--muted);flex:1}
+.btn{display:inline-block;text-align:center;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;padding:12px 16px;border-radius:8px}
+.btn:hover{filter:brightness(1.08)}
+pre{background:var(--code);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+ol li{margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:28px}.brand img{width:36px;height:36px}.brand small{font-weight:400;color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;padding:40px 0;border-top:1px solid var(--line);margin-top:48px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a href="../../" style="text-decoration:none;color:inherit"><div class="brand"><img src="../../logo.svg" alt=""><span>Tidy Desk <small>· small jobs, done properly</small></span></div></a>
+<h1>Why VLOOKUP returns #N/A, and how to fix it</h1>
+<p class="lead">The five causes behind almost every #N/A from VLOOKUP in Excel and Google Sheets, how to spot each one, and the formula that fixes it.</p>
+</header>
+<h2>1. Approximate match on an unsorted list</h2>
+<p>If you leave out the last argument, VLOOKUP assumes your list is sorted and guesses. On an unsorted list it returns #N/A or, worse, the wrong row. Always add <code>FALSE</code> (exact match):</p>
+<pre>=VLOOKUP(A2, Prices!$A$2:$B$500, 2, FALSE)</pre>
+<h2>2. The range moved when you copied the formula down</h2>
+<p><code>Prices!A1:B50</code> becomes <code>A2:B51</code>, then <code>A3:B52</code> on the next row, so items near the top drop out. Lock the range with dollar signs, as above.</p>
+<h2>3. Numbers stored as text</h2>
+<p>A product code <code>1042</code> typed as text won't match the number <code>1042</code>. Text numbers usually sit on the left of the cell, often with a small green triangle. Convert the column (Data &gt; Text to Columns &gt; Finish in Excel, or Format &gt; Number in Sheets), or match both as text:</p>
+<pre>=VLOOKUP(TEXT(A2,"0"), Prices!$A$2:$B$500, 2, FALSE)</pre>
+<h2>4. Hidden spaces</h2>
+<p>Exports often add a space before or after a value: <code>"SKU-10 "</code> is not <code>"SKU-10"</code>. Wrap the lookup value in TRIM:</p>
+<pre>=VLOOKUP(TRIM(A2), Prices!$A$2:$B$500, 2, FALSE)</pre>
+<h2>5. The value really isn't there</h2>
+<p>Sometimes #N/A is correct. Show a clear message instead of an error, so totals don't break:</p>
+<pre>=IFERROR(VLOOKUP(TRIM(A2), Prices!$A$2:$B$500, 2, FALSE), "Not found")</pre>
+<h2>The modern fix: XLOOKUP</h2>
+<p>In Excel 365 and Google Sheets, XLOOKUP is exact by default, doesn't care which column the answer is in, and has a built-in "not found" value:</p>
+<pre>=XLOOKUP(TRIM(A2), Prices!$A$2:$A$500, Prices!$B$2:$B$500, "Not found")</pre>
+
+<h2>Rather not do it yourself?</h2>
+<p>Send us the sheet and we fix it for a fixed £29, back within 24 hours, with a note on what was wrong. <a href="../../#prices">See prices</a>.</p>
+<footer><strong>Tidy Desk</strong> · fixed-price spreadsheet fixes and clean-ups · <a href="../../" style="color:inherit">Home</a></footer>
+</div>
+</body>
+</html>
