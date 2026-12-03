@@ -26,25 +26,27 @@ ul{padding-left:20px}li{margin:6px 0}
 code,pre{background:var(--code);border-radius:6px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}code{padding:1px 5px}pre{padding:14px;overflow-x:auto}
 details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
 .muted{color:var(--mut);font-size:.93rem}
-footer.site{margin-top:64px;border-top:1px solid var(--bd);padding:24px 0 40px;font-size:.9rem;color:var(--mut)}footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}</style>
+footer.site{margin-top:64px;border-top:1px solid var(--bd);padding:24px 0 40px;font-size:.9rem;color:var(--mut)}footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.bt{font:700 1.12rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16213e"/><path d="M20 18h-6v28h6M44 18h6v28h-6" fill="none" stroke="#e9edf7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 33l6 6 13-14" fill="none" stroke="#f5b942" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ready Repo</a>
-<nav><a href="#kit">The kit</a><a href="#free">Free tools</a><a href="about/">About</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16213e"/><path d="M20 18h-6v28h6M44 18h6v28h-6" fill="none" stroke="#e9edf7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 33l6 6 13-14" fill="none" stroke="#f5b942" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bt">Ready Repo</span></a>
+<nav><a href="generator/">Free generator</a><a href="tailored/">Done for you</a><a href="#kit">Kit</a><a href="about/">About</a></nav></div></header>
 <main class="wrap">
 <section class="hero">
 <span class="kicker">For developers using Claude Code, Codex, Cursor &amp; Copilot</span>
 <h1>Make your repo easy for AI coding agents</h1>
-<p class="lead">Coding agents arrive in your codebase with no memory. A good <code>AGENTS.md</code> tells them how to build, test and behave, so they stop guessing, skipping tests and touching files they shouldn't. The Agent-Ready Repo Kit gets you one in about 15 minutes.</p>
-<div class="row"><a class="btn" href="https://buy.stripe.com/8x2eVe1cU8A59EI9Vx7wA04">Get the kit for £9</a><a class="btn alt" href="#free">Try the free tools</a></div>
+<p class="lead">Coding agents arrive in your codebase with no memory. A good <code>AGENTS.md</code> tells them how to build, test and behave, so they stop guessing commands, skipping tests and touching files they shouldn't.</p>
+<form class="row" action="generator/" method="get"><input type="text" name="repo" inputmode="url" placeholder="https://github.com/owner/repo" aria-label="GitHub repository URL" style="flex:1 1 280px;min-width:0;padding:13px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:16px system-ui,sans-serif" required><button class="btn" type="submit" style="border:0;cursor:pointer;font:600 1rem system-ui,sans-serif">Generate my AGENTS.md free</button></form>
+<p class="muted">Free: paste a public GitHub repo and get a draft with your real commands in seconds. Nothing to install.</p>
 <div class="trust">
-<div><b>Instant download</b>Your link and zip password appear the moment you pay.</div>
-<div><b>14-day refund</b>Not useful to you? Full refund, no questions.</div>
-<div><b>Secure checkout</b>Card, Apple Pay and Google Pay via Stripe.</div>
+<div><b>Free generator</b>Reads your package files and CI and drafts AGENTS.md + CLAUDE.md. <a href="generator/">Try it</a></div>
+<div><b>Done for you, £29</b>We read your repo and write the finished files within 24 hours. <a href="tailored/">See how</a></div>
+<div><b>Do it yourself, £9</b>Templates for 9 stacks, permission presets and tools. <a href="#kit">The kit</a></div>
 </div>
 </section>
 
-<h2 id="kit">What's in the kit</h2>
+<h2 id="kit">The Agent-Ready Repo Kit (£9)</h2>
+<p>Prefer to do it yourself, or working on a private repo? The kit has everything we use, as files you keep.</p>
 <div class="card">
 <ul>
 <li><strong>The Agent-Ready Repo Guide:</strong> what goes in an instruction file, in what order, and how to write rules agents actually follow.</li>
@@ -90,7 +92,7 @@ footer.site{margin-top:64px;border-top:1px solid var(--bd);padding:24px 0 40px;f
 </main>
 <footer class="site"><div class="wrap cols">
 <div><b style="color:var(--fg)">Ready Repo</b><br>Tools that make codebases easy for AI coding agents.</div>
-<div><a href="about/">About &amp; contact</a><br><a href="terms/">Refunds, licence &amp; privacy</a><br><a href="free/">Free tools</a></div>
+<div><a href="about/">About &amp; contact</a><br><a href="terms/">Refunds, licence &amp; privacy</a><br><a href="free/">Free tools</a><br><a href="generator/">Free AGENTS.md generator</a><br><a href="tailored/">Tailored AGENTS.md (£29)</a></div>
 <div>Not affiliated with Anthropic, OpenAI, GitHub, Google or Cursor; product names belong to their owners.<br>&copy; 2026 Ready Repo</div>
 </div></footer>
 </body>

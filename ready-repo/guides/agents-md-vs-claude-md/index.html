@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md vs CLAUDE.md: which one do you need? | Ready Repo</title>
+<meta name="description" content="What AGENTS.md and CLAUDE.md are, which coding agents read each one, and the simple setup that keeps one set of instructions for Claude Code, Codex, Cursor, Copilot and Gemini.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/ready-repo/guides/agents-md-vs-claude-md/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<meta property="og:title" content="AGENTS.md vs CLAUDE.md: which one do you need? | Ready Repo"><meta property="og:description" content="What AGENTS.md and CLAUDE.md are, which coding agents read each one, and the simple setup that keeps one set of instructions for Claude Code, Codex, Cursor, Copilot and Gemini."><meta property="og:type" content="website">
+<style>:root{--bg:#f7f8fb;--fg:#141a2b;--mut:#525a6e;--card:#fff;--bd:#dfe3ec;--acc:#2a4bb3;--acc-fg:#fff;--amber:#c98a12;--code:#eef1f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--fg:#e8ebf3;--mut:#a2a9bb;--card:#161d2d;--bd:#2a3347;--acc:#8fa8ff;--acc-fg:#0f1420;--amber:#f5b942;--code:#1c2438}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--bd)}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font:700 1.15rem ui-monospace,"SF Mono",Menlo,Consolas,monospace}.brand svg{width:32px;height:32px}
+nav a{color:var(--fg);text-decoration:none;margin-left:16px;font-size:.95rem}nav a:first-child{margin-left:0}nav a:hover{color:var(--acc)}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em}h1{font-size:clamp(1.9rem,6vw,2.7rem);margin:.2em 0 .35em}h2{font-size:1.5rem;margin:2em 0 .5em}
+.hero{padding:48px 0 8px}.lead{font-size:1.15rem;color:var(--mut)}
+.kicker{display:inline-block;font:600 .8rem ui-monospace,Menlo,Consolas,monospace;color:var(--amber);letter-spacing:.04em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--acc);color:var(--acc-fg);padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px 22px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}.trust div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:.92rem;color:var(--mut)}.trust b{display:block;color:var(--fg)}
+ul{padding-left:20px}li{margin:6px 0}
+code,pre{background:var(--code);border-radius:6px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}code{padding:1px 5px}pre{padding:14px;overflow-x:auto}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+.muted{color:var(--mut);font-size:.93rem}
+footer.site{margin-top:64px;border-top:1px solid var(--bd);padding:24px 0 40px;font-size:.9rem;color:var(--mut)}footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.bt{font:700 1.12rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}textarea{width:100%;min-height:340px;background:var(--code);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}input[type=url],input[type=text]{flex:1 1 280px;min-width:0;padding:13px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:16px system-ui,sans-serif}button{font:600 1rem system-ui,sans-serif;cursor:pointer;border:0}.btn.sm{padding:8px 14px;font-size:.9rem}.status{margin:10px 0;color:var(--mut)}.status.bad{color:#c0392b}.price{font-size:2rem;font-weight:700}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16213e"/><path d="M20 18h-6v28h6M44 18h6v28h-6" fill="none" stroke="#e9edf7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 33l6 6 13-14" fill="none" stroke="#f5b942" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bt">Ready Repo</span></a>
+<nav><a href="../../generator/">Free generator</a><a href="../../tailored/">Done for you</a><a href="../../about/">About</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="kicker">Guide</span>
+<h1>AGENTS.md vs CLAUDE.md: which one do you need?</h1>
+<p class="lead">Short answer: write your instructions once in <code>AGENTS.md</code>, and add a one-line <code>CLAUDE.md</code> that imports it. Here's why, and what each tool reads.</p>
+</section>
+
+<h2>What they are</h2>
+<p><strong><code>AGENTS.md</code></strong> is an open, tool-neutral convention: a Markdown file at the root of a repo (and optionally in subfolders) that tells AI coding agents how to build, test and behave in that codebase. Codex, Cursor, Gemini CLI, Aider, Zed, GitHub Copilot's coding agent and many others read it.</p>
+<p><strong><code>CLAUDE.md</code></strong> is Claude Code's own memory file. Claude Code loads it at the start of every session, from the repo root, parent folders, subfolders you work in, and your home directory (<code>~/.claude/CLAUDE.md</code>).</p>
+
+<h2>Does Claude Code read AGENTS.md?</h2>
+<p>Recent versions of Claude Code fall back to <code>AGENTS.md</code> when a folder has no <code>CLAUDE.md</code>. But many teams pin older versions, and once you add a <code>CLAUDE.md</code> for Claude-specific notes the fallback no longer applies. The setup that works everywhere is a <code>CLAUDE.md</code> that imports the shared file:</p>
+<pre># CLAUDE.md
+
+@AGENTS.md
+
+&lt;!-- Claude-only notes below, e.g. which subagents or slash commands to use --&gt;</pre>
+<p>The <code>@path</code> line is Claude Code's import syntax: the imported file is loaded as if its text were in <code>CLAUDE.md</code>.</p>
+
+<h2>Which file each tool reads</h2>
+<div class="card" style="overflow-x:auto">
+<table style="border-collapse:collapse;width:100%;font-size:.95rem">
+<thead><tr><th style="text-align:left;padding:6px">Tool</th><th style="text-align:left;padding:6px">Reads</th><th style="text-align:left;padding:6px">Pointer to add</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px">Claude Code</td><td style="padding:6px"><code>CLAUDE.md</code> (AGENTS.md as a fallback in recent versions)</td><td style="padding:6px"><code>CLAUDE.md</code> with <code>@AGENTS.md</code></td></tr>
+<tr><td style="padding:6px">OpenAI Codex</td><td style="padding:6px"><code>AGENTS.md</code></td><td style="padding:6px">none</td></tr>
+<tr><td style="padding:6px">Cursor</td><td style="padding:6px"><code>AGENTS.md</code>, <code>.cursor/rules/*.mdc</code></td><td style="padding:6px">optional <code>.mdc</code> rule</td></tr>
+<tr><td style="padding:6px">GitHub Copilot</td><td style="padding:6px"><code>AGENTS.md</code> (coding agent), <code>.github/copilot-instructions.md</code></td><td style="padding:6px"><code>copilot-instructions.md</code> pointing to AGENTS.md</td></tr>
+<tr><td style="padding:6px">Gemini CLI</td><td style="padding:6px"><code>GEMINI.md</code>, or AGENTS.md if configured</td><td style="padding:6px"><code>GEMINI.md</code> pointer</td></tr>
+<tr><td style="padding:6px">Aider</td><td style="padding:6px">files passed with <code>--read</code> / <code>CONVENTIONS.md</code></td><td style="padding:6px"><code>read: AGENTS.md</code> in <code>.aider.conf.yml</code></td></tr>
+</tbody></table>
+</div>
+<p class="muted">Tools change fast; check each tool's docs for the current behaviour.</p>
+
+<h2>Why not just copy the file?</h2>
+<p>Copies drift. Someone fixes the test command in <code>CLAUDE.md</code>, Cursor keeps the old one, and agents start disagreeing. One source of truth plus tiny pointer files avoids that. A symlink (<code>ln -s AGENTS.md CLAUDE.md</code>) also works on macOS and Linux, but breaks for Windows contributors without symlink support, so the import is safer.</p>
+
+<h2>What to put in AGENTS.md</h2>
+<ol>
+<li>Exact commands: install, run one test, run all tests, lint, type-check, and a single "before you finish" line.</li>
+<li>Layout, with generated folders marked "never edit".</li>
+<li>Conventions agents can't infer: package manager, where new code goes, error handling.</li>
+<li>Boundaries: ask before adding dependencies, touching migrations or CI; never read secrets or push to main.</li>
+<li>Gotchas a new contributor hits in week one.</li>
+</ol>
+<div class="card" style="margin-top:24px">
+<b>Get a draft for your repo in seconds</b>
+<p>Our <a href="../../generator/">free AGENTS.md generator</a> reads a public GitHub repo and fills in the real commands from its package files and CI, plus the <code>CLAUDE.md</code> import. Or have us <a href="../../tailored/">write the whole thing for your repo for £29</a>.</p>
+<div class="row"><a class="btn" href="../../generator/">Try the free generator</a></div>
+</div>
+
+</main>
+<footer class="site"><div class="wrap cols">
+<div><b style="color:var(--fg)">Ready Repo</b><br>Instruction files that make codebases easy for AI coding agents.</div>
+<div><a href="../../generator/">Free AGENTS.md generator</a><br><a href="../../tailored/">Tailored AGENTS.md (£29)</a><br><a href="../../#kit">Template kit (£9)</a><br><a href="../../guides/agents-md-vs-claude-md/">AGENTS.md vs CLAUDE.md</a></div>
+<div><a href="../../about/">About &amp; contact</a><br><a href="../../terms/">Refunds, licence &amp; privacy</a><br>Not affiliated with Anthropic, OpenAI, GitHub, Google or Cursor.<br>&copy; 2026 Ready Repo</div>
+</div></footer>
+</body>
+</html>
