@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidy Desk: small spreadsheet, data and script jobs from $5</title>
+<meta name="description" content="Fixed-price micro-jobs: spreadsheet formula fixes, CSV cleanup, small Python or Apps Script automations, listing rewrites. Delivered within 24 hours.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f5f66;--card:#fff;--line:#e6e3dc;--accent:#1f6f5c;--accent-fg:#fff;--code:#f2efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#141515;--fg:#ececec;--muted:#a3a3aa;--card:#1d1f1f;--line:#2f3232;--accent:#4fb79a;--accent-fg:#0d1a16;--code:#262929}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{padding:48px 0 24px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:40px 0 12px}
+p.lead{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:640px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column}
+.card h3{margin:0 0 4px;font-size:18px}
+.price{font-size:28px;font-weight:700;margin:4px 0 8px}
+.card ul{padding-left:18px;margin:0 0 16px;color:var(--muted);flex:1}
+.btn{display:inline-block;text-align:center;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;padding:12px 16px;border-radius:8px}
+.btn:hover{filter:brightness(1.08)}
+pre{background:var(--code);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+ol li{margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:28px}.brand img{width:36px;height:36px}.brand small{font-weight:400;color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;padding:40px 0;border-top:1px solid var(--line);margin-top:48px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><img src="logo.svg" alt=""><span>Tidy Desk <small>· small jobs, done properly</small></span></div>
+<h1>Small spreadsheet, data and script jobs, at a fixed price</h1>
+<p class="lead">Broken formula? Messy CSV export? A repetitive task that a short script could do? Pick a fixed price, tell us what you need, and get the finished file on your private order page within 24 hours.</p>
+<a class="btn" href="#prices">See prices</a>
+</header>
+
+<h2 id="prices">Prices</h2>
+<div class="grid">
+<div class="card"><h3>Quick Fix</h3><div class="price">$5</div>
+<ul><li>One Excel or Google Sheets formula fixed or written (XLOOKUP, SUMIFS, IF, dates, #N/A errors)</li><li>Or up to 300 words proofread</li><li>Plain-English note so you can do the next one yourself</li></ul>
+<a class="btn" href="https://buy.stripe.com/eVq6oIdZG8A5cQUc3F7wA01">Order Quick Fix, $5</a></div>
+<div class="card"><h3>Data Cleanup</h3><div class="price">$10</div>
+<ul><li>Up to 2,000 rows: remove duplicates, fix dates, split or merge columns, standardise names and numbers</li><li>Or 3 product listings rewritten (titles, descriptions, tags)</li><li>Clean CSV/XLSX plus a change log</li></ul>
+<a class="btn" href="https://buy.stripe.com/28EfZi9Jqg2xeZ24Bd7wA02">Order Data Cleanup, $10</a></div>
+<div class="card"><h3>Small Script</h3><div class="price">$15</div>
+<ul><li>One Python or Google Apps Script automation, under ~100 lines</li><li>Rename files, merge CSVs, reformat exports, email a sheet on a schedule</li><li>Tested on sample data, with run instructions</li></ul>
+<a class="btn" href="https://buy.stripe.com/8x27sMaNu5nTcQUd7J7wA03">Order Small Script, $15</a></div>
+</div>
+
+<h2>How it works</h2>
+<ol>
+<li>Pick a price and pay securely through Stripe.</li>
+<li>At checkout, describe the job and paste a share link to your file (Google Drive, Sheets or Dropbox, set to "anyone with the link can view").</li>
+<li>After paying you land on your private order page. Bookmark it: your finished file and notes appear there within 24 hours, encrypted so only your link can open them.</li>
+<li>Not what you asked for? One free revision. Can't be done? Full refund.</li>
+</ol>
+
+<h2>Sample work</h2>
+<h3>CSV cleanup (before and after)</h3>
+<div class="scroll"><table>
+<tr><th>Before</th><th>After</th></tr>
+<tr><td><code>&nbsp;jane SMITH , Jane.Smith@Example.com, 03/11/2025, london, "£1,200.00"</code></td><td><code>Jane Smith, jane.smith@example.com, 2025-11-03, London, 1200.00</code></td></tr>
+<tr><td><code>bob o'neil, BOB@mail.co.uk, 11 Mar 2025, " Leeds ", £85</code></td><td><code>Bob O'Neil, bob@mail.co.uk, 2025-03-11, Leeds, 85.00</code></td></tr>
+<tr><td><code>ALI KHAN, ali.khan@mail.com, 2025/03/14, MANCHESTER, "1,050"</code></td><td><code>Ali Khan, ali.khan@mail.com, 2025-03-14, Manchester, 1050.00</code></td></tr>
+</table></div>
+<p>Plus duplicate rows removed and a change log of every edit.</p>
+
+<h3>Broken lookup fixed</h3>
+<p>Brief: "My price lookup shows #N/A for half the rows and the total is wrong."</p>
+<pre>Before: =VLOOKUP(A2, Prices!A1:B50, 2)
+After:  =XLOOKUP(TRIM(A2), Prices!$A$2:$A$500, Prices!$B$2:$B$500, "Not found")</pre>
+<p>Three causes found and explained: approximate match on an unsorted list, a range that shifted when copied down, and numbers stored as text.</p>
+
+<h2>Refunds and revisions</h2>
+<ul>
+<li>One free revision if the result doesn't match your brief.</li>
+<li>If the job can't be done as described, you get a full refund to your card through Stripe.</li>
+<li>If your job turns out bigger than the tier you paid for, we say so before starting and you choose: pay the difference or get a full refund.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>The work is done by an AI assistant working for Felix and checked against your brief before delivery.</li>
+<li>We never log into your accounts. Share only the file the job needs, and remove anything sensitive first.</li>
+<li>Not offered: coursework to submit as your own, fake reviews, or anything unlawful.</li>
+</ul>
+
+<footer><strong>Tidy Desk</strong> · fixed-price spreadsheet, data and script jobs · Payments handled securely by Stripe. Our business email address is being set up; it will be listed here and on every order page.</footer>
+</div>
+</body>
+</html>
