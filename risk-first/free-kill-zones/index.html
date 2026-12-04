@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kill zone times (UK and New York) + free kill zones indicator for TradingView | Risk-First</title><meta name="description" content="ICT-style kill zone times for Asia, London and New York in New York and UK time, with a free TradingView indicator that draws each session&#x27;s high and low.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/risk-first/free-kill-zones/">
+<meta property="og:title" content="Kill zone times (UK and New York) + free kill zones indicator for TradingView | Risk-First"><meta property="og:description" content="ICT-style kill zone times for Asia, London and New York in New York and UK time, with a free TradingView indicator that draws each session&#x27;s high and low."><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/rf.css">
+</head><body><div class="risk"><div class="wrap"><b>Risk warning:</b> trading involves risk of loss. Education only, not financial advice. Backtested results are hypothetical.</div></div>
+<div class="wrap"><header class="top"><a class="brand" href="../"><img src="../favicon.svg" alt="" width="30" height="30"><span>Risk-First <small>Trading tools</small></span></a><nav><a href="../indicators/">Indicators</a><a href="../free-kill-zones/" class=on>Free indicator</a><a href="../research/orb-backtest/">Research</a><a href="../position-sizing/">Learn</a><a href="../about/">About</a></nav></header><main><section class="hero"><span class="eyebrow"><span class="tag free">Free indicator</span></span>
+<h1>Kill zone times in New York and UK time, plus a free TradingView indicator</h1>
+<p class="lead">"Kill zones" are the session windows many intraday traders watch: the Asian range, the London open and the New York open. Here are the usual times, converted for the UK, and a free script that draws them for you.</p></section>
+<h2>Kill zone times</h2>
+<div class="tbl"><table><tr><th>Window</th><th>New York time</th><th>UK time (most of the year)</th><th>UK time (gap weeks in Mar and Oct/Nov)</th></tr>
+<tr><td>Asia</td><td>20:00 to 00:00</td><td>01:00 to 05:00</td><td>00:00 to 04:00</td></tr>
+<tr><td>London open</td><td>02:00 to 05:00</td><td>07:00 to 10:00</td><td>06:00 to 09:00</td></tr>
+<tr><td>New York open</td><td>07:00 to 10:00</td><td>12:00 to 15:00</td><td>11:00 to 14:00</td></tr>
+<tr><td>London close</td><td>10:00 to 12:00</td><td>15:00 to 17:00</td><td>14:00 to 16:00</td></tr></table></div>
+<p class="muted">New York is usually 5 hours behind the UK. The US changes clocks about three weeks before the UK in March and one week after it in October/November; in those gap weeks the difference is 4 hours. The indicator reads times in New York time by default, so TradingView handles this for you.</p>
+<div class="chart"><img src="../assets/charts/kill-zones.svg" alt="Session kill zones on BTCUSDT 15-minute" loading="lazy"></div>
+<p class="cap">What the indicator draws: each window's high and low, with dotted lines that stay until price trades through them. Illustration from real data.</p>
+<h2>Get the free indicator</h2><ol>
+<li>Open TradingView, then the <b>Pine Editor</b> tab at the bottom of the chart.</li>
+<li>Delete what's there, paste the code below, click <b>Save</b>, then <b>Add to chart</b>.</li>
+<li>Use a 1-hour chart or lower. Change times, colours and time zone in the settings.</li></ol>
+<p><button class="btn" id="copy" type="button">Copy the code</button> <span class="muted" id="copied"></span></p>
+<pre id="code">// This Pine Script source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © Risk-First (risk-first tools for self-directed traders)
+// Educational tool only. Not financial advice. Trading involves risk of loss.
+// Marks four intraday &quot;kill zone&quot; sessions, a popular public concept that splits the day into
+// Asia, London open, New York open and London close windows. Boxes show each window&#x27;s high and low;
+// optional dotted lines carry those highs and lows forward until price trades through them.
+//@version=5
+indicator(&quot;Risk-First Session Kill Zones&quot;, shorttitle=&quot;RF Kill Zones&quot;, overlay=true, max_boxes_count=500, max_lines_count=500)
+
+tz = input.string(&quot;America/New_York&quot;, &quot;Session time zone&quot;, options=[&quot;America/New_York&quot;, &quot;Europe/London&quot;, &quot;UTC&quot;, &quot;Asia/Tokyo&quot;], tooltip=&quot;The session times below are read in this time zone. The defaults are New York times.&quot;)
+
+grpS = &quot;Sessions (start-end)&quot;
+showA = input.bool(true, &quot;Asia&quot;, group=grpS, inline=&quot;a&quot;)
+sessA = input.session(&quot;2000-0000&quot;, &quot;&quot;, group=grpS, inline=&quot;a&quot;)
+colA = input.color(color.new(#7e57c2, 85), &quot;&quot;, group=grpS, inline=&quot;a&quot;)
+showL = input.bool(true, &quot;London open&quot;, group=grpS, inline=&quot;l&quot;)
+sessL = input.session(&quot;0200-0500&quot;, &quot;&quot;, group=grpS, inline=&quot;l&quot;)
+colL = input.color(color.new(#2196f3, 85), &quot;&quot;, group=grpS, inline=&quot;l&quot;)
+showN = input.bool(true, &quot;New York open&quot;, group=grpS, inline=&quot;n&quot;)
+sessN = input.session(&quot;0700-1000&quot;, &quot;&quot;, group=grpS, inline=&quot;n&quot;)
+colN = input.color(color.new(#4cc38a, 85), &quot;&quot;, group=grpS, inline=&quot;n&quot;)
+showC = input.bool(false, &quot;London close&quot;, group=grpS, inline=&quot;c&quot;)
+sessC = input.session(&quot;1000-1200&quot;, &quot;&quot;, group=grpS, inline=&quot;c&quot;)
+colC = input.color(color.new(#f0b429, 85), &quot;&quot;, group=grpS, inline=&quot;c&quot;)
+
+grpO = &quot;Options&quot;
+showLabels = input.bool(true, &quot;Show session names&quot;, group=grpO)
+extendLevels = input.bool(true, &quot;Extend each session&#x27;s high and low until traded through&quot;, group=grpO)
+keepDays = input.int(10, &quot;Sessions to keep on the chart (each)&quot;, minval=1, maxval=100, group=grpO)
+
+intraday = timeframe.isintraday and timeframe.in_seconds() &lt;= 3600
+
+zone(bool show, string sess, color col, string name) =&gt;
+    var box bx = na
+    var float hi = na
+    var float lo = na
+    var line hiL = na
+    var line loL = na
+    var array&lt;box&gt; boxes = array.new&lt;box&gt;()
+    inS = show and intraday and not na(time(timeframe.period, sess, tz))
+    started = inS and not inS[1]
+    ended = not inS and inS[1]
+    if started
+        hi := high
+        lo := low
+        bx := box.new(bar_index, high, bar_index, low, border_color=color.new(col, 30), bgcolor=col, text=showLabels ? name : &quot;&quot;, text_size=size.small, text_color=color.new(col, 10), text_halign=text.align_left, text_valign=text.align_top)
+        array.push(boxes, bx)
+        if array.size(boxes) &gt; keepDays
+            box.delete(array.shift(boxes))
+    else if inS
+        hi := math.max(hi, high)
+        lo := math.min(lo, low)
+        box.set_top(bx, hi)
+        box.set_bottom(bx, lo)
+        box.set_right(bx, bar_index)
+    if ended and extendLevels
+        hiL := line.new(bar_index - 1, hi, bar_index, hi, color=color.new(col, 0), style=line.style_dotted, width=1)
+        loL := line.new(bar_index - 1, lo, bar_index, lo, color=color.new(col, 0), style=line.style_dotted, width=1)
+    if not inS and not ended
+        if not na(hiL)
+            if high &gt; line.get_y1(hiL)
+                line.set_x2(hiL, bar_index)
+                hiL := na
+            else
+                line.set_x2(hiL, bar_index)
+        if not na(loL)
+            if low &lt; line.get_y1(loL)
+                line.set_x2(loL, bar_index)
+                loL := na
+            else
+                line.set_x2(loL, bar_index)
+    inS
+
+inA = zone(showA, sessA, colA, &quot;Asia&quot;)
+inL = zone(showL, sessL, colL, &quot;London&quot;)
+inN = zone(showN, sessN, colN, &quot;New York&quot;)
+inC = zone(showC, sessC, colC, &quot;London close&quot;)
+
+alertcondition(inL and not inL[1], &quot;London window opened&quot;, &quot;London kill zone window has started&quot;)
+alertcondition(inN and not inN[1], &quot;New York window opened&quot;, &quot;New York kill zone window has started&quot;)
+
+if barstate.islast and not intraday
+    var label warn = label.new(bar_index, high, &quot;Kill zones need an intraday chart (1h or lower)&quot;, style=label.style_label_down, color=color.new(color.gray, 20), textcolor=color.white)
+</pre>
+<h2>Want more than session boxes?</h2>
+<p>The <a href="../indicators/liquidity-map/">Liquidity Map</a> marks fair value gaps, order blocks and sweeps of those session highs and lows. <a href="../indicators/orb-pro/">ORB Pro</a> marks the New York opening range. Both are in the <a href="../indicators/market-structure-suite/">Market Structure Suite</a>.</p>
+<p class="notice">Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them.</p>
+<script>document.getElementById('copy').onclick=function(){var t=document.getElementById('code').innerText;navigator.clipboard.writeText(t).then(function(){document.getElementById('copied').textContent='Copied. Paste it into the Pine Editor.'},function(){document.getElementById('copied').textContent='Select the code below and copy it.'})}</script></main><footer><div class="cols">
+<div><b style="color:var(--text)">Risk-First</b><br>Market-structure indicators and honest trading education for TradingView users. UK based.</div>
+<div><a href="../indicators/">Indicators</a><br><a href="../indicators/market-structure-suite/">Market Structure Suite</a><br><a href="../free-kill-zones/">Free Kill Zones indicator</a><br><a href="../free-risk-label/">Free Risk Label script</a></div>
+<div><a href="../research/orb-backtest/">ORB backtest report</a><br><a href="../position-sizing/">Position sizing</a><br><a href="../why-backtests-lie/">Why backtests lie</a><br><a href="../#calc">Position size calculator</a></div>
+<div><a href="../about/">About and contact</a><br><a href="../about/#refunds">14-day refunds</a><br><a href="../about/#terms">Terms</a><br><a href="../about/#privacy">Privacy</a></div>
+</div>
+<p class="disc"><b>Important:</b> Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Nothing on this site is a recommendation to buy, sell or hold any instrument, and we do not provide signals, managed accounts or personal advice. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them. TradingView is a trademark of TradingView, Inc.; Risk-First is not affiliated with TradingView. Some links may be affiliate links; where they are, the page says so next to the link.</p>
+</footer></div></body></html>

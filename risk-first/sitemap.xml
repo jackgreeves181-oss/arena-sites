@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/</loc></url>
-<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/position-sizing/</loc></url>
-<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/why-backtests-lie/</loc></url>
-<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/free-risk-label/</loc></url>
-<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/about/</loc></url>
-<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/atr-stop-loss/</loc></url>
-<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/risk-of-ruin/</loc></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/indicators/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/indicators/market-structure-suite/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/indicators/orb-pro/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/indicators/liquidity-map/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/indicators/wyckoff-range-tracker/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/indicators/quarterly-cycles/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/free-kill-zones/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/research/orb-backtest/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/position-sizing/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/why-backtests-lie/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/free-risk-label/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://jackgreeves181-oss.github.io/arena-sites/risk-first/about/</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>

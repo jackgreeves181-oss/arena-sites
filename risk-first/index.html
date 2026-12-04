@@ -1,33 +1,26 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Risk-First: free position size calculator and honest TradingView tools</title>
-<meta name="description" content="Free position size calculator (by % risk and stop distance), plus Pine Script tools for risk-based sizing, key levels and honest backtesting. Education only, not financial advice.">
-<style>
-:root{--bg:#0f1419;--card:#18202a;--text:#e6edf3;--muted:#9aa7b4;--accent:#4cc38a;--warn:#f0b429;--line:#2a3542}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:24px 16px}
-h1{font-size:2rem;line-height:1.2;margin:.5em 0}h2{margin-top:2em}
-.notice{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:.92rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
-label{display:block;font-size:.9rem;color:var(--muted);margin-top:10px}
-input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b1016;color:var(--text);font-size:1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.out{font-size:1.1rem}.out b{color:var(--accent)}
-.btn{display:inline-block;background:var(--accent);color:#06130c;font-weight:700;padding:12px 20px;border-radius:8px;text-decoration:none}
-.muted{color:var(--muted);font-size:.9rem}ul{padding-left:1.2em}
-footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted);font-size:.85rem}
-</style>
-<style>.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}.top nav{display:flex;flex-wrap:wrap;gap:4px 16px}.top nav a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:6px 0}.top nav a:hover{color:var(--text)}footer a{color:var(--accent)}</style>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-</head>
-<body><div class="wrap">
-<header class="top"><a class="brand" href="./"><img src="./favicon.svg" alt="" width="28" height="28"><span>Risk-First</span></a><nav><a href="./position-sizing/">Position sizing</a><a href="./why-backtests-lie/">Backtests</a><a href="./risk-of-ruin/">Risk of ruin</a><a href="./free-risk-label/">Free script</a><a href="./about/">About</a></nav></header>
-<p class="notice"><b>Education only, not financial advice.</b> Trading involves risk of loss, and leveraged products can lose money quickly. Nothing here tells you what or when to trade.</p>
-
-<h1>How big should this position be?</h1>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk-First: TradingView indicators for ORB, fair value gaps, order blocks, Wyckoff and quarterly theory</title><meta name="description" content="Market-structure indicators for TradingView with transparent rules, honest backtests and a free position size calculator. ORB, FVG, order blocks, liquidity sweeps, Wyckoff ranges, quarterly cycles.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/risk-first/">
+<meta property="og:title" content="Risk-First: TradingView indicators for ORB, fair value gaps, order blocks, Wyckoff and quarterly theory"><meta property="og:description" content="Market-structure indicators for TradingView with transparent rules, honest backtests and a free position size calculator. ORB, FVG, order blocks, liquidity sweeps, Wyckoff ranges, quarterly cycles."><meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/rf.css">
+</head><body><div class="risk"><div class="wrap"><b>Risk warning:</b> trading involves risk of loss. Education only, not financial advice. Backtested results are hypothetical.</div></div>
+<div class="wrap"><header class="top"><a class="brand" href=""><img src="favicon.svg" alt="" width="30" height="30"><span>Risk-First <small>Trading tools</small></span></a><nav><a href="indicators/">Indicators</a><a href="free-kill-zones/">Free indicator</a><a href="research/orb-backtest/">Research</a><a href="position-sizing/">Learn</a><a href="about/">About</a></nav></header><main><section class="hero"><span class="eyebrow">Trading education · TradingView tools</span>
+<h1>Market structure, marked cleanly.<br>Tested honestly.</h1>
+<p class="lead">Risk-First builds TradingView indicators for the concepts traders actually study (opening ranges, fair value gaps, order blocks, liquidity sweeps, Wyckoff ranges, quarterly cycles), with every rule written down, and publishes what happens when you test them with real costs.</p>
+<div class="btns"><a class="btn" href="indicators/">See the indicators</a><a class="btn alt" href="free-kill-zones/">Free Kill Zones indicator</a></div></section>
+<div class="chart"><img src="assets/charts/orb-pro.svg" alt="ORB Pro illustration on SPY 5-minute"></div>
+<p class="cap">ORB Pro's marks on SPY, 3 Dec 2026, drawn from real data with the same rules. Illustration only.</p>
+<h2>The ladder</h2><p>Start free. Pay only for the tools you'll use.</p>
+<div class="grid ladder"><div class="card"><span class="tag free">Free</span><h3>Session Kill Zones</h3><p>Asia, London and New York windows with highs and lows that stay until taken.</p><a class="btn alt" href="free-kill-zones/">Get it free</a></div>
+<div class="card"><span class="tag">£29</span><h3>ORB Pro</h3><p>Opening range breakout, marked cleanly and tested honestly.</p><a class="btn alt" href="indicators/orb-pro/">Details</a></div><div class="card"><span class="tag">£39</span><h3>Liquidity Map</h3><p>Fair value gaps, order blocks and liquidity sweeps, with rules you can read.</p><a class="btn alt" href="indicators/liquidity-map/">Details</a></div><div class="card"><span class="tag">£39</span><h3>Wyckoff Range Tracker</h3><p>Find trading ranges and see how price tests their edges.</p><a class="btn alt" href="indicators/wyckoff-range-tracker/">Details</a></div><div class="card"><span class="tag">£29</span><h3>Quarterly Cycles</h3><p>Split any cycle into four quarters and mark the Q2 open.</p><a class="btn alt" href="indicators/quarterly-cycles/">Details</a></div>
+<div class="card"><span class="tag best">Best value · £79</span><h3>Market Structure Suite</h3><p>All four indicators, the ORB backtester and the Risk-First Toolkit (£148 separately).</p><a class="btn" href="indicators/market-structure-suite/">Get the Suite</a></div>
+<div class="card"><span class="tag">Coming soon</span><h3>Market Structure Playbook</h3><p>The full course: the theory behind each concept, how to test it, how to size and manage risk. Not on sale until it's finished.</p></div></div>
+<h2>Why "Risk-First"?</h2><div class="grid">
+<div class="card"><h3>Rules, not mystique</h3><p>Every indicator page lists the exact rules it uses. You can check every mark by hand.</p></div>
+<div class="card"><h3>Honest numbers</h3><p>We publish full backtests: every year, costs, drawdowns, losing streaks. Our first one found the plain ORB on BTC turned a profit factor of 1.19 before costs into 0.58 after typical retail fees. <a href="research/orb-backtest/">Read it</a>.</p></div>
+<div class="card"><h3>Risk before reward</h3><p>Our tools show what a trade can cost before they show anything else. No signals, no P&amp;L screenshots, no promises.</p></div></div>
+<h2 id="free-calculator">Free position size calculator</h2>
 <p>Decide how much of your account you're willing to lose if you're wrong, decide where your stop goes, and the size follows. Free, runs in your browser, nothing is sent anywhere.</p>
 
 <div class="card" id="calc">
@@ -56,13 +49,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
 <p><a class="btn" id="buy" href="https://buy.stripe.com/eVq3cw7BidUp6sw4Bd7wA0f">Get the toolkit: £12</a></p>
 <p class="muted">One-time payment of £12 through Stripe (card, Apple Pay, Google Pay). Instant download: a ZIP with 4 Pine Script v5 files (.pine) and a 5-page PDF guide. 14-day refund if it is not for you; see <a href="about/#refunds" style="color:#4cc38a">refunds</a>.</p>
 
-<p class="muted"><a href="position-sizing/" style="color:#4cc38a">Position sizing, explained</a> · <a href="why-backtests-lie/" style="color:#4cc38a">Why backtests lie</a> · <a href="atr-stop-loss/" style="color:#4cc38a">ATR stop loss</a> · <a href="risk-of-ruin/" style="color:#4cc38a">Risk of ruin calculator</a> · <a href="free-risk-label/" style="color:#4cc38a">Free Pine script</a></p>
-<footer>
-<p><b>Risk-First</b> · Risk tools and plain-English education for self-directed traders. <a href="./about/">About, contact, refunds and privacy</a></p>
-<p>Educational material only. Not financial advice and not a recommendation to buy, sell or hold anything. Trading involves risk of loss. Any backtest results produced with these tools are hypothetical and do not predict future results.</p>
-<p>Some links on this site may be affiliate links; where they are, the page says so next to the link.</p>
-</footer>
-</div>
+<p class="muted"><a href="position-sizing/" style="color:#4cc38a">Position sizing, explained</a> · <a href="why-backtests-lie/" style="color:#4cc38a">Why backtests lie</a> · <a href="free-risk-label/" style="color:#4cc38a">Free Pine script</a></p>
 <script>
 const $=id=>document.getElementById(id);
 function fmt(n,d){return isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:d}):'-'}
@@ -76,4 +63,11 @@ function calc(){
 }
 document.querySelectorAll('#calc input,#calc select').forEach(el=>el.addEventListener('input',calc));calc();
 </script>
-</body></html>
+</main><footer><div class="cols">
+<div><b style="color:var(--text)">Risk-First</b><br>Market-structure indicators and honest trading education for TradingView users. UK based.</div>
+<div><a href="indicators/">Indicators</a><br><a href="indicators/market-structure-suite/">Market Structure Suite</a><br><a href="free-kill-zones/">Free Kill Zones indicator</a><br><a href="free-risk-label/">Free Risk Label script</a></div>
+<div><a href="research/orb-backtest/">ORB backtest report</a><br><a href="position-sizing/">Position sizing</a><br><a href="why-backtests-lie/">Why backtests lie</a><br><a href="#calc">Position size calculator</a></div>
+<div><a href="about/">About and contact</a><br><a href="about/#refunds">14-day refunds</a><br><a href="about/#terms">Terms</a><br><a href="about/#privacy">Privacy</a></div>
+</div>
+<p class="disc"><b>Important:</b> Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Nothing on this site is a recommendation to buy, sell or hold any instrument, and we do not provide signals, managed accounts or personal advice. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them. TradingView is a trademark of TradingView, Inc.; Risk-First is not affiliated with TradingView. Some links may be affiliate links; where they are, the page says so next to the link.</p>
+</footer></div></body></html>
