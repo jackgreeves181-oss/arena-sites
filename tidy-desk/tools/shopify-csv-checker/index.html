@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Shopify product CSV checker: find import errors by row | Tidy Desk</title>
+<meta name="description" content="Free Shopify product CSV checker. Find the rows behind 'options are not unique', 'Default Title already exists', 'Illegal quoting', missing headers and invalid values, fix the safe ones automatically, and download a clean file. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/tidy-desk/tools/shopify-csv-checker/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f5f66;--card:#fff;--line:#e6e3dc;--accent:#1f6f5c;--accent-fg:#fff;--code:#f2efe8;--err:#b42318;--warn:#9a6700;--ok:#1f6f5c}
+@media (prefers-color-scheme:dark){:root{--bg:#141515;--fg:#ececec;--muted:#a3a3aa;--card:#1d1f1f;--line:#2f3232;--accent:#4fb79a;--accent-fg:#0d1a16;--code:#262929;--err:#ff8a80;--warn:#e3b341;--ok:#4fb79a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:40px 0 8px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:36px 0 12px}
+.lead{font-size:18px;color:var(--muted);max-width:680px;margin:0 0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:24px;color:inherit;text-decoration:none}.brand img{width:36px;height:36px}.brand small{font-weight:400;color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer}
+.drop.over{border-color:var(--accent)}
+textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--accent);color:var(--accent-fg);text-decoration:none;font:600 15px system-ui,sans-serif;padding:11px 16px;border-radius:8px;margin:8px 8px 0 0}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.sum{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 4px}
+.pill{border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px;border:1px solid var(--line)}
+.e{color:var(--err)}.w{color:var(--warn)}.o{color:var(--ok)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+td code,li code{background:var(--code);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.cta{border-left:4px solid var(--accent)}
+ul li{margin-bottom:6px}
+footer{color:var(--muted);font-size:14px;padding:32px 0;border-top:1px solid var(--line);margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="../../"><img src="../../logo.svg" alt=""><span>Tidy Desk <small>· Shopify CSV import fixes</small></span></a>
+<h1>Free Shopify product CSV checker</h1>
+<p class="lead">Shopify rejected your product CSV? Drop the file here to see which rows break the import and why, in plain English. Safe problems are fixed for you and you can download the cleaned file.</p>
+<p class="small muted">Your file never leaves your computer: the check runs entirely in this browser tab.</p>
+</header>
+
+<div class="card">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a CSV file"><strong>Drop your products CSV here</strong><br><span class="muted small">or click to choose a file</span></div>
+<input type="file" id="file" accept=".csv,text/csv" hidden>
+<p class="small muted" style="margin:14px 0 6px">Or paste the CSV text:</p>
+<textarea id="paste" spellcheck="false" placeholder="Handle,Title,Option1 Name,Option1 Value,Variant Price,..."></textarea>
+<button class="btn" id="run">Check CSV</button><button class="btn ghost" id="sample">Try a sample with errors</button>
+</div>
+
+<div id="out"></div>
+
+<div class="card cta">
+<h3 style="margin-top:0">Still won't import? We'll fix it for you</h3>
+<p><strong>CSV Import Fix, £29:</strong> send us the file and the error Shopify shows. Within 24 hours you get a corrected CSV that imports cleanly, plus a note of every change. No login to your store needed. One free revision, or a full refund if it can't be done.</p>
+<a class="btn" href="../../#prices">See prices and order</a>
+</div>
+
+<h2>What it checks</h2>
+<ul>
+<li><strong>File and headers:</strong> UTF-8 encoding, stray or curly quotes ("Illegal quoting on line", "Missing or stray quote"), header names with extra spaces, duplicate or unknown headers, a missing Title or Handle column ("Invalid CSV header").</li>
+<li><strong>Products and handles:</strong> handles with spaces or capitals, a handle used by two separate products ("Ignored line because handle already exists"), a handle with no title ("did not contain product data").</li>
+<li><strong>Variants and options:</strong> two variants with the same options ("Validation failed: options are not unique"), extra variant rows with no option values ("The variant 'Default Title' already exists"), option values with no option name ("Option value provided for unknown options"), option names with missing values ("You need to add option values").</li>
+<li><strong>Values:</strong> blank or non-numeric prices, currency symbols, inventory policy not <code>deny</code> or <code>continue</code>, blank fulfillment service, non-numeric inventory, true/false columns, status, weight units, image URLs that aren't <code>https://</code>, SEO title and description length.</li>
+</ul>
+<p class="small muted">Rules follow Shopify's own help pages on product CSV files and common import problems, for both the current column names (URL handle, Price, Continue selling when out of stock) and the older ones (Handle, Variant Price, Variant Inventory Policy). It can't see your store, so it won't catch problems that depend on what's already there, such as metafield references or collections.</p>
+
+<h2>Guides to common errors</h2>
+<ul>
+<li><a href="../../guides/shopify-csv-options-not-unique/">Validation failed: options are not unique</a></li>
+<li><a href="../../guides/shopify-csv-default-title-already-exists/">The variant 'Default Title' already exists</a></li>
+<li><a href="../../guides/shopify-csv-illegal-quoting/">Illegal quoting on line / Missing or stray quote</a></li>
+</ul>
+
+<footer><strong>Tidy Desk</strong> · Shopify product CSV import fixes · a trading name of Felix, UK · <a href="../../#seller">Seller and privacy</a> · Not affiliated with Shopify.<br>This free tool is provided as is. Always keep a copy of your original file.</footer>
+</div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Column aliases: legacy name first, current name second.
+const COLS = {
+  handle:['handle','url handle'], title:['title'], body:['body (html)','description'], vendor:['vendor'],
+  type:['type'], tags:['tags'], published:['published','published on online store'], status:['status'],
+  o1n:['option1 name'], o1v:['option1 value'], o2n:['option2 name'], o2v:['option2 value'], o3n:['option3 name'], o3v:['option3 value'],
+  sku:['variant sku','sku'], grams:['variant grams','weight value (grams)'], tracker:['variant inventory tracker','inventory tracker'],
+  qty:['variant inventory qty','inventory quantity'], policy:['variant inventory policy','continue selling when out of stock'],
+  fulfil:['variant fulfillment service','fulfillment service'], price:['variant price','price'],
+  compare:['variant compare at price','compare-at price'], shipping:['variant requires shipping','requires shipping'],
+  taxable:['variant taxable','charge tax'], barcode:['variant barcode','barcodes'], img:['image src','product image url'],
+  imgpos:['image position'], imgalt:['image alt text'], gift:['gift card'], seot:['seo title'], seod:['seo description'],
+  vimg:['variant image','variant image url'], wunit:['variant weight unit','weight unit for display'], cost:['cost per item']
+};
+const OTHER = ['product category','standard product type','custom product type','collection','option1 linkedto','option2 linkedto','option3 linkedto',
+  'variant tax code','packed product length','packed product width','packed product height','packed product dimension unit',
+  'price / international','compare-at price / international','variant inventory adjust'];
+const KNOWN = new Set([].concat(...Object.values(COLS), OTHER));
+const isKnown = h => KNOWN.has(h) || / \/ /.test(h) || /^(product|variant)\.metafields\./.test(h) || /^google shopping/.test(h) || /^included \//.test(h);
+
+function parse(text){
+  const rows = []; let row = [], f = '', i = 0, q = false, line = 1, start = 1, issues = [];
+  const n = text.length;
+  while (i < n){
+    const c = text[i];
+    if (q){
+      if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i += 2; continue; } q = false; i++;
+        const nx = text[i]; if (nx !== undefined && nx !== ',' && nx !== '\n' && nx !== '\r'){ issues.push({line, msg:'Stray quote: text follows a closing quote inside a cell'}); }
+        continue; }
+      if (c === '\n') line++;
+      f += c; i++; continue;
+    }
+    if (c === '"'){ if (f === '') { q = true; i++; continue; } issues.push({line, msg:'Stray quote in the middle of a cell (Shopify: "Illegal quoting on line")'}); f += c; i++; continue; }
+    if (c === ','){ row.push(f); f = ''; i++; continue; }
+    if (c === '\r' || c === '\n'){ row.push(f); f = ''; rows.push({cells:row, line:start}); row = [];
+      if (c === '\r' && text[i+1] === '\n') i++; i++; line++; start = line; continue; }
+    f += c; i++;
+  }
+  if (q) issues.push({line:start, msg:'A quoted cell is never closed, so the rest of the file is read as one cell (Shopify: "Missing or stray quote")'});
+  if (f !== '' || row.length) { row.push(f); rows.push({cells:row, line:start}); }
+  return {rows: rows.filter(r => !(r.cells.length === 1 && r.cells[0] === '')), issues};
+}
+function toCSV(rows){
+  return rows.map(r => r.map(v => /[",\n\r]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v).join(',')).join('\n') + '\n';
+}
+const slug = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const BOOL = {'true':'true','false':'false','yes':'true','no':'false','y':'true','n':'false','1':'true','0':'false'};
+
+function check(text, sourceBytes){
+  const P = [], add = (sev, line, col, msg, fix) => P.push({sev, line, col, msg, fix});
+  let fixes = 0;
+  if (sourceBytes){
+    try { new TextDecoder('utf-8', {fatal:true}).decode(sourceBytes); }
+    catch(e){ add('e', '-', 'File', 'The file is not saved as UTF-8, so accented letters and symbols will show as strange characters or break the import.', 'In Excel use File > Save As > "CSV UTF-8". In Google Sheets, File > Download > CSV is already UTF-8.'); }
+  }
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const curly = (text.match(/[“”]/g) || []).length;
+  if (curly){ text = text.replace(/[“”]/g, '"'); }
+  const {rows, issues} = parse(text);
+  if (curly) { add('w', '-', 'File', curly + ' curly quote marks (“ ”) found. Excel sometimes adds these and Shopify reports "Missing or stray quote".', 'Replaced with straight quotes in the fixed file.'); fixes++; }
+  issues.forEach(x => add('e', x.line, '-', x.msg, 'Put the whole cell in straight double quotes and double any quote inside it ("" ), or remove the stray quote.'));
+  if (!rows.length){ add('e','-','File','No rows found.',''); return {P, fixed:null, stats:{}}; }
+
+  const rawHead = rows[0].cells, head = rawHead.map(h => h.trim().toLowerCase());
+  const seen = {};
+  rawHead.forEach((h, j) => {
+    if (h !== h.trim()){ add('w', 1, h.trim() || '(blank)', 'Header has extra spaces: "' + h + '". Shopify then reports "Invalid CSV header" or asks you to match columns.', 'Trimmed in the fixed file.'); fixes++; }
+    if (!head[j]) add('w', 1, 'column ' + (j+1), 'Blank header cell.', 'Delete the empty column, or give it a header.');
+    else if (seen[head[j]] !== undefined) add('e', 1, h.trim(), 'This header appears twice.', 'Keep one copy of the column.');
+    else if (!isKnown(head[j])) add('w', 1, h.trim(), 'Not a Shopify product column, so Shopify will ignore it or ask you to match it.', 'Rename it to the Shopify column it is meant to be, or delete it.');
+    seen[head[j]] = j;
+  });
+  const idx = {}; for (const k in COLS){ for (const a of COLS[k]) if (seen[a] !== undefined){ idx[k] = seen[a]; break; } }
+  if (idx.title === undefined) add('e', 1, 'Title', 'No Title column. Shopify needs a Title for every product.', 'Add a Title column.');
+  if (idx.handle === undefined) add('w', 1, 'Handle', 'No Handle (URL handle) column. Shopify will make handles from titles, but you need one to add variants or images, or to update products.', 'Add a Handle column with one handle per product, repeated on its variant and image rows.');
+
+  const width = rawHead.length;
+  const data = rows.slice(1).map(r => { const c = r.cells.slice(0); while (c.length < width) c.push(''); return {cells:c, line:r.line, short: r.cells.length !== width}; });
+  data.forEach(r => { if (r.short && r.cells.length > width) add('e', r.line, '-', 'This row has ' + r.cells.length + ' cells but the header has ' + width + '. A comma inside an unquoted cell usually causes this.', 'Wrap cells that contain commas in double quotes.'); });
+  const get = (r, k) => idx[k] === undefined ? '' : (r.cells[idx[k]] || '').trim();
+  const set = (r, k, v) => { if (idx[k] !== undefined && r.cells[idx[k]] !== v){ r.cells[idx[k]] = v; fixes++; } };
+
+  // Trim all cells in output.
+  data.forEach(r => r.cells.forEach((v, j) => { if (v !== v.trim() && !(j === idx.body)) { r.cells[j] = v.trim(); } }));
+
+  // Handles
+  const handleMap = {};
+  if (idx.handle !== undefined){
+    data.forEach(r => { const h = get(r,'handle'); if (!h) return;
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(h)){ const known = h in handleMap; const s = known ? handleMap[h] : (handleMap[h] = slug(h)); if (s){ if (!known) add('w', r.line, 'Handle', 'Handle "' + h + '" has spaces, capitals or symbols. Handles may use only lowercase letters, numbers and dashes.', 'Changed to "' + s + '" on every row of that product in the fixed file.'); set(r,'handle', s); } else add('e', r.line, 'Handle', 'Handle "' + h + '" has no usable letters or numbers.', 'Give the product a handle such as blue-cotton-tshirt.'); }
+    });
+  }
+  // Group products: consecutive rows with the same handle.
+  const groups = []; let cur = null;
+  data.forEach(r => { const h = idx.handle === undefined ? '#' + r.line : get(r,'handle');
+    if (!h){ add('e', r.line, 'Handle', 'Row has no handle, so Shopify can\'t tell which product it belongs to.', 'Fill in the handle of the product this row belongs to.'); cur = null; return; }
+    if (!cur || cur.h !== h){ cur = {h, rows:[]}; groups.push(cur); } cur.rows.push(r); });
+  const firstSeen = {};
+  groups.forEach(g => {
+    if (firstSeen[g.h] !== undefined) add('e', g.rows[0].line, 'Handle', 'Handle "' + g.h + '" was already used by a product starting on line ' + firstSeen[g.h] + '. Shopify will ignore these rows ("handle already exists").', 'If it is the same product, move these rows directly under the first ones. If it is a different product, give it its own handle.');
+    else firstSeen[g.h] = g.rows[0].line;
+  });
+
+  let products = 0, variants = 0;
+  groups.forEach(g => {
+    const first = g.rows[0];
+    products++;
+    if (!g.rows.some(r => get(r,'title'))) add('e', first.line, 'Title', 'Product "' + g.h + '" has no Title on any row. Shopify ignores it ("did not contain product data").', 'Add the title on the first row of the product.');
+    else if (!get(first,'title')) add('w', first.line, 'Title', 'The title for "' + g.h + '" is not on the product\'s first row.', 'Put title, description, vendor and tags on the first row of each product.');
+    const names = [1,2,3].map(n => get(first, 'o'+n+'n'));
+    [1,2,3].forEach(n => {
+      const nm = names[n-1];
+      g.rows.forEach(r => { if (!nm && get(r,'o'+n+'v') && !(n === 1 && get(r,'o1v').toLowerCase() === 'default title'))
+        add('e', r.line, 'Option'+n+' Value', 'Option'+n+' Value "' + get(r,'o'+n+'v') + '" has no Option'+n+' Name on the product\'s first row ("Option value provided for unknown options").', 'Put the option name (for example Size) in Option'+n+' Name on the first row of the product.'); });
+    });
+    const vrows = g.rows.filter((r, i) => i === 0 || ['o1v','o2v','o3v','sku','price','qty','grams','compare','barcode','policy'].some(k => get(r,k)));
+    const imgOnly = g.rows.filter(r => !vrows.includes(r));
+    variants += vrows.length;
+    imgOnly.forEach(r => { if (!get(r,'img') && !get(r,'vimg')) add('w', r.line, '-', 'Row for "' + g.h + '" has no variant data and no image, so it does nothing.', 'Delete the row, or add the image URL or variant details it was meant to have.'); });
+    const anyOpt = names.some(Boolean);
+    if (vrows.length > 1 && !anyOpt) add('e', vrows[1].line, 'Option1 Value', '"' + g.h + '" has ' + vrows.length + ' variant rows but no options, so Shopify makes each one "Default Title" and fails ("The variant \'Default Title\' already exists").', 'If these are extra images, clear the price, SKU and inventory cells on those rows. If they are real variants, add Option1 Name (e.g. Size) and a different Option1 Value on each row.');
+    const combos = {};
+    vrows.forEach(r => {
+      if (anyOpt){
+        names.forEach((nm, j) => { if (nm && !get(r,'o'+(j+1)+'v')) add('e', r.line, 'Option'+(j+1)+' Value', 'Variant row for "' + g.h + '" is missing its ' + nm + ' value ("You need to add option values for ' + nm + '").', 'Fill in Option'+(j+1)+' Value on this row, or if it is an image row, clear its price, SKU and inventory cells.'); });
+        const key = [1,2,3].map(n => get(r,'o'+n+'v').toLowerCase()).join(' / ');
+        if (combos[key]) add('e', r.line, 'Options', '"' + g.h + '": this variant has the same options (' + esc([1,2,3].map(n => get(r,'o'+n+'v')).filter(Boolean).join(' / ')) + ') as line ' + combos[key] + ' ("Validation failed: options are not unique").', 'Change one of the option values, delete the duplicate row, or merge the two rows.');
+        else combos[key] = r.line;
+      }
+      // Values on variant rows
+      const price = get(r,'price');
+      if (idx.price !== undefined){
+        if (!price) add('e', r.line, 'Price', 'Price is blank ("Validation failed: price can\'t be blank").', 'Enter a price, numbers only, e.g. 19.99.');
+        else if (!/^\d+(\.\d+)?$/.test(price)){ const c = price.replace(/[£$€¥\s]|[A-Z]{3}/g,'').replace(/,(?=\d{3}\b)/g,'');
+          if (/^\d+(\.\d+)?$/.test(c)){ add('w', r.line, 'Price', 'Price "' + price + '" has a currency symbol, code or thousands comma.', 'Changed to ' + c + ' in the fixed file.'); set(r,'price',c); }
+          else { const c2 = price.replace(',', '.'); if (/^\d+\.\d+$/.test(c2)){ add('w', r.line, 'Price', 'Price "' + price + '" uses a decimal comma.', 'Changed to ' + c2 + ' in the fixed file.'); set(r,'price',c2); } else add('e', r.line, 'Price', 'Price "' + price + '" is not a number.', 'Enter a number only, e.g. 19.99.'); } }
+      }
+      const cp = get(r,'compare'); if (cp && !/^\d+(\.\d+)?$/.test(cp)){ const c = cp.replace(/[£$€¥\s,]/g,''); if (/^\d+(\.\d+)?$/.test(c)){ add('w', r.line, 'Compare-at price', '"' + cp + '" has a symbol or comma.', 'Changed to ' + c + '.'); set(r,'compare',c);} else add('e', r.line, 'Compare-at price', '"' + cp + '" is not a number.', 'Use a number or leave it blank.'); }
+      const pol = get(r,'policy');
+      if (idx.policy !== undefined){
+        const pl = pol.toLowerCase();
+        if (pl === 'deny' || pl === 'continue'){ if (pol !== pl){ set(r,'policy',pl); } }
+        else if (!pol && idx.policy === seen['variant inventory policy']){ add('e', r.line, 'Inventory policy', 'Inventory policy is blank ("Inventory policy is not included in the list").', 'Set to deny (stop selling at 0) in the fixed file; change to continue if you allow backorders.'); set(r,'policy','deny'); }
+        else if (pol){ const m = idx.policy === seen['continue selling when out of stock'] ? {'false':'deny','no':'deny','true':'continue','yes':'continue'}[pl] : undefined; add('e', r.line, 'Inventory policy', '"' + pol + '" is not allowed. Only deny or continue ("Inventory policy is not included in the list").', m ? 'Changed to ' + m + ' in the fixed file.' : 'Use deny or continue.'); if (m) set(r,'policy',m); }
+      }
+      if (idx.fulfil !== undefined){ const fs = get(r,'fulfil');
+        if (!fs){ add('e', r.line, 'Fulfillment service', 'Fulfillment service is blank ("Fulfillment service can\'t be blank").', 'Set to manual in the fixed file.'); set(r,'fulfil','manual'); }
+        else if (fs !== fs.toLowerCase()) { set(r,'fulfil', fs.toLowerCase().replace(/\s+/g,'-')); } }
+      const qty = get(r,'qty');
+      if (qty && !/^-?\d+$/.test(qty)){ const c = qty.replace(/[,\s]/g,'').replace(/\.0+$/,''); if (/^-?\d+$/.test(c)){ set(r,'qty',c); } else add('e', r.line, 'Inventory quantity', '"' + qty + '" is not a whole number ("Inventory quantity is not a number").', 'Enter a whole number.'); }
+      if (get(r,'tracker') && !qty && idx.qty !== undefined) add('e', r.line, 'Inventory quantity', 'Inventory is tracked but the quantity is blank ("Inventory quantity can\'t be blank").', 'Enter a quantity, or clear Inventory tracker if you don\'t track stock.');
+      const tr = get(r,'tracker'); if (tr && !['shopify','shipwire','amazon_marketplace_web'].includes(tr.toLowerCase())) add('e', r.line, 'Inventory tracker', '"' + tr + '" is not a valid tracker.', 'Use shopify, or leave it blank if you don\'t track stock.'); else if (tr && tr !== tr.toLowerCase()) set(r,'tracker',tr.toLowerCase());
+      const gr = get(r,'grams'); if (gr && !/^\d+$/.test(gr)){ const c = Math.round(parseFloat(gr.replace(',','.'))); if (!isNaN(c) && c >= 0){ add('w', r.line, 'Weight (grams)', '"' + gr + '" must be whole grams.', 'Changed to ' + c + '.'); set(r,'grams', String(c)); } else add('e', r.line, 'Weight (grams)', '"' + gr + '" is not a number.', 'Enter whole grams, e.g. 250.'); }
+      const wu = get(r,'wunit'); if (wu && !['g','kg','lb','oz'].includes(wu.toLowerCase())) add('e', r.line, 'Weight unit', '"' + wu + '" is not allowed.', 'Use g, kg, lb or oz.'); else if (wu && wu !== wu.toLowerCase()) set(r,'wunit',wu.toLowerCase());
+    });
+    // Product-level values (first row)
+    g.rows.forEach(r => {
+      ['published','gift','shipping','taxable'].forEach(k => { const v = get(r,k); if (!v) return; const b = BOOL[v.toLowerCase()];
+        if (b === undefined) add('e', r.line, rawHead[idx[k]].trim(), '"' + v + '" must be true or false.', 'Use true or false.');
+        else if (b !== v) set(r,k,b); });
+      const st = get(r,'status'); if (st){ const s = st.toLowerCase(); if (!['active','draft','archived'].includes(s)) add('e', r.line, 'Status', '"' + st + '" must be active, draft or archived.', 'Use active, draft or archived.'); else if (s !== st) set(r,'status',s); }
+      else if (idx.status !== undefined && r === first) add('e', r.line, 'Status', 'Status is blank. If the Status column is in the file, every product needs a value.', 'Set to active (or draft) on the product\'s first row.');
+      ['img','vimg'].forEach(k => { const u = get(r,k); if (u && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(u)) add('e', r.line, rawHead[idx[k]].trim(), 'Image "' + u.slice(0,60) + '" is not a full web address. Shopify can\'t download it ("getaddrinfo" or "error while trying to download the image").', 'Upload the image somewhere public (for example Shopify Files) and paste its https:// link.');
+        else if (u && /^http:\/\//i.test(u)) add('w', r.line, rawHead[idx[k]].trim(), 'Image link uses http://. Shopify asks for https:// links.', 'Use the https:// version of the link if it exists.'); });
+      const t = get(r,'seot'); if (t.length > 70) add('w', r.line, 'SEO Title', 'SEO title is ' + t.length + ' characters; Shopify allows 70.', 'Shorten it to 70 characters or fewer.');
+      const d = get(r,'seod'); if (d.length > 320) add('w', r.line, 'SEO Description', 'SEO description is ' + d.length + ' characters; Shopify allows 320.', 'Shorten it to 320 characters or fewer.');
+      const tg = get(r,'tags'); if (tg && tg.split(',').length > 250) add('e', r.line, 'Tags', 'More than 250 tags.', 'Keep 250 or fewer.');
+    });
+  });
+  P.sort((a, b) => (a.line === '-' ? 0 : a.line) - (b.line === '-' ? 0 : b.line));
+  const out = [rawHead.map(h => h.trim())].concat(data.map(r => r.cells.slice(0, Math.max(width, r.cells.length))));
+  return {P, fixed: toCSV(out), stats:{products, variants, rows:data.length}, fixes};
+}
+
+function render(res){
+  const errs = res.P.filter(p => p.sev === 'e').length, warns = res.P.length - errs;
+  let h = '<div class="card"><h2 style="margin-top:0">Results</h2><div class="sum">' +
+    '<span class="pill">' + (res.stats.rows||0) + ' rows, ' + (res.stats.products||0) + ' products, ' + (res.stats.variants||0) + ' variants</span>' +
+    '<span class="pill e">' + errs + ' import error' + (errs === 1 ? '' : 's') + '</span>' +
+    '<span class="pill w">' + warns + ' warning' + (warns === 1 ? '' : 's') + '</span></div>';
+  if (!res.P.length) h += '<p class="o"><strong>No problems found.</strong> If Shopify still rejects the file, the cause is probably something in your store (an existing product, collection or metafield). Copy the exact error message and see the guides below, or send it to us.</p>';
+  else {
+    h += '<p class="small muted">Line numbers match the line in your file (the header is line 1). Errors stop rows from importing; warnings are worth fixing.</p><div class="scroll"><table><tr><th>Line</th><th>Column</th><th>Problem</th><th>Fix</th></tr>';
+    res.P.slice(0, 500).forEach(p => { h += '<tr><td>' + esc(p.line) + '</td><td>' + esc(p.col) + '</td><td class="' + p.sev + '">' + esc(p.msg) + '</td><td>' + esc(p.fix) + '</td></tr>'; });
+    h += '</table></div>' + (res.P.length > 500 ? '<p class="small muted">Showing the first 500 of ' + res.P.length + ' problems.</p>' : '');
+  }
+  if (res.fixed){ h += '<p>' + (res.fixes ? '<strong>' + res.fixes + ' safe fixes</strong> were applied (trimmed spaces, prices, true/false values, handles, inventory policy, fulfillment service, quotes). ' : '') + 'Download the cleaned file, then fix any remaining errors by hand.</p><button class="btn" id="dl">Download cleaned CSV</button>'; }
+  h += '</div>';
+  $('out').innerHTML = h;
+  if (res.fixed) $('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([res.fixed], {type:'text/csv;charset=utf-8'})); a.download = (window._fname || 'products').replace(/\.csv$/i,'') + '-checked.csv'; a.click(); };
+  $('out').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function runText(text, bytes){ try { render(check(text, bytes)); } catch(e){ $('out').innerHTML = '<div class="card"><p class="e">Sorry, the checker hit an unexpected problem reading this file: ' + esc(e.message) + '</p></div>'; } }
+function readFile(f){ window._fname = f.name; const r = new FileReader(); r.onload = () => { const bytes = new Uint8Array(r.result); runText(new TextDecoder('utf-8').decode(bytes), bytes); }; r.readAsArrayBuffer(f); }
+
+const drop = $('drop'), file = $('file');
+drop.onclick = () => file.click();
+drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } };
+file.onchange = () => file.files[0] && readFile(file.files[0]);
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+$('run').onclick = () => { const t = $('paste').value; if (t.trim()) { window._fname = 'pasted'; runText(t); } };
+$('sample').onclick = () => {
+  $('paste').value = ['Handle,Title,Body (HTML),Vendor,Option1 Name,Option1 Value,Variant SKU,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Image Src,Published',
+  'Linen Apron,Linen Apron,<p>Stonewashed linen</p>,Tidy Kitchen,Colour,Sage,AP-S,12,deny,manual,£24.00,https://example.com/apron-sage.jpg,TRUE',
+  'Linen Apron,,,,,Sage,AP-S2,5,deny,manual,24.00,,',
+  'Linen Apron,,,,,Rust,AP-R,8,Yes,,"1,024.00",apron-rust.jpg,',
+  'tea-towel,Tea Towel,<p>Pack of 2</p>,Tidy Kitchen,,,TT-1,30,deny,manual,12.00,https://example.com/towel.jpg,yes',
+  'tea-towel,,,,,,TT-2,10,deny,manual,12.00,https://example.com/towel-2.jpg,',
+  'oven-glove,,,,,,OG-1,4,deny,manual,,https://example.com/glove.jpg,TRUE'].join('\n');
+  window._fname = 'sample'; runText($('paste').value);
+};
+})();
+</script>
+</body>
+</html>
