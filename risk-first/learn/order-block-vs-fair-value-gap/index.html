@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order block vs fair value gap: the difference, with exact rules | Risk-First</title><meta name="description" content="Order blocks and fair value gaps compared: exact definitions, how each is drawn, when each is invalidated, how they overlap, and how to test them honestly. Education only.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/risk-first/learn/order-block-vs-fair-value-gap/">
+<meta property="og:title" content="Order block vs fair value gap: the difference, with exact rules | Risk-First"><meta property="og:description" content="Order blocks and fair value gaps compared: exact definitions, how each is drawn, when each is invalidated, how they overlap, and how to test them honestly. Education only."><meta property="og:type" content="website">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/rf.css">
+</head><body><div class="risk"><div class="wrap"><b>Risk warning:</b> trading involves risk of loss. Education only, not financial advice. Backtested results are hypothetical.</div></div>
+<div class="wrap"><header class="top"><a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="30" height="30"><span>Risk-First <small>Trading tools</small></span></a><nav><a href="../../indicators/">Indicators</a><a href="../../free-kill-zones/">Free indicator</a><a href="../../research/orb-backtest/">Research</a><a href="../../learn/" class=on>Learn</a><a href="../../about/">About</a></nav></header><main><section class="hero"><span class="eyebrow">Learn</span>
+<h1>Order block vs fair value gap: what's the difference?</h1><p class="lead">Both are zones traders mark after a sharp move, and they're often taught together, so they get mixed up. An order block is a candle. A fair value gap is a gap between candles. Here's the exact rule for each, and how to check whether either helps on your market.</p></section>
+<h2>Side by side</h2>
+<div class="tbl"><table><tr><th></th><th>Order block</th><th>Fair value gap</th></tr>
+<tr><td>What it is</td><td>The last opposite-colour candle before a move that breaks structure</td><td>The space left between candle 1 and candle 3 of a fast 3-candle move</td></tr>
+<tr><td>Bullish version</td><td>The last down candle before a close above the latest swing high</td><td>Candle 3's low is above candle 1's high</td></tr>
+<tr><td>Zone drawn</td><td>That candle's high to low (some use open to low)</td><td>Candle 1's high to candle 3's low</td></tr>
+<tr><td>Needs a structure break?</td><td>Yes, by most definitions</td><td>No, any fast move can leave one</td></tr>
+<tr><td>Usually invalidated when</td><td>Price closes through the far side of the zone</td><td>Price touches, half fills or fully fills the gap (your choice)</td></tr>
+<tr><td>How often it appears</td><td>Less often (one per structure break)</td><td>Often, so a size filter matters</td></tr></table></div>
+<h2>Why they overlap</h2>
+<p>A strong move that breaks a swing high often leaves both behind: the last down candle before the move (the order block) and a gap inside the move itself (the fair value gap). That's why many charts show the two zones stacked. Treat them as two separate rules, and test them separately, or you won't know which one (if either) is doing any work.</p>
+<h2>The choices that change results</h2>
+<ul class="feat">
+<li><b>Swing length</b>What counts as "the latest swing high" decides which breaks create order blocks. A 3-bar swing gives far more than a 10-bar swing.</li>
+<li><b>Gap size filter</b>Without a minimum size (for example a fraction of ATR), lower timeframes show dozens of tiny gaps.</li>
+<li><b>Entry inside the zone</b>Top edge, midpoint or far edge. Each gives a different fill rate and a different stop distance.</li>
+<li><b>Invalidation</b>A touch, a wick through, or a close through. Write it down before you test.</li>
+</ul>
+<h2>Is one better than the other?</h2>
+<p>There is no honest general answer. It depends on the market, timeframe, filters, entries, stops and costs. Winning screenshots prove nothing, because every zone has examples that worked. Fix your rules, test every zone that meets them over several years with commission and slippage on, and look at the losing years and the worst drawdown, not just the win rate. Our <a href="../../why-backtests-lie/">guide to why backtests lie</a> lists the usual traps.</p>
+<h2>Mark it automatically</h2><p>The <a href="../../indicators/liquidity-map/">Liquidity Map</a> (£39) marks both on closed bars with fixed rules: fair value gaps with an ATR size filter (removed once touched, half filled or fully filled, your choice), and order blocks as the last opposite-colour candle before a close through the latest swing high or low, removed when price closes through them. It also labels sweeps of swing highs and lows, with alerts. Pine Script v5, source included, 14-day refund.</p>
+<div class="btns"><a class="btn" href="../../indicators/liquidity-map/">See the Liquidity Map</a><a class="btn alt" href="../fair-value-gap/">Fair value gaps in detail</a></div>
+<p class="notice">Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them.</p>
+<p class="muted"><a href="../">All guides</a></p></main><footer><div class="cols">
+<div><b style="color:var(--text)">Risk-First</b><br>Market-structure indicators and honest trading education for TradingView users. UK based.</div>
+<div><a href="../../indicators/">Indicators</a><br><a href="../../indicators/market-structure-suite/">Market Structure Suite</a><br><a href="../../free-kill-zones/">Free Kill Zones indicator</a><br><a href="../../free-risk-label/">Free Risk Label script</a></div>
+<div><a href="../../research/orb-backtest/">ORB backtest report</a><br><a href="../../position-sizing/">Position sizing</a><br><a href="../../why-backtests-lie/">Why backtests lie</a><br><a href="../../#calc">Position size calculator</a></div>
+<div><a href="../../about/">About and contact</a><br><a href="../../about/#refunds">14-day refunds</a><br><a href="../../about/#terms">Terms</a><br><a href="../../about/#privacy">Privacy</a></div>
+</div>
+<p class="disc"><b>Important:</b> Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Nothing on this site is a recommendation to buy, sell or hold any instrument, and we do not provide signals, managed accounts or personal advice. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them. Card payments are taken securely by Stripe; the checkout page and your card statement show our payment account name TradingView is a trademark of TradingView, Inc.; Risk-Firstquot;BuymeacoffeeTradingView is a trademark of TradingView, Inc.; Risk-Firstquot; with the reference RISKFIRST. TradingView is a trademark of TradingView, Inc.; Risk-First is not affiliated with TradingView. Some links may be affiliate links; where they are, the page says so next to the link.</p>
+</footer></div></body></html>
