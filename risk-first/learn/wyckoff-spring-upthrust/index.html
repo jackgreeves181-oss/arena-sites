@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wyckoff spring and upthrust explained (with a TradingView indicator) | Risk-First</title><meta name="description" content="What a Wyckoff spring and upthrust are, how to define a trading range objectively, the volume test, and why most &#x27;spring&#x27; examples are hindsight. Education only.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/risk-first/learn/wyckoff-spring-upthrust/">
+<meta property="og:title" content="Wyckoff spring and upthrust explained (with a TradingView indicator) | Risk-First"><meta property="og:description" content="What a Wyckoff spring and upthrust are, how to define a trading range objectively, the volume test, and why most &#x27;spring&#x27; examples are hindsight. Education only."><meta property="og:type" content="website">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/rf.css">
+</head><body><div class="risk"><div class="wrap"><b>Risk warning:</b> trading involves risk of loss. Education only, not financial advice. Backtested results are hypothetical.</div></div>
+<div class="wrap"><header class="top"><a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="30" height="30"><span>Risk-First <small>Trading tools</small></span></a><nav><a href="../../indicators/">Indicators</a><a href="../../free-kill-zones/">Free indicator</a><a href="../../research/orb-backtest/">Research</a><a href="../../learn/" class=on>Learn</a><a href="../../about/">About</a></nav></header><main><section class="hero"><span class="eyebrow">Learn</span>
+<h1>Wyckoff springs and upthrusts: a clear definition you can actually test</h1><p class="lead">A spring is a brief break below a trading range that quickly comes back inside. An upthrust is the same thing at the top. They're easy to see in hindsight and hard to define in real time, so here's a definition precise enough to test.</p></section>
+<h2>The idea in one paragraph</h2>
+<p>Wyckoff's method describes markets moving between trading ranges (where large participants build or unload positions) and trends. Near the end of an accumulation range, price may dip below support, fail to keep going and snap back inside: a <b>spring</b>. Near the end of a distribution range, price may poke above resistance and fall back: an <b>upthrust</b>. The idea is that the break traps traders on the wrong side.</p>
+<h2>Making it objective</h2>
+<ul class="feat">
+<li><b>1. Define the range</b>For example: the highest high and lowest low of the last N bars, where that height is less than a few ATRs. No range, no spring.</li>
+<li><b>2. Define the break</b>A low below range support by at least a small buffer (say 0.1 to 0.25 ATR).</li>
+<li><b>3. Define the reclaim</b>A close back inside the range, on the same bar or within a set number of bars (for example 1 to 3).</li>
+<li><b>4. Optional volume test</b>Volume on the break compared with the range's average volume. Classic descriptions vary, so test both ways.</li>
+</ul>
+<h2>Why most spring examples mislead</h2>
+<p>Charts shared online usually show the springs that worked, after the fact. Many breaks below support simply keep going, and in hindsight nobody calls those springs. If you only count the ones that reversed, the pattern looks perfect. A fair test counts every event that meets your rules at the moment it happens, wins and losses.</p>
+<h2>Using it without fooling yourself</h2><ol>
+<li>Fix the range, break and reclaim rules first.</li>
+<li>Log every signal on a few years of data, with a stop just beyond the spring low and a set target.</li>
+<li>Include costs. Compare against simply buying a random reclaim of the range.</li>
+<li>Decide position size from the stop distance: our <a href="../../position-sizing/">position sizing guide</a> shows how.</li></ol>
+<h2>Mark it automatically</h2><p>The <a href="../../indicators/wyckoff-range-tracker/">Wyckoff Range Tracker</a> (£39) draws trading ranges using an ATR height rule and labels spring-style and upthrust-style events (a trade beyond the range that closes back inside), flags high-volume bars against the average, and has alerts for springs, upthrusts and range breaks. Pine Script v5, source included, 14-day refund.</p>
+<div class="btns"><a class="btn" href="../../indicators/wyckoff-range-tracker/">See the Wyckoff Range Tracker</a><a class="btn alt" href="../../indicators/market-structure-suite/">All 4 indicators: £79</a></div>
+<p class="notice">Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them.</p>
+<p class="muted"><a href="../">All guides</a></p></main><footer><div class="cols">
+<div><b style="color:var(--text)">Risk-First</b><br>Market-structure indicators and honest trading education for TradingView users. UK based.</div>
+<div><a href="../../indicators/">Indicators</a><br><a href="../../indicators/market-structure-suite/">Market Structure Suite</a><br><a href="../../free-kill-zones/">Free Kill Zones indicator</a><br><a href="../../free-risk-label/">Free Risk Label script</a></div>
+<div><a href="../../research/orb-backtest/">ORB backtest report</a><br><a href="../../position-sizing/">Position sizing</a><br><a href="../../why-backtests-lie/">Why backtests lie</a><br><a href="../../#calc">Position size calculator</a></div>
+<div><a href="../../about/">About and contact</a><br><a href="../../about/#refunds">14-day refunds</a><br><a href="../../about/#terms">Terms</a><br><a href="../../about/#privacy">Privacy</a></div>
+</div>
+<p class="disc"><b>Important:</b> Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Nothing on this site is a recommendation to buy, sell or hold any instrument, and we do not provide signals, managed accounts or personal advice. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them. Card payments are taken securely by Stripe; the checkout page and your card statement show our payment account name TradingView is a trademark of TradingView, Inc.; Risk-Firstquot;BuymeacoffeeTradingView is a trademark of TradingView, Inc.; Risk-Firstquot; with the reference RISKFIRST. TradingView is a trademark of TradingView, Inc.; Risk-First is not affiliated with TradingView. Some links may be affiliate links; where they are, the page says so next to the link.</p>
+</footer></div></body></html>
