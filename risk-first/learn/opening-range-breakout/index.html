@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening range breakout (ORB) rules, settings and an honest backtest | Risk-First</title><meta name="description" content="Opening range breakout strategy explained: the exact rules, 5/15/30/60-minute ranges, stops and targets, and what our 6-year backtest with costs actually found.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/risk-first/learn/opening-range-breakout/">
+<meta property="og:title" content="Opening range breakout (ORB) rules, settings and an honest backtest | Risk-First"><meta property="og:description" content="Opening range breakout strategy explained: the exact rules, 5/15/30/60-minute ranges, stops and targets, and what our 6-year backtest with costs actually found."><meta property="og:type" content="website">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/rf.css">
+</head><body><div class="risk"><div class="wrap"><b>Risk warning:</b> trading involves risk of loss. Education only, not financial advice. Backtested results are hypothetical.</div></div>
+<div class="wrap"><header class="top"><a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="30" height="30"><span>Risk-First <small>Trading tools</small></span></a><nav><a href="../../indicators/">Indicators</a><a href="../../free-kill-zones/">Free indicator</a><a href="../../research/orb-backtest/">Research</a><a href="../../learn/" class=on>Learn</a><a href="../../about/">About</a></nav></header><main><section class="hero"><span class="eyebrow">Learn</span>
+<h1>Opening range breakout (ORB): the rules, the settings, and what an honest test found</h1><p class="lead">An opening range breakout trades the first move out of the high-low range set in the first minutes of a session. It is simple to define, which makes it one of the few popular strategies you can test properly. We did, with costs included, and the result was not what most videos suggest.</p></section>
+<h2>The basic rules</h2>
+<ul class="feat">
+<li><b>1. Mark the range</b>The high and low of the first 5, 15, 30 or 60 minutes after the session opens (for US stocks, 09:30 New York time).</li>
+<li><b>2. Wait for the break</b>Usually the first candle that closes above the range high (long) or below the range low (short). Some versions use a touch instead of a close.</li>
+<li><b>3. Place the stop</b>Commonly the opposite side of the range, or its midpoint for a tighter stop.</li>
+<li><b>4. Choose the exit</b>A fixed multiple of the risk (1R, 2R), the end of the session, or a trailing rule.</li>
+<li><b>5. Limit the window</b>Many traders only take breaks in the first two to three hours, and only the first break of the day.</li>
+</ul>
+<h2>The settings that change the result</h2>
+<div class="tbl"><table><tr><th>Setting</th><th>Options</th><th>Effect</th></tr>
+<tr><td>Range length</td><td>5, 15, 30, 60 minutes</td><td>Short ranges give tight stops and more false breaks; long ranges give fewer, wider trades.</td></tr>
+<tr><td>Trigger</td><td>Close beyond the range, or touch</td><td>A touch fills earlier but is fooled more often by wicks.</td></tr>
+<tr><td>Stop</td><td>Opposite side, or midpoint</td><td>A midpoint stop halves the risk and raises the number of stop-outs.</td></tr>
+<tr><td>Session and time zone</td><td>New York cash open, London open, crypto at a fixed hour</td><td>On 24-hour markets there is no real "open", so the choice is yours and matters a lot.</td></tr>
+<tr><td>Costs</td><td>Fees plus slippage per side</td><td>With tight intraday stops, costs are a large slice of every trade's risk.</td></tr></table></div>
+<h2>What our backtest found</h2>
+<p class="notice">Hypothetical backtested results. Past performance does not indicate future results. Results are not guaranteed and will vary.</p>
+<p>We tested the plain rules above on six years of Bitcoin 5-minute data (2020 to 2025) around the New York open, and on SPY and QQQ hourly data from January 2024 to December 2026. One trade a day, stop at the opposite side, every year shown.</p>
+<ul>
+<li>Before costs, the 30-minute version on BTCUSDT was slightly positive: profit factor 1.19 over 2010 trades, with one losing year out of six.</li>
+<li>With very low fees (0.02% per side plus 0.01% slippage) it was about break-even: profit factor 0.99.</li>
+<li>With typical retail spot fees (0.1% per side plus 0.02% slippage) it lost money in every year tested.</li>
+<li>On SPY and QQQ with slippage only, every exit variant had a profit factor below 1.</li>
+</ul>
+<p>So on these markets and settings, the plain ORB was not an edge. That doesn't mean every ORB variation fails, only that a version you haven't tested with your own costs shouldn't be trusted. The <a href="../../research/orb-backtest/">full report</a> has every variant, year and drawdown.</p>
+<h2>How to test your own version</h2><ol>
+<li>Write the rules down first: range length, trigger, stop, exit, cutoff time, one trade a day or not.</li>
+<li>Set your real costs: your broker's commission or fee per side, plus slippage.</li>
+<li>Test several years and look at each year on its own, and the worst drawdown in R.</li>
+<li>Keep the most recent 20 to 30% of the data aside, and only run it once your rules are final.</li>
+<li>Size each trade from the stop distance, never from how confident you feel: see our <a href="../../position-sizing/">position sizing guide</a>.</li></ol>
+<h2>Mark it automatically</h2><p><a href="../../indicators/orb-pro/">ORB Pro</a> (£29) draws the 5, 15, 30 or 60-minute opening range in the session you choose (New York, London, UTC or Tokyo time), marks breakouts by close or touch with a reference stop and two R targets, and comes with a strategy version that has risk-based sizing and commission and slippage on by default, so you can run the test above on your own market. Pine Script v5, source included, 14-day refund.</p>
+<div class="btns"><a class="btn" href="../../indicators/orb-pro/">See ORB Pro</a><a class="btn alt" href="../../research/orb-backtest/">Read the full backtest</a></div>
+<p class="notice">Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them.</p>
+<p class="muted"><a href="../">All guides</a></p></main><footer><div class="cols">
+<div><b style="color:var(--text)">Risk-First</b><br>Market-structure indicators and honest trading education for TradingView users. UK based.</div>
+<div><a href="../../indicators/">Indicators</a><br><a href="../../indicators/market-structure-suite/">Market Structure Suite</a><br><a href="../../free-kill-zones/">Free Kill Zones indicator</a><br><a href="../../free-risk-label/">Free Risk Label script</a></div>
+<div><a href="../../research/orb-backtest/">ORB backtest report</a><br><a href="../../position-sizing/">Position sizing</a><br><a href="../../why-backtests-lie/">Why backtests lie</a><br><a href="../../#calc">Position size calculator</a></div>
+<div><a href="../../about/">About and contact</a><br><a href="../../about/#refunds">14-day refunds</a><br><a href="../../about/#terms">Terms</a><br><a href="../../about/#privacy">Privacy</a></div>
+</div>
+<p class="disc"><b>Important:</b> Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Nothing on this site is a recommendation to buy, sell or hold any instrument, and we do not provide signals, managed accounts or personal advice. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them. Card payments are taken securely by Stripe; the checkout page and your card statement show our payment account name TradingView is a trademark of TradingView, Inc.; Risk-Firstquot;BuymeacoffeeTradingView is a trademark of TradingView, Inc.; Risk-Firstquot; with the reference RISKFIRST. TradingView is a trademark of TradingView, Inc.; Risk-First is not affiliated with TradingView. Some links may be affiliate links; where they are, the page says so next to the link.</p>
+</footer></div></body></html>
