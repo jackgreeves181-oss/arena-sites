@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sample tailored AGENTS.md for vercel/swr (TypeScript, pnpm, Jest) | Ready Repo</title>
-<meta name="description" content="A real example of a tailored AGENTS.md, CLAUDE.md and Claude Code permissions file for the SWR React hooks library: pnpm, bunchee, Jest, oxlint and oxfmt commands, plus the repo's house rules.">
+<title>Sample tailored AGENTS.md for vercel/swr (TypeScript, pnpm, React) | Ready Repo</title>
+<meta name="description" content="A real example of a tailored AGENTS.md, CLAUDE.md and Claude Code permissions file for the SWR React hooks library: pnpm, Jest, oxlint, oxfmt, bunchee and type tests, plus the repo's house rules.">
 <link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/ready-repo/samples/swr/">
 <link rel="icon" href="../../logo.svg" type="image/svg+xml">
-<meta property="og:title" content="Sample tailored AGENTS.md for vercel/swr (TypeScript, pnpm, Jest) | Ready Repo"><meta property="og:description" content="A real example of a tailored AGENTS.md, CLAUDE.md and Claude Code permissions file for the SWR React hooks library: pnpm, bunchee, Jest, oxlint and oxfmt commands, plus the repo's house rules."><meta property="og:type" content="website">
+<meta property="og:title" content="Sample tailored AGENTS.md for vercel/swr (TypeScript, pnpm, React) | Ready Repo"><meta property="og:description" content="A real example of a tailored AGENTS.md, CLAUDE.md and Claude Code permissions file for the SWR React hooks library: pnpm, Jest, oxlint, oxfmt, bunchee and type tests, plus the repo's house rules."><meta property="og:type" content="website">
 <style>:root{--bg:#f7f8fb;--fg:#141a2b;--mut:#525a6e;--card:#fff;--bd:#dfe3ec;--acc:#2a4bb3;--acc-fg:#fff;--amber:#c98a12;--code:#eef1f7}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1420;--fg:#e8ebf3;--mut:#a2a9bb;--card:#161d2d;--bd:#2a3347;--acc:#8fa8ff;--acc-fg:#0f1420;--amber:#f5b942;--code:#1c2438}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -41,72 +41,76 @@ footer.site{margin-top:64px;border-top:1px solid var(--bd);padding:24px 0 40px;f
 </section>
 <h2>What reading the repo added</h2>
 <ul>
-<li>The real toolchain: <strong>pnpm through Corepack</strong>, Node 24, bunchee for the build, <strong>oxlint and oxfmt</strong> instead of ESLint and Prettier.</li>
-<li>A trap a generic file misses: <code>pnpm test</code> runs against <code>src/</code>, but <code>pnpm test:build</code> runs the same tests against <code>dist/</code>. A change can pass one and break the published package.</li>
-<li>CI's extra React runs (<code>TEST_REACT_LEGACY=1</code>, nightly canary) and the peer range back to React 16.11.</li>
-<li>The React Server Components rule: <code>*.react-server.ts</code> entries may only re-export server-safe code.</li>
-<li>House rules: no semicolons and single quotes, a unique <code>createKey()</code> per test because tests share a cache, type tests in <code>test/type/</code>, only two runtime dependencies.</li>
-<li>A permissions file that lets Claude Code build, test, lint and format without asking, asks before touching <code>package.json</code>, the lockfile or CI, and blocks npm/yarn installs, <code>pnpm publish</code> and network downloads.</li>
+<li>The real toolchain: <strong>pnpm 10 via corepack</strong>, Jest with SWC, <strong>oxlint and oxfmt</strong> (not ESLint or Prettier), bunchee for the build, and the exact check CI runs.</li>
+<li>A trap: <code>test:build</code>, <code>attw</code> and the e2e tests read <code>dist/</code>, so they pass on stale code unless you build first.</li>
+<li>The <code>react-server</code> entry files: a new export has to be checked for server safety, or React Server Components break.</li>
+<li>The root <code>infinite/</code>, <code>mutation/</code> ... folders are only <code>package.json</code> shims, and <code>pnpm-workspace.yaml</code> lists a <code>core</code> package that no longer exists. Both confuse an agent that doesn't know.</li>
+<li>House rules a generic template can't know: a fresh <code>createKey()</code> and <code>renderWithConfig()</code> in every test, React 16.11 to 19 support, type tests in <code>test/type/</code>, no changelog file.</li>
+<li>A permissions file that lets Claude Code run tests, lint, types and builds without asking, asks before touching <code>package.json</code>, the lockfile or CI, and blocks npm/yarn, publishing and secrets.</li>
 </ul>
 <h2><code>AGENTS.md</code></h2>
 <pre style="white-space:pre-wrap"># AGENTS.md
 
-SWR is Vercel&#x27;s React Hooks library for data fetching (`useSWR`, `useSWRInfinite`, `useSWRMutation`, `useSWRSubscription`). It is a published library with a peer range of **React 16.11 to 19**, so changes must keep working on every React version CI tests, and every public type is part of the API.
+SWR is Vercel&#x27;s React Hooks library for data fetching (`useSWR`, `useSWRInfinite`, `useSWRMutation`, `useSWRSubscription`). It is a published npm package used by a lot of apps, so **public types and exports are the API: change them only on purpose, with a type test.**
 
 ## Setup and commands
 
-This repo uses **pnpm** (pinned in `packageManager`, run through Corepack) with a committed `pnpm-lock.yaml`, and **Node 24** in CI. Don&#x27;t use npm or yarn to install; they ignore the lockfile and the workspace.
+The repo pins **pnpm 10** through `packageManager` in `package.json`; CI uses Node 24. Run `corepack enable` once, then use `pnpm`, never `npm install` or `yarn` (they ignore `pnpm-lock.yaml`). `.npmrc` sets `auto-install-peers=false` on purpose, so several React versions can be tested; don&#x27;t change it.
 
 | Task | Command |
 |---|---|
 | Install | `corepack enable &amp;&amp; pnpm install` |
-| Build `dist/` (bunchee) | `pnpm build` (or `pnpm watch`) |
-| Unit tests (Jest + jsdom, against `src/`) | `pnpm test` |
-| One test file | `pnpm test test/use-swr-cache.test.tsx` |
-| Tests against the built `dist/` | `pnpm build &amp;&amp; pnpm test:build` |
-| Type tests (only compiled, never run) | `pnpm test-typing` |
+| Unit tests (jsdom, against `src/`) | `pnpm test` |
+| One test file | `pnpm test test/use-swr-key.test.tsx` |
+| Type check the library | `pnpm types:check` |
 | Lint (oxlint) | `pnpm lint` |
 | Format check (oxfmt) | `pnpm format:check` (fix with `pnpm format`) |
-| Typecheck `src/` | `pnpm types:check` |
-| Package exports check | `npm pack &amp;&amp; pnpm attw` |
-| E2E (Playwright, Next.js site) | `pnpm build &amp;&amp; pnpm build:e2e &amp;&amp; pnpm test:e2e` |
-| **Before you finish** | `pnpm build &amp;&amp; pnpm run-all-checks &amp;&amp; pnpm test &amp;&amp; pnpm test:build` |
+| Type-level tests | `pnpm test-typing` (tsc on `test/` and `test/type/`) |
+| Build `dist/` (bunchee) | `pnpm build` |
+| Tests against the built package | `pnpm build &amp;&amp; pnpm test:build` |
+| Check published types | `pnpm build &amp;&amp; pnpm attw` |
+| E2E (Playwright, Next.js site in `test/e2e/site`) | `pnpm build &amp;&amp; pnpm test:e2e` |
+| **Before you finish** | `pnpm format:check &amp;&amp; pnpm run-all-checks &amp;&amp; pnpm test` |
 
 Notes:
-- `pnpm test` maps `swr`, `swr/infinite`, `swr/mutation` etc. to `src/` (see `moduleNameMapper` in `jest.config.js`), but `pnpm test:build` runs the same tests against `dist/`. **A change can pass `pnpm test` and still break the published package**, so run both.
-- CI also runs the suite with `TEST_REACT_LEGACY=1` (React 17 legacy root) and nightly with `TEST_REACT_CANARY=1`. If you touch rendering, hydration or Suspense, run `TEST_REACT_LEGACY=1 pnpm test` too.
-- The pre-commit hook (husky) runs `lint-staged` (oxlint --fix, oxfmt) and then `pnpm types:check`.
+- `pnpm test:build`, `attw` and the e2e tests read `dist/`, so they test stale code unless you run `pnpm build` first. CI always runs `pnpm clean &amp;&amp; pnpm build` before them.
+- The pre-commit hook (husky) runs lint-staged (`oxlint --fix`, `oxfmt` on staged `.ts/.tsx`) and then `pnpm types:check`.
+- Formatting is oxfmt, not Prettier: no semicolons, single quotes, no trailing commas, `arrowParens: avoid`, 80 columns. Let the formatter do it.
+- E2E needs Playwright browsers; skip it unless you changed SSR, streaming, server actions or the `react-server` entries.
 
 ## Layout
 
-- `src/index/`: the core `useSWR` hook (`use-swr.ts`), `SWRConfig` (`config.ts`), `unstable_serialize`.
-- `src/infinite/`, `src/mutation/`, `src/subscription/`, `src/immutable/`: the subpath entry points `swr/infinite`, `swr/mutation`, `swr/subscription`, `swr/immutable`.
-- `src/_internal/`: shared code (cache, global state, middleware, `mutate`, `preload`, types), published as `swr/_internal` for the other entry points. Changes here affect every hook.
-- `*.react-server.ts` files are the React Server Components entries. **They may only re-export server-safe things** (no hooks, no client state); `src/index/index.react-server.ts` exports just `unstable_serialize`, `preload` and `SWRConfig`.
-- Top-level `infinite/`, `mutation/`, `subscription/`, `immutable/`, `_internal/` folders hold only a `package.json` pointing into `dist/` for old resolvers. Don&#x27;t put code there. The real map is `exports` in the root `package.json`.
-- `test/*.test.tsx`: Jest suites, one per feature. Use the helpers in `test/utils.tsx` (`renderWithConfig`, `renderWithGlobalCache`, `createKey`, `createResponse`, `sleep`, `nextTick`) rather than new ones.
-- `test/type/`: type-level tests compiled by `pnpm test-typing`. `test/e2e/`: Playwright tests and their Next.js site. `examples/`: Next.js demo apps, not part of the build or lint.
+- `src/index/`: the main `swr` entry. `use-swr.ts` is the core hook, `config.ts` is `SWRConfig`, `serialize.ts` is `unstable_serialize`.
+- `src/_internal/`: shared cache, events, types and utils used by every entry (`swr/_internal`). Most behaviour changes end up here.
+- `src/infinite/`, `src/mutation/`, `src/immutable/`, `src/subscription/`: the subpath entries `swr/infinite`, `swr/mutation` and so on.
+- **`index.react-server.ts` files** are what React Server Components import. They export only the server-safe subset (no hooks). If you add an export to an `index.ts`, decide whether it is server-safe and add it to the matching `react-server` file and to `exports` in `package.json` if needed.
+- `immutable/`, `infinite/`, `mutation/`, `subscription/`, `_internal/` at the **repo root** hold only a `package.json` that points older bundlers at `dist/`. Don&#x27;t put source there.
+- `test/*.test.tsx`: Jest + Testing Library, one file per feature (`use-swr-cache`, `use-swr-suspense` ...). Helpers such as `createKey()`, `createResponse()` and `renderWithConfig()` are in `test/utils.tsx`. `test/type/`: type-only tests checked by `tsc`. `test/unit/`: plain unit tests.
+- `examples/`: Next.js example apps, ignored by lint and Jest.
+- `pnpm-workspace.yaml` still lists a `core` package that no longer exists; ignore it.
 
 ## Conventions
 
-- Formatting (oxfmt): 2 spaces, **no semicolons, single quotes**, no trailing commas, `arrowParens: avoid`, 80 columns. Let `pnpm format` do it.
-- TypeScript is `strict` with `noUnusedLocals` and `noUnusedParameters`. No `any` in public types; when you change a public type, add or update a case in `test/type/`.
-- Give every test its own key with `createKey()`. Tests share a global cache, so a fixed string key leaks state between tests.
-- Runtime dependencies are only `dequal` and `use-sync-external-store`. Don&#x27;t add more: bundle size is a feature of this library.
-- Keep subpath entry points independent: the add-on hooks import only the core (`../index`) and shared code (`../_internal`), as `src/infinite/index.ts` does. Don&#x27;t import one add-on from another (e.g. `src/mutation` from `src/infinite`).
+- Every test uses a fresh key from `createKey()`, so tests don&#x27;t share cache. Use `renderWithConfig()` (it gives each test its own cache provider) instead of bare `render`.
+- Wait with `screen.findByText` and the helpers (`nextTick`, `sleep`) rather than fixed timers in new tests.
+- `react` is a peer dependency with range `^16.11.0 || ^17 || ^18 || ^19`, and CI also runs React 17 and React canary. Don&#x27;t use React 18/19-only APIs without a fallback (see how `React.use` falls back in `src/index/use-swr.ts`, and `useSyncExternalStore` comes from the `use-sync-external-store` shim).
+- TypeScript is strict. Public types live in `src/_internal/types.ts`; when you change one, add or update a case in `test/type/`.
+- There is no CHANGELOG file: release notes are written on GitHub releases, so you don&#x27;t need to edit one.
+- Don&#x27;t add runtime dependencies; the package has only two, `dequal` and `use-sync-external-store`.
 
 ## Workflow
 
-- New features should be discussed in an issue or Discussion first (see `.github/CONTRIBUTING.md`). Agents shouldn&#x27;t open PRs on a person&#x27;s behalf without being asked.
-- Write a failing test first, then the fix. Make the smallest change; don&#x27;t reformat unrelated files.
-- Run **Before you finish**. Fix failures; don&#x27;t skip tests or add `.only` (Playwright&#x27;s `forbidOnly` fails CI on it).
+- For features, the project wants a discussion or issue first (`.github/CONTRIBUTING.md`).
+- Reproduce a bug with a failing test in the matching `test/use-swr-*.test.tsx`, then fix it.
+- Keep changes small. Don&#x27;t reformat unrelated files or touch `dist/`.
+- Run **Before you finish**. Fix failures; don&#x27;t skip or delete tests.
 
 ## Ask before you
 
-- change a public export, hook signature, option name or default
-- add a dependency or change `peerDependencies`, `exports` or `packageManager` in `package.json`
-- edit `pnpm-lock.yaml` by hand (let `pnpm install` do it) or `pnpm-workspace.yaml`
-- touch `.github/workflows/`, `jest.config*.js` or the bunchee build setup
+- add, rename or remove an export, an `exports` entry in `package.json`, or a public type
+- add or bump a dependency, or change `pnpm-lock.yaml`, `.npmrc` or `pnpm-workspace.yaml`
+- touch `.github/workflows/` (publishing uses npm trusted publishing tied to `trigger-release.yml`) or `scripts/`
+- run `pnpm publish`, `publish-beta` or anything that bumps the version
 </pre>
 <h2><code>CLAUDE.md</code></h2>
 <pre style="white-space:pre-wrap"># CLAUDE.md
@@ -114,47 +118,50 @@ Notes:
 @AGENTS.md
 
 ## Claude Code notes
-- While iterating, run only the test file you are changing (`pnpm test test/use-swr-&lt;area&gt;.test.tsx`). Run the full **Before you finish** command once at the end; it needs a fresh `pnpm build` first.
-- Many SWR tests depend on timing (`sleep`, `createResponse` delays, focus and revalidation intervals). If a test is flaky, find the race instead of raising the delay.
+- While iterating, run only the test file you&#x27;re changing (`pnpm test test/use-swr-xxx.test.tsx`). Run **Before you finish** once at the end.
+- If you changed anything exported, also run `pnpm build &amp;&amp; pnpm test:build &amp;&amp; pnpm attw`, since those catch broken `exports` and `.d.ts` output that `pnpm test` can&#x27;t see.
 </pre>
 <h2><code>.claude/settings.json</code></h2>
 <pre>{
   &quot;permissions&quot;: {
     &quot;allow&quot;: [
-      &quot;Bash(pnpm install)&quot;,
-      &quot;Bash(pnpm build)&quot;,
       &quot;Bash(pnpm test *)&quot;,
       &quot;Bash(pnpm test)&quot;,
-      &quot;Bash(pnpm test:build *)&quot;,
+      &quot;Bash(pnpm test:build)&quot;,
       &quot;Bash(pnpm test-typing)&quot;,
-      &quot;Bash(pnpm lint *)&quot;,
-      &quot;Bash(pnpm format *)&quot;,
       &quot;Bash(pnpm types:check)&quot;,
+      &quot;Bash(pnpm lint)&quot;,
+      &quot;Bash(pnpm format)&quot;,
+      &quot;Bash(pnpm format:check)&quot;,
       &quot;Bash(pnpm run-all-checks)&quot;,
+      &quot;Bash(pnpm build)&quot;,
+      &quot;Bash(pnpm clean)&quot;,
+      &quot;Bash(pnpm attw)&quot;,
       &quot;Bash(git status)&quot;,
       &quot;Bash(git diff *)&quot;,
       &quot;Bash(git log *)&quot;
     ],
     &quot;ask&quot;: [
+      &quot;Bash(pnpm install *)&quot;,
       &quot;Bash(pnpm add *)&quot;,
-      &quot;Bash(pnpm remove *)&quot;,
-      &quot;Bash(pnpm update *)&quot;,
       &quot;Bash(pnpm test:e2e *)&quot;,
       &quot;Bash(git commit *)&quot;,
       &quot;Bash(git push *)&quot;,
       &quot;Edit(package.json)&quot;,
       &quot;Edit(pnpm-lock.yaml)&quot;,
       &quot;Edit(pnpm-workspace.yaml)&quot;,
+      &quot;Edit(.npmrc)&quot;,
       &quot;Edit(.github/**)&quot;
     ],
     &quot;deny&quot;: [
       &quot;Bash(npm install *)&quot;,
       &quot;Bash(yarn *)&quot;,
       &quot;Bash(pnpm publish *)&quot;,
+      &quot;Bash(pnpm publish-beta *)&quot;,
+      &quot;Bash(npm publish *)&quot;,
       &quot;Bash(rm -rf *)&quot;,
       &quot;Bash(git push --force *)&quot;,
       &quot;Bash(curl *)&quot;,
-      &quot;Bash(wget *)&quot;,
       &quot;Read(./.env)&quot;,
       &quot;Read(./.env.*)&quot;,
       &quot;Read(~/.ssh/**)&quot;
