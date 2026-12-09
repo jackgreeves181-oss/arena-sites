@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample tailored AGENTS.md for vercel/swr (TypeScript, pnpm, React) | Ready Repo</title>
+<meta name="description" content="A real example of a tailored AGENTS.md, CLAUDE.md and Claude Code permissions file for the SWR React hooks library: pnpm, Jest, oxlint, oxfmt, bunchee and type tests, plus the repo's house rules.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/ready-repo/samples/swr/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Sample tailored AGENTS.md for vercel/swr (TypeScript, pnpm, React) | Ready Repo"><meta property="og:description" content="A real example of a tailored AGENTS.md, CLAUDE.md and Claude Code permissions file for the SWR React hooks library: pnpm, Jest, oxlint, oxfmt, bunchee and type tests, plus the repo's house rules."><meta property="og:type" content="website">
+<style>:root{--bg:#f7f8fb;--fg:#141a2b;--mut:#525a6e;--card:#fff;--bd:#dfe3ec;--acc:#2a4bb3;--acc-fg:#fff;--amber:#c98a12;--code:#eef1f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--fg:#e8ebf3;--mut:#a2a9bb;--card:#161d2d;--bd:#2a3347;--acc:#8fa8ff;--acc-fg:#0f1420;--amber:#f5b942;--code:#1c2438}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--bd)}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font:700 1.15rem ui-monospace,"SF Mono",Menlo,Consolas,monospace}.brand svg{width:32px;height:32px}
+nav a{color:var(--fg);text-decoration:none;margin-left:16px;font-size:.95rem}nav a:first-child{margin-left:0}nav a:hover{color:var(--acc)}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em}h1{font-size:clamp(1.9rem,6vw,2.7rem);margin:.2em 0 .35em}h2{font-size:1.5rem;margin:2em 0 .5em}
+.hero{padding:48px 0 8px}.lead{font-size:1.15rem;color:var(--mut)}
+.kicker{display:inline-block;font:600 .8rem ui-monospace,Menlo,Consolas,monospace;color:var(--amber);letter-spacing:.04em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--acc);color:var(--acc-fg);padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px 22px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}.trust div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:.92rem;color:var(--mut)}.trust b{display:block;color:var(--fg)}
+ul{padding-left:20px}li{margin:6px 0}
+code,pre{background:var(--code);border-radius:6px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}code{padding:1px 5px}pre{padding:14px;overflow-x:auto}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+.muted{color:var(--mut);font-size:.93rem}
+footer.site{margin-top:64px;border-top:1px solid var(--bd);padding:24px 0 40px;font-size:.9rem;color:var(--mut)}footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.bt{font:700 1.12rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}textarea{width:100%;min-height:340px;background:var(--code);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}input[type=url],input[type=text]{flex:1 1 280px;min-width:0;padding:13px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:16px system-ui,sans-serif}button{font:600 1rem system-ui,sans-serif;cursor:pointer;border:0}.btn.sm{padding:8px 14px;font-size:.9rem}.status{margin:10px 0;color:var(--mut)}.status.bad{color:#c0392b}.price{font-size:2rem;font-weight:700}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16213e"/><path d="M20 18h-6v28h6M44 18h6v28h-6" fill="none" stroke="#e9edf7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 33l6 6 13-14" fill="none" stroke="#f5b942" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bt">Ready Repo</span></a>
+<nav><a href="../../generator/">Free generator</a><a href="../../tailored/">Done for you</a><a href="../../about/">About</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="kicker">Sample tailored order</span>
+<h1>Example: a tailored AGENTS.md for vercel/swr</h1>
+<p class="lead">This is what a £29 tailored order looks like for a TypeScript library. We wrote it for <a href="https://github.com/vercel/swr">vercel/swr</a> as an unpaid sample, from the repo as it stood on 9 December 2026. Compare it with the <a href="../../generator/?repo=vercel/swr">free generator's draft for the same repo</a>.</p>
+<p class="muted">SWR's maintainers didn't ask for this and aren't affiliated with us. It's here to show the level of detail you get. Also see the <a href="../flask/">Python sample for pallets/flask</a> and the <a href="../cobra/">Go sample for spf13/cobra</a>.</p>
+</section>
+<h2>What reading the repo added</h2>
+<ul>
+<li>The real toolchain: <strong>pnpm 10 via corepack</strong>, Jest with SWC, <strong>oxlint and oxfmt</strong> (not ESLint or Prettier), bunchee for the build, and the exact check CI runs.</li>
+<li>A trap: <code>test:build</code>, <code>attw</code> and the e2e tests read <code>dist/</code>, so they pass on stale code unless you build first.</li>
+<li>The <code>react-server</code> entry files: a new export has to be checked for server safety, or React Server Components break.</li>
+<li>The root <code>infinite/</code>, <code>mutation/</code> ... folders are only <code>package.json</code> shims, and <code>pnpm-workspace.yaml</code> lists a <code>core</code> package that no longer exists. Both confuse an agent that doesn't know.</li>
+<li>House rules a generic template can't know: a fresh <code>createKey()</code> and <code>renderWithConfig()</code> in every test, React 16.11 to 19 support, type tests in <code>test/type/</code>, no changelog file.</li>
+<li>A permissions file that lets Claude Code run tests, lint, types and builds without asking, asks before touching <code>package.json</code>, the lockfile or CI, and blocks npm/yarn, publishing and secrets.</li>
+</ul>
+<h2><code>AGENTS.md</code></h2>
+<pre style="white-space:pre-wrap"># AGENTS.md
+
+SWR is Vercel&#x27;s React Hooks library for data fetching (`useSWR`, `useSWRInfinite`, `useSWRMutation`, `useSWRSubscription`). It is a published npm package used by a lot of apps, so **public types and exports are the API: change them only on purpose, with a type test.**
+
+## Setup and commands
+
+The repo pins **pnpm 10** through `packageManager` in `package.json`; CI uses Node 24. Run `corepack enable` once, then use `pnpm`, never `npm install` or `yarn` (they ignore `pnpm-lock.yaml`). `.npmrc` sets `auto-install-peers=false` on purpose, so several React versions can be tested; don&#x27;t change it.
+
+| Task | Command |
+|---|---|
+| Install | `corepack enable &amp;&amp; pnpm install` |
+| Unit tests (jsdom, against `src/`) | `pnpm test` |
+| One test file | `pnpm test test/use-swr-key.test.tsx` |
+| Type check the library | `pnpm types:check` |
+| Lint (oxlint) | `pnpm lint` |
+| Format check (oxfmt) | `pnpm format:check` (fix with `pnpm format`) |
+| Type-level tests | `pnpm test-typing` (tsc on `test/` and `test/type/`) |
+| Build `dist/` (bunchee) | `pnpm build` |
+| Tests against the built package | `pnpm build &amp;&amp; pnpm test:build` |
+| Check published types | `pnpm build &amp;&amp; pnpm attw` |
+| E2E (Playwright, Next.js site in `test/e2e/site`) | `pnpm build &amp;&amp; pnpm test:e2e` |
+| **Before you finish** | `pnpm format:check &amp;&amp; pnpm run-all-checks &amp;&amp; pnpm test` |
+
+Notes:
+- `pnpm test:build`, `attw` and the e2e tests read `dist/`, so they test stale code unless you run `pnpm build` first. CI always runs `pnpm clean &amp;&amp; pnpm build` before them.
+- The pre-commit hook (husky) runs lint-staged (`oxlint --fix`, `oxfmt` on staged `.ts/.tsx`) and then `pnpm types:check`.
+- Formatting is oxfmt, not Prettier: no semicolons, single quotes, no trailing commas, `arrowParens: avoid`, 80 columns. Let the formatter do it.
+- E2E needs Playwright browsers; skip it unless you changed SSR, streaming, server actions or the `react-server` entries.
+
+## Layout
+
+- `src/index/`: the main `swr` entry. `use-swr.ts` is the core hook, `config.ts` is `SWRConfig`, `serialize.ts` is `unstable_serialize`.
+- `src/_internal/`: shared cache, events, types and utils used by every entry (`swr/_internal`). Most behaviour changes end up here.
+- `src/infinite/`, `src/mutation/`, `src/immutable/`, `src/subscription/`: the subpath entries `swr/infinite`, `swr/mutation` and so on.
+- **`index.react-server.ts` files** are what React Server Components import. They export only the server-safe subset (no hooks). If you add an export to an `index.ts`, decide whether it is server-safe and add it to the matching `react-server` file and to `exports` in `package.json` if needed.
+- `immutable/`, `infinite/`, `mutation/`, `subscription/`, `_internal/` at the **repo root** hold only a `package.json` that points older bundlers at `dist/`. Don&#x27;t put source there.
+- `test/*.test.tsx`: Jest + Testing Library, one file per feature (`use-swr-cache`, `use-swr-suspense` ...). Helpers such as `createKey()`, `createResponse()` and `renderWithConfig()` are in `test/utils.tsx`. `test/type/`: type-only tests checked by `tsc`. `test/unit/`: plain unit tests.
+- `examples/`: Next.js example apps, ignored by lint and Jest.
+- `pnpm-workspace.yaml` still lists a `core` package that no longer exists; ignore it.
+
+## Conventions
+
+- Every test uses a fresh key from `createKey()`, so tests don&#x27;t share cache. Use `renderWithConfig()` (it gives each test its own cache provider) instead of bare `render`.
+- Wait with `screen.findByText` and the helpers (`nextTick`, `sleep`) rather than fixed timers in new tests.
+- `react` is a peer dependency with range `^16.11.0 || ^17 || ^18 || ^19`, and CI also runs React 17 and React canary. Don&#x27;t use React 18/19-only APIs without a fallback (see how `React.use` falls back in `src/index/use-swr.ts`, and `useSyncExternalStore` comes from the `use-sync-external-store` shim).
+- TypeScript is strict. Public types live in `src/_internal/types.ts`; when you change one, add or update a case in `test/type/`.
+- There is no CHANGELOG file: release notes are written on GitHub releases, so you don&#x27;t need to edit one.
+- Don&#x27;t add runtime dependencies; the package has only two, `dequal` and `use-sync-external-store`.
+
+## Workflow
+
+- For features, the project wants a discussion or issue first (`.github/CONTRIBUTING.md`).
+- Reproduce a bug with a failing test in the matching `test/use-swr-*.test.tsx`, then fix it.
+- Keep changes small. Don&#x27;t reformat unrelated files or touch `dist/`.
+- Run **Before you finish**. Fix failures; don&#x27;t skip or delete tests.
+
+## Ask before you
+
+- add, rename or remove an export, an `exports` entry in `package.json`, or a public type
+- add or bump a dependency, or change `pnpm-lock.yaml`, `.npmrc` or `pnpm-workspace.yaml`
+- touch `.github/workflows/` (publishing uses npm trusted publishing tied to `trigger-release.yml`) or `scripts/`
+- run `pnpm publish`, `publish-beta` or anything that bumps the version
+</pre>
+<h2><code>CLAUDE.md</code></h2>
+<pre style="white-space:pre-wrap"># CLAUDE.md
+
+@AGENTS.md
+
+## Claude Code notes
+- While iterating, run only the test file you&#x27;re changing (`pnpm test test/use-swr-xxx.test.tsx`). Run **Before you finish** once at the end.
+- If you changed anything exported, also run `pnpm build &amp;&amp; pnpm test:build &amp;&amp; pnpm attw`, since those catch broken `exports` and `.d.ts` output that `pnpm test` can&#x27;t see.
+</pre>
+<h2><code>.claude/settings.json</code></h2>
+<pre>{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [
+      &quot;Bash(pnpm test *)&quot;,
+      &quot;Bash(pnpm test)&quot;,
+      &quot;Bash(pnpm test:build)&quot;,
+      &quot;Bash(pnpm test-typing)&quot;,
+      &quot;Bash(pnpm types:check)&quot;,
+      &quot;Bash(pnpm lint)&quot;,
+      &quot;Bash(pnpm format)&quot;,
+      &quot;Bash(pnpm format:check)&quot;,
+      &quot;Bash(pnpm run-all-checks)&quot;,
+      &quot;Bash(pnpm build)&quot;,
+      &quot;Bash(pnpm clean)&quot;,
+      &quot;Bash(pnpm attw)&quot;,
+      &quot;Bash(git status)&quot;,
+      &quot;Bash(git diff *)&quot;,
+      &quot;Bash(git log *)&quot;
+    ],
+    &quot;ask&quot;: [
+      &quot;Bash(pnpm install *)&quot;,
+      &quot;Bash(pnpm add *)&quot;,
+      &quot;Bash(pnpm test:e2e *)&quot;,
+      &quot;Bash(git commit *)&quot;,
+      &quot;Bash(git push *)&quot;,
+      &quot;Edit(package.json)&quot;,
+      &quot;Edit(pnpm-lock.yaml)&quot;,
+      &quot;Edit(pnpm-workspace.yaml)&quot;,
+      &quot;Edit(.npmrc)&quot;,
+      &quot;Edit(.github/**)&quot;
+    ],
+    &quot;deny&quot;: [
+      &quot;Bash(npm install *)&quot;,
+      &quot;Bash(yarn *)&quot;,
+      &quot;Bash(pnpm publish *)&quot;,
+      &quot;Bash(pnpm publish-beta *)&quot;,
+      &quot;Bash(npm publish *)&quot;,
+      &quot;Bash(rm -rf *)&quot;,
+      &quot;Bash(git push --force *)&quot;,
+      &quot;Bash(curl *)&quot;,
+      &quot;Read(./.env)&quot;,
+      &quot;Read(./.env.*)&quot;,
+      &quot;Read(~/.ssh/**)&quot;
+    ]
+  }
+}
+</pre>
+<div class="card" style="margin-top:24px">
+<b>Want this for your repo?</b>
+<p>Send us a public GitHub repo and get files like these within 24 hours. £29, 14-day refund.</p>
+<div class="row"><a class="btn" href="https://buy.stripe.com/9B68wQ7Bi9E9dUY0kX7wA0j">Order a tailored AGENTS.md for £29</a><a class="btn alt" href="../../tailored/">How it works</a></div>
+</div>
+
+</main>
+<footer class="site"><div class="wrap cols">
+<div><b style="color:var(--fg)">Ready Repo</b><br>Instruction files that make codebases easy for AI coding agents.</div>
+<div><a href="../../generator/">Free AGENTS.md generator</a><br><a href="../../tailored/">Tailored AGENTS.md (£29)</a><br><a href="../../#kit">Template kit (£9)</a><br><a href="../../guides/agents-md-vs-claude-md/">AGENTS.md vs CLAUDE.md</a><br><a href="../../guides/claude-code-permissions/">Claude Code permissions</a><br><a href="../../guides/how-to-write-agents-md/">How to write AGENTS.md</a><br><a href="../../guides/claude-md-example/">CLAUDE.md example</a></div>
+<div><a href="../../about/">About &amp; contact</a><br><a href="../../terms/">Refunds, licence &amp; privacy</a><br>Not affiliated with Anthropic, OpenAI, GitHub, Google or Cursor.<br>&copy; 2026 Ready Repo</div>
+</div></footer>
+</body>
+</html>
