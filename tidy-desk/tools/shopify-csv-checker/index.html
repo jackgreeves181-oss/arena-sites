@@ -79,6 +79,8 @@ footer{color:var(--muted);font-size:14px;padding:32px 0;border-top:1px solid var
 <li><a href="../../guides/shopify-csv-illegal-quoting/">Illegal quoting on line / Missing or stray quote</a></li>
 <li><a href="../../guides/shopify-csv-invalid-header-missing-title/">Invalid CSV header: Missing headers: Title</a></li>
 <li><a href="../../guides/shopify-csv-inventory-policy-not-in-list/">Inventory policy is not included in the list</a></li>
+<li><a href="../../guides/shopify-csv-fulfillment-service-cant-be-blank/">Fulfillment service can't be blank</a></li>
+<li><a href="../../guides/shopify-csv-image-src-cant-be-blank/">Src can't be blank / image URL errors</a></li>
 </ul>
 
 <footer><strong>Tidy Desk</strong> · Shopify product CSV import fixes · a trading name of Felix, UK · <a href="../../#seller">Seller and privacy</a> · Not affiliated with Shopify.<br>This free tool is provided as is. Always keep a copy of your original file.</footer>
@@ -257,6 +259,8 @@ function check(text, sourceBytes){
       else if (idx.status !== undefined && r === first) add('e', r.line, 'Status', 'Status is blank. If the Status column is in the file, every product needs a value.', 'Set to active (or draft) on the product\'s first row.');
       ['img','vimg'].forEach(k => { const u = get(r,k); if (u && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(u)) add('e', r.line, rawHead[idx[k]].trim(), 'Image "' + u.slice(0,60) + '" is not a full web address. Shopify can\'t download it ("getaddrinfo" or "error while trying to download the image").', 'Upload the image somewhere public (for example Shopify Files) and paste its https:// link.');
         else if (u && /^http:\/\//i.test(u)) add('w', r.line, rawHead[idx[k]].trim(), 'Image link uses http://. Shopify asks for https:// links.', 'Use the https:// version of the link if it exists.'); });
+      if (!get(r,'img') && (get(r,'imgpos') || get(r,'imgalt'))) add('e', r.line, rawHead[idx.img !== undefined ? idx.img : (idx.imgpos !== undefined ? idx.imgpos : idx.imgalt)].trim(), 'Image position or alt text is filled in but the image URL is blank ("Src can\'t be blank").', 'Add the image URL, or clear Image Position and Image Alt Text on this row.');
+      ['img','vimg'].forEach(k => { const u = get(r,k); if (u && /\s/.test(u.trim())) add('e', r.line, rawHead[idx[k]].trim(), 'Image link contains a space, so Shopify can\'t download it.', 'Replace spaces in the link with %20, or rename the file without spaces.'); });
       const t = get(r,'seot'); if (t.length > 70) add('w', r.line, 'SEO Title', 'SEO title is ' + t.length + ' characters; Shopify allows 70.', 'Shorten it to 70 characters or fewer.');
       const d = get(r,'seod'); if (d.length > 320) add('w', r.line, 'SEO Description', 'SEO description is ' + d.length + ' characters; Shopify allows 320.', 'Shorten it to 320 characters or fewer.');
       const tg = get(r,'tags'); if (tg && tg.split(',').length > 250) add('e', r.line, 'Tags', 'More than 250 tags.', 'Keep 250 or fewer.');
