@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify CSV import: “Illegal quoting on line” and “Missing or stray quote” | Tidy Desk</title>
+<meta name="description" content="How to fix the Shopify product CSV errors 'Illegal quoting on line' and 'Missing or stray quote': curly quotes from Excel, unescaped quotes in descriptions, and non-UTF-8 files.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/tidy-desk/guides/shopify-csv-illegal-quoting/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f5f66;--card:#fff;--line:#e6e3dc;--accent:#1f6f5c;--accent-fg:#fff;--code:#f2efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#141515;--fg:#ececec;--muted:#a3a3aa;--card:#1d1f1f;--line:#2f3232;--accent:#4fb79a;--accent-fg:#0d1a16;--code:#262929}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px}header{padding:40px 0 16px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 12px}h2{font-size:21px;margin:34px 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:24px;color:inherit;text-decoration:none}.brand img{width:36px;height:36px}.brand small{font-weight:400;color:var(--muted);font-size:14px}
+pre{background:var(--code);border-radius:8px;padding:12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{background:var(--code);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}pre code{padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:18px 20px;margin:28px 0}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;padding:11px 16px;border-radius:8px;margin:6px 8px 0 0}
+li{margin-bottom:6px}.muted{color:var(--muted)}
+footer{color:var(--muted);font-size:14px;padding:32px 0;border-top:1px solid var(--line);margin-top:40px}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="../../"><img src="../../logo.svg" alt=""><span>Tidy Desk <small>· Shopify CSV import fixes</small></span></a>
+<h1>Shopify CSV import: “Illegal quoting on line” and “Missing or stray quote”</h1>
+<p class="lead">Both errors mean the file's quote marks don't follow CSV rules, so Shopify can't tell where one cell ends and the next starts. They usually come from descriptions.</p>
+</header>
+<h2>How CSV quoting works</h2>
+<p>A cell that contains a comma, a line break or a quote must be wrapped in straight double quotes, and any quote inside it must be doubled:</p>
+<pre><code>"&lt;p&gt;Our ""best"" mug, 350ml&lt;/p&gt;"</code></pre>
+<h2>The usual causes</h2>
+<ol>
+<li><strong>Curly quotes.</strong> Excel and Word can turn <code>"</code> into <code>“</code> and <code>”</code>. Shopify's help names this as a cause of "Missing or stray quote". Replace them with straight quotes.</li>
+<li><strong>A quote in the middle of an unquoted cell</strong>, like <code>12" frame</code>. Wrap the whole cell in quotes and double the inch mark: <code>"12"" frame"</code>.</li>
+<li><strong>A quoted cell that never closes.</strong> One missing closing quote makes the rest of the file one giant cell, and the error line number points far below the real problem. Look a few rows above the line Shopify reports.</li>
+<li><strong>The file isn't UTF-8.</strong> Shopify needs UTF-8. In Excel choose File, Save As, <code>CSV UTF-8 (Comma delimited)</code>. Google Sheets downloads are already UTF-8.</li>
+</ol>
+<h2>The quickest fix</h2>
+<p>Open the file in Google Sheets (File, Import, Upload), check the descriptions look right, then File, Download, CSV. Sheets writes the quoting correctly. If the file won't even open cleanly, the checker below points to the line where the quoting breaks.</p>
+<div class="card"><strong>Find the exact rows in seconds.</strong> Drop your file into the free <a href="../../tools/shopify-csv-checker/">Shopify CSV checker</a>: it lists every row that breaks the import and fixes the safe problems for you. Nothing is uploaded.<br>
+<a class="btn" href="../../tools/shopify-csv-checker/">Open the free checker</a><a class="btn" style="background:transparent;color:var(--accent);border:1px solid var(--accent)" href="../../#prices">Or have us fix it, £29</a></div>
+<h2>More Shopify CSV fixes</h2>
+<ul>
+<li><a href="../shopify-csv-options-not-unique/">Validation failed: options are not unique</a></li>
+<li><a href="../shopify-csv-default-title-already-exists/">The variant 'Default Title' already exists</a></li>
+<li><a href="../shopify-csv-illegal-quoting/">Illegal quoting on line / Missing or stray quote</a></li>
+</ul>
+<footer><strong>Tidy Desk</strong> · Shopify product CSV import fixes · a trading name of Felix, UK · <a href="../../#seller">Seller and privacy</a> · Not affiliated with Shopify. Based on Shopify's help pages on product CSV files, checked December 2026.</footer>
+</div>
+</body>
+</html>
