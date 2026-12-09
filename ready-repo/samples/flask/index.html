@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample tailored AGENTS.md for pallets/flask (Python, uv, tox) | Ready Repo</title>
+<meta name="description" content="A real example of a tailored AGENTS.md, CLAUDE.md and Claude Code permissions file for the Flask web framework: uv, tox, pytest, ruff and mypy commands, plus the repo's house rules.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/ready-repo/samples/flask/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Sample tailored AGENTS.md for pallets/flask (Python, uv, tox) | Ready Repo"><meta property="og:description" content="A real example of a tailored AGENTS.md, CLAUDE.md and Claude Code permissions file for the Flask web framework: uv, tox, pytest, ruff and mypy commands, plus the repo's house rules."><meta property="og:type" content="website">
+<style>:root{--bg:#f7f8fb;--fg:#141a2b;--mut:#525a6e;--card:#fff;--bd:#dfe3ec;--acc:#2a4bb3;--acc-fg:#fff;--amber:#c98a12;--code:#eef1f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--fg:#e8ebf3;--mut:#a2a9bb;--card:#161d2d;--bd:#2a3347;--acc:#8fa8ff;--acc-fg:#0f1420;--amber:#f5b942;--code:#1c2438}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--bd)}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font:700 1.15rem ui-monospace,"SF Mono",Menlo,Consolas,monospace}.brand svg{width:32px;height:32px}
+nav a{color:var(--fg);text-decoration:none;margin-left:16px;font-size:.95rem}nav a:first-child{margin-left:0}nav a:hover{color:var(--acc)}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em}h1{font-size:clamp(1.9rem,6vw,2.7rem);margin:.2em 0 .35em}h2{font-size:1.5rem;margin:2em 0 .5em}
+.hero{padding:48px 0 8px}.lead{font-size:1.15rem;color:var(--mut)}
+.kicker{display:inline-block;font:600 .8rem ui-monospace,Menlo,Consolas,monospace;color:var(--amber);letter-spacing:.04em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--acc);color:var(--acc-fg);padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px 22px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}.trust div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:.92rem;color:var(--mut)}.trust b{display:block;color:var(--fg)}
+ul{padding-left:20px}li{margin:6px 0}
+code,pre{background:var(--code);border-radius:6px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}code{padding:1px 5px}pre{padding:14px;overflow-x:auto}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+.muted{color:var(--mut);font-size:.93rem}
+footer.site{margin-top:64px;border-top:1px solid var(--bd);padding:24px 0 40px;font-size:.9rem;color:var(--mut)}footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.bt{font:700 1.12rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}textarea{width:100%;min-height:340px;background:var(--code);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}input[type=url],input[type=text]{flex:1 1 280px;min-width:0;padding:13px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:16px system-ui,sans-serif}button{font:600 1rem system-ui,sans-serif;cursor:pointer;border:0}.btn.sm{padding:8px 14px;font-size:.9rem}.status{margin:10px 0;color:var(--mut)}.status.bad{color:#c0392b}.price{font-size:2rem;font-weight:700}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16213e"/><path d="M20 18h-6v28h6M44 18h6v28h-6" fill="none" stroke="#e9edf7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 33l6 6 13-14" fill="none" stroke="#f5b942" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bt">Ready Repo</span></a>
+<nav><a href="../../generator/">Free generator</a><a href="../../tailored/">Done for you</a><a href="../../about/">About</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="kicker">Sample tailored order</span>
+<h1>Example: a tailored AGENTS.md for pallets/flask</h1>
+<p class="lead">This is what a £29 tailored order looks like for a Python project. We wrote it for <a href="https://github.com/pallets/flask">pallets/flask</a> as an unpaid sample, from the repo as it stood on 9 December 2026. Compare it with the <a href="../../generator/?repo=pallets/flask">free generator's draft for the same repo</a>.</p>
+<p class="muted">Flask's maintainers didn't ask for this and aren't affiliated with us. It's here to show the level of detail you get. Also see the <a href="../cobra/">Go sample for spf13/cobra</a>.</p>
+</section>
+<h2>What reading the repo added</h2>
+<ul>
+<li>The real toolchain: <strong>uv + tox-uv</strong> with a committed lockfile, and the exact tox env names CI uses (<code>py3.x</code>, <code>tests-min</code>, <code>style</code>, <code>typing</code>, <code>docs</code>).</li>
+<li>A stale trap: the devcontainer script still installs from a <code>requirements/</code> folder that no longer exists. An agent copying it would fail.</li>
+<li><code>filterwarnings = error</code>: any new warning, including your own deprecation, fails the suite.</li>
+<li>The <strong>sansio rule</strong>: <code>src/flask/sansio/</code> is shared with Quart and must not do IO or touch the Flask globals.</li>
+<li>House rules a generic template can't know: a <code>CHANGES.rst</code> bullet with <code>:issue:</code>, <code>versionchanged</code> in docstrings, single-line imports, strict mypy.</li>
+<li>A permissions file that lets Claude Code run tests, ruff and mypy without asking, asks before touching the lockfile, pyproject or CI, and blocks <code>pip install</code>, network downloads and secrets.</li>
+</ul>
+<h2><code>AGENTS.md</code></h2>
+<pre style="white-space:pre-wrap"># AGENTS.md
+
+Flask is the Pallets web framework: a small WSGI core built on Werkzeug, Jinja, Click, ItsDangerous, MarkupSafe and Blinker. It is a widely used public library, so **behaviour changes need a test, a CHANGES.rst entry and docs, and the public API changes only through deprecation.**
+
+## Setup and commands
+
+This repo uses **uv** with a committed `uv.lock`, and **tox** (via `tox-uv`) as the task runner. Don&#x27;t use plain `pip install -r ...`: there is no `requirements/` folder any more (the `.devcontainer/on-create-command.sh` script still refers to one and is out of date).
+
+| Task | Command |
+|---|---|
+| Create the env (dev, tests, typing, pre-commit groups) | `uv sync` |
+| Run all tests on your Python | `uv run pytest` |
+| One file / one test | `uv run pytest tests/test_basic.py -k test_session -v` |
+| Exactly what CI runs for one Python | `uv run tox run -e py3.13` |
+| Minimum dependency versions | `uv run tox run -e tests-min` |
+| Lint, format, spelling, lockfile check | `uv run tox run -e style` (runs every pre-commit hook) |
+| Type check | `uv run tox run -e typing` (mypy, strict, on `src` and `tests/type_check`) |
+| Build docs (warnings are errors) | `uv run tox run -e docs` |
+| **Before you finish** | `uv run pytest &amp;&amp; uv run tox run -e style,typing` |
+
+Notes:
+- `pytest` runs with `filterwarnings = error`: **any warning fails the test run**, including a `DeprecationWarning` your change triggers. Fix the cause, or assert it with `pytest.warns`, never by adding a filter.
+- `ruff` is configured with `fix = true`, so `ruff check` rewrites files. Review the diff it makes.
+- `requires-python = &quot;&gt;=3.11&quot;`, and CI also runs 3.14t (free-threaded) and PyPy 3.11. Don&#x27;t use syntax or stdlib features newer than 3.11, and don&#x27;t add C extensions.
+
+## Layout
+
+- `src/flask/`: the package. `app.py` (the `Flask` class), `blueprints.py`, `ctx.py` (app context), `globals.py` (the `current_app`/`request`/`g`/`session` proxies), `cli.py` (the `flask` command, built on Click), `config.py`, `sessions.py`, `templating.py`, `testing.py` (test client and CLI runner), `json/` (provider and tagged JSON for sessions).
+- `src/flask/sansio/`: code shared with other implementations such as Quart. **It must not do IO and must not use the Flask globals.** If your change needs `request` or `current_app`, it belongs in `src/flask/app.py` or `blueprints.py`, not here.
+- `tests/`: pytest suite, one file per area (`test_basic.py`, `test_blueprints.py`, `test_cli.py`, `test_reqctx.py` ...). Fixtures are in `tests/conftest.py`; small apps used by CLI tests live in `tests/test_apps/`.
+- `tests/type_check/`: files that are only type-checked by mypy, never run. Add a case here when you change a decorator&#x27;s or route&#x27;s typing.
+- `docs/`: Sphinx, reStructuredText. `examples/`: the tutorial app and others, shipped in the sdist.
+
+## Conventions
+
+- **Changelog:** every user-visible change gets a bullet under the unreleased version at the top of `CHANGES.rst`, ending with `:issue:` or `:pr:` (e.g. `` :issue:`5895` ``). Match the existing wording style.
+- **Docstrings:** when you change or add public behaviour, add `.. versionchanged:: &lt;next version&gt;` or `.. versionadded::` in the docstring. The next version is the one at the top of `CHANGES.rst` (currently 3.2.0).
+- **Deprecations:** keep the old path working and emit a `DeprecationWarning` naming the version it will be removed in; follow how `RequestContext` and `should_ignore_error` were deprecated in 3.2.0.
+- **Imports:** one import per line (ruff isort `force-single-line = true`). Typing-only imports go under `if t.TYPE_CHECKING:`; the code uses `import typing as t`.
+- **Types:** mypy runs in strict mode. Every new function is fully annotated; no bare `Any` where a precise type works.
+- Lint rules enabled: bugbear, pycodestyle, pyflakes, isort, pyupgrade. Codespell runs on everything.
+- Don&#x27;t add runtime dependencies. Optional features use extras (`async`, `dotenv`).
+
+## Workflow
+
+- The project asks for an issue before a PR for anything beyond docs or typos (see `.github/pull_request_template.md`). Agents shouldn&#x27;t open PRs on a person&#x27;s behalf without being asked.
+- Write a test that fails without your change, then make it pass.
+- Make the smallest change that solves the problem. Don&#x27;t reformat unrelated code.
+- Run **Before you finish**. Fix failures; don&#x27;t skip, xfail or delete tests.
+
+## Ask before you
+
+- change the signature or default of anything public (`Flask`, `Blueprint`, `redirect`, config keys, CLI options)
+- add or bump a dependency, or edit `uv.lock` by hand (let `uv lock` do it)
+- touch `.github/workflows/`, `.pre-commit-config.yaml` or the `[tool.tox]` section
+- remove anything, even if it is already deprecated
+</pre>
+<h2><code>CLAUDE.md</code></h2>
+<pre style="white-space:pre-wrap"># CLAUDE.md
+
+@AGENTS.md
+
+## Claude Code notes
+- While iterating, run the single test file you are changing (`uv run pytest tests/test_x.py -q`). Run the full **Before you finish** command once at the end.
+- Docs are reStructuredText, not Markdown: use ``double backticks`` for code and `:func:` / `:class:` roles, as the surrounding text does.
+</pre>
+<h2><code>.claude/settings.json</code></h2>
+<pre>{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [
+      &quot;Bash(uv run pytest *)&quot;,
+      &quot;Bash(uv run tox run -e style *)&quot;,
+      &quot;Bash(uv run tox run -e typing *)&quot;,
+      &quot;Bash(uv run tox run -e py3*)&quot;,
+      &quot;Bash(uv run ruff *)&quot;,
+      &quot;Bash(uv run mypy *)&quot;,
+      &quot;Bash(uv sync)&quot;,
+      &quot;Bash(git status)&quot;,
+      &quot;Bash(git diff *)&quot;,
+      &quot;Bash(git log *)&quot;
+    ],
+    &quot;ask&quot;: [
+      &quot;Bash(uv add *)&quot;,
+      &quot;Bash(uv lock *)&quot;,
+      &quot;Bash(uv run tox run -e tests-dev *)&quot;,
+      &quot;Bash(git commit *)&quot;,
+      &quot;Bash(git push *)&quot;,
+      &quot;Edit(pyproject.toml)&quot;,
+      &quot;Edit(uv.lock)&quot;,
+      &quot;Edit(.github/**)&quot;,
+      &quot;Edit(.pre-commit-config.yaml)&quot;
+    ],
+    &quot;deny&quot;: [
+      &quot;Bash(pip install *)&quot;,
+      &quot;Bash(rm -rf *)&quot;,
+      &quot;Bash(git push --force *)&quot;,
+      &quot;Bash(curl *)&quot;,
+      &quot;Bash(wget *)&quot;,
+      &quot;Read(./.env)&quot;,
+      &quot;Read(./.env.*)&quot;,
+      &quot;Read(~/.ssh/**)&quot;
+    ]
+  }
+}
+</pre>
+<div class="card" style="margin-top:24px">
+<b>Want this for your repo?</b>
+<p>Send us a public GitHub repo and get files like these within 24 hours. £29, 14-day refund.</p>
+<div class="row"><a class="btn" href="https://buy.stripe.com/9B68wQ7Bi9E9dUY0kX7wA0j">Order a tailored AGENTS.md for £29</a><a class="btn alt" href="../../tailored/">How it works</a></div>
+</div>
+
+</main>
+<footer class="site"><div class="wrap cols">
+<div><b style="color:var(--fg)">Ready Repo</b><br>Instruction files that make codebases easy for AI coding agents.</div>
+<div><a href="../../generator/">Free AGENTS.md generator</a><br><a href="../../tailored/">Tailored AGENTS.md (£29)</a><br><a href="../../#kit">Template kit (£9)</a><br><a href="../../guides/agents-md-vs-claude-md/">AGENTS.md vs CLAUDE.md</a><br><a href="../../guides/claude-code-permissions/">Claude Code permissions</a><br><a href="../../guides/how-to-write-agents-md/">How to write AGENTS.md</a><br><a href="../../guides/claude-md-example/">CLAUDE.md example</a></div>
+<div><a href="../../about/">About &amp; contact</a><br><a href="../../terms/">Refunds, licence &amp; privacy</a><br>Not affiliated with Anthropic, OpenAI, GitHub, Google or Cursor.<br>&copy; 2026 Ready Repo</div>
+</div></footer>
+</body>
+</html>
