@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify CSV import: “Inventory policy is not included in the list” | Tidy Desk</title>
+<meta name="description" content="Fix the Shopify product CSV error Inventory policy is not included in the list: the Variant Inventory Policy column only accepts deny or continue.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/tidy-desk/guides/shopify-csv-inventory-policy-not-in-list/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f5f66;--card:#fff;--line:#e6e3dc;--accent:#1f6f5c;--accent-fg:#fff;--code:#f2efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#141515;--fg:#ececec;--muted:#a3a3aa;--card:#1d1f1f;--line:#2f3232;--accent:#4fb79a;--accent-fg:#0d1a16;--code:#262929}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px}header{padding:40px 0 16px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 12px}h2{font-size:21px;margin:34px 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:24px;color:inherit;text-decoration:none}.brand img{width:36px;height:36px}.brand small{font-weight:400;color:var(--muted);font-size:14px}
+pre{background:var(--code);border-radius:8px;padding:12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{background:var(--code);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}pre code{padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:18px 20px;margin:28px 0}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;padding:11px 16px;border-radius:8px;margin:6px 8px 0 0}
+li{margin-bottom:6px}.muted{color:var(--muted)}
+footer{color:var(--muted);font-size:14px;padding:32px 0;border-top:1px solid var(--line);margin-top:40px}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="../../"><img src="../../logo.svg" alt=""><span>Tidy Desk <small>· Shopify CSV import fixes</small></span></a>
+<h1>Shopify CSV import: “Inventory policy is not included in the list”</h1>
+<p class="lead">The <code>Variant Inventory Policy</code> column holds a value Shopify doesn't accept. It takes only two words, and anything else breaks the import.</p>
+</header>
+<h2>What the column means</h2>
+<p><code>Variant Inventory Policy</code> tells Shopify what to do when a variant is out of stock:</p>
+<ul>
+<li><code>deny</code>: stop selling at zero stock (the usual choice).</li>
+<li><code>continue</code>: keep selling (back-orders or made-to-order items).</li>
+</ul>
+<h2>The usual causes</h2>
+<ol>
+<li><strong>Everyday words instead of the codes:</strong> <code>Yes</code>, <code>No</code>, <code>Allow</code>, <code>TRUE</code>, or a translated word from a supplier sheet.</li>
+<li><strong>Capitals or spaces:</strong> <code>Deny</code>, or <code>deny</code> with a trailing space. Use lower case with nothing around it.</li>
+<li><strong>Blank on a variant row.</strong> Every row that adds a variant needs a value. Image-only rows (just a Handle and image columns) can stay blank.</li>
+<li><strong>Columns shifted by one.</strong> If a description with a stray comma or quote split into two cells, every column to its right moves along, and a price or weight lands under Inventory Policy. If several columns look wrong in the same rows, see <a href="../shopify-csv-illegal-quoting/">Illegal quoting on line</a>.</li>
+</ol>
+<h2>How to fix it</h2>
+<ol>
+<li>Filter the <code>Variant Inventory Policy</code> column in Google Sheets or Excel and look at every distinct value.</li>
+<li>Replace each one with <code>deny</code> or <code>continue</code>, and fill the blanks on variant rows.</li>
+<li>Save as CSV UTF-8 and import again.</li>
+</ol>
+<div class="card"><strong>Find the exact rows in seconds.</strong> Drop your file into the free <a href="../../tools/shopify-csv-checker/">Shopify CSV checker</a>: it lists every row that breaks the import and fixes the safe problems for you. Nothing is uploaded.<br>
+<a class="btn" href="../../tools/shopify-csv-checker/">Open the free checker</a><a class="btn" style="background:transparent;color:var(--accent);border:1px solid var(--accent)" href="../../#prices">Or have us fix it, £29</a></div>
+<h2>More Shopify CSV fixes</h2>
+<ul>
+<li><a href="../shopify-csv-options-not-unique/">Validation failed: options are not unique</a></li>
+<li><a href="../shopify-csv-default-title-already-exists/">The variant 'Default Title' already exists</a></li>
+<li><a href="../shopify-csv-illegal-quoting/">Illegal quoting on line / Missing or stray quote</a></li>
+<li><a href="../shopify-csv-invalid-header-missing-title/">Invalid CSV header: Missing headers: Title</a></li>
+<li><a href="../shopify-csv-inventory-policy-not-in-list/">Inventory policy is not included in the list</a></li>
+</ul>
+<footer><strong>Tidy Desk</strong> · Shopify product CSV import fixes · a trading name of Felix, UK · <a href="../../#seller">Seller and privacy</a> · Not affiliated with Shopify. Based on Shopify's help pages on product CSV files, checked December 2026.</footer>
+</div>
+</body>
+</html>
