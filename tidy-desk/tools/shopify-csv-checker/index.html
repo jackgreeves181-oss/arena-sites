@@ -65,7 +65,7 @@ footer{color:var(--muted);font-size:14px;padding:32px 0;border-top:1px solid var
 
 <h2>What it checks</h2>
 <ul>
-<li><strong>File and headers:</strong> UTF-8 encoding, stray or curly quotes ("Illegal quoting on line", "Missing or stray quote"), header names with extra spaces, duplicate or unknown headers, a missing Title or Handle column ("Invalid CSV header").</li>
+<li><strong>File and headers:</strong> UTF-8 encoding, stray or curly quotes ("Illegal quoting on line", "Missing or stray quote"), semicolon-separated files, header names with extra spaces, duplicate or unknown headers, a missing Title or Handle column ("Invalid CSV header").</li>
 <li><strong>Products and handles:</strong> handles with spaces or capitals, a handle used by two separate products ("Ignored line because handle already exists"), a handle with no title ("did not contain product data").</li>
 <li><strong>Variants and options:</strong> two variants with the same options ("Validation failed: options are not unique"), extra variant rows with no option values ("The variant 'Default Title' already exists"), option values with no option name ("Option value provided for unknown options"), option names with missing values ("You need to add option values").</li>
 <li><strong>Values:</strong> blank or non-numeric prices, currency symbols, inventory policy not <code>deny</code> or <code>continue</code>, blank fulfillment service, non-numeric inventory, true/false columns, status, weight units, image URLs that aren't <code>https://</code>, SEO title and description length.</li>
@@ -108,20 +108,21 @@ const OTHER = ['product category','standard product type','custom product type',
 const KNOWN = new Set([].concat(...Object.values(COLS), OTHER));
 const isKnown = h => KNOWN.has(h) || / \/ /.test(h) || /^(product|variant)\.metafields\./.test(h) || /^google shopping/.test(h) || /^included \//.test(h);
 
-function parse(text){
+function parse(text, d){
+  d = d || ',';
   const rows = []; let row = [], f = '', i = 0, q = false, line = 1, start = 1, issues = [];
   const n = text.length;
   while (i < n){
     const c = text[i];
     if (q){
       if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i += 2; continue; } q = false; i++;
-        const nx = text[i]; if (nx !== undefined && nx !== ',' && nx !== '\n' && nx !== '\r'){ issues.push({line, msg:'Stray quote: text follows a closing quote inside a cell'}); }
+        const nx = text[i]; if (nx !== undefined && nx !== d && nx !== '\n' && nx !== '\r'){ issues.push({line, msg:'Stray quote: text follows a closing quote inside a cell'}); }
         continue; }
       if (c === '\n') line++;
       f += c; i++; continue;
     }
     if (c === '"'){ if (f === '') { q = true; i++; continue; } issues.push({line, msg:'Stray quote in the middle of a cell (Shopify: "Illegal quoting on line")'}); f += c; i++; continue; }
-    if (c === ','){ row.push(f); f = ''; i++; continue; }
+    if (c === d){ row.push(f); f = ''; i++; continue; }
     if (c === '\r' || c === '\n'){ row.push(f); f = ''; rows.push({cells:row, line:start}); row = [];
       if (c === '\r' && text[i+1] === '\n') i++; i++; line++; start = line; continue; }
     f += c; i++;
@@ -146,7 +147,11 @@ function check(text, sourceBytes){
   if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
   const curly = (text.match(/[“”]/g) || []).length;
   if (curly){ text = text.replace(/[“”]/g, '"'); }
-  const {rows, issues} = parse(text);
+  const firstLine = text.split(/\r?\n/, 1)[0];
+  const semi = (firstLine.match(/;/g) || []).length, comma = (firstLine.match(/,/g) || []).length;
+  const delim = (semi >= 2 && semi > comma) ? ';' : ',';
+  const {rows, issues} = parse(text, delim);
+  if (delim === ';'){ add('e', 1, 'File', 'Cells are separated by semicolons ( ; ), not commas. Excel set to a European region saves CSV this way, and Shopify then reports "Invalid CSV header: Missing headers: Title".', 'The fixed file uses commas. Or re-save through Google Sheets (File > Download > CSV).'); fixes++; }
   if (curly) { add('w', '-', 'File', curly + ' curly quote marks (“ ”) found. Excel sometimes adds these and Shopify reports "Missing or stray quote".', 'Replaced with straight quotes in the fixed file.'); fixes++; }
   issues.forEach(x => add('e', x.line, '-', x.msg, 'Put the whole cell in straight double quotes and double any quote inside it ("" ), or remove the stray quote.'));
   if (!rows.length){ add('e','-','File','No rows found.',''); return {P, fixed:null, stats:{}}; }
