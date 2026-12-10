@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquidity sweep explained: definition, sweep vs breakout, how to test | Risk-First</title><meta name="description" content="What a liquidity sweep (stop hunt) is, the exact difference between a sweep and a breakout, why swing highs and lows matter, and how to test sweep setups honestly. Education only.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/risk-first/learn/liquidity-sweep/">
+<meta property="og:title" content="Liquidity sweep explained: definition, sweep vs breakout, how to test | Risk-First"><meta property="og:description" content="What a liquidity sweep (stop hunt) is, the exact difference between a sweep and a breakout, why swing highs and lows matter, and how to test sweep setups honestly. Education only."><meta property="og:type" content="website">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/rf.css">
+</head><body><div class="risk"><div class="wrap"><b>Risk warning:</b> trading involves risk of loss. Education only, not financial advice. Backtested results are hypothetical.</div></div>
+<div class="wrap"><header class="top"><a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="30" height="30"><span>Risk-First <small>Trading tools</small></span></a><nav><a href="../../indicators/">Indicators</a><a href="../../free-kill-zones/">Free indicator</a><a href="../../research/orb-backtest/">Research</a><a href="../../learn/" class=on>Learn</a><a href="../../about/">About</a></nav></header><main><section class="hero"><span class="eyebrow">Learn</span>
+<h1>Liquidity sweeps: a sweep vs a breakout, defined exactly</h1><p class="lead">A liquidity sweep is when price trades beyond a recent swing high or low and then closes back on the other side. The idea is that stop orders sit just beyond those levels. Here's a precise definition, how it differs from a breakout, and how to check whether it means anything on your chart.</p></section>
+<h2>The idea</h2>
+<p>Many traders put stops just beyond obvious highs and lows. When price reaches those levels, the stops turn into market orders. A <b>sweep</b> (often called a stop hunt or liquidity grab) is a quick trade through the level that fails to hold. A <b>breakout</b> is a move through the level that does hold. They look identical until the candle closes.</p>
+<h2>Making it objective</h2>
+<ul class="feat">
+<li><b>1. Define the level</b>A swing high is a high with N lower highs on each side (for example 5). The level is "live" until price sweeps it or closes beyond it.</li>
+<li><b>2. Sweep of a high</b>The bar's high goes above the swing high, but the bar closes back below it.</li>
+<li><b>3. Breakout of a high</b>The bar closes above the swing high.</li>
+<li><b>4. Lows</b>The mirror image: a trade below a swing low that closes back above it is a sweep; a close below it is a break.</li>
+</ul>
+<p>Note that a swing point can only be confirmed N bars after it forms, because it needs N bars on its right. Any test that uses the swing before then is using the future.</p>
+<h2>Things that change what you count</h2>
+<div class="tbl"><table><tr><th>Choice</th><th>Options</th><th>Effect</th></tr>
+<tr><td>Swing length</td><td>2 to 20 bars each side</td><td>Short swings give many small levels; long swings give few, more obvious ones.</td></tr>
+<tr><td>Timeframe of the close</td><td>Your chart, or a higher timeframe</td><td>A 5-minute "sweep" may be part of a 1-hour breakout.</td></tr>
+<tr><td>Which levels</td><td>Any swing, or only session or previous-day highs and lows</td><td>Fewer levels, fewer signals.</td></tr>
+<tr><td>Follow-through rule</td><td>Enter on the close, or wait for a further reversal</td><td>Changes the entry price and the stop distance a lot.</td></tr></table></div>
+<h2>Testing it honestly</h2><ol>
+<li>Write the level, sweep, entry, stop (beyond the sweep's extreme), target and time cutoff down first.</li>
+<li>Count every sweep that meets the rules, not just the ones that reversed nicely.</li>
+<li>Compare with a simple baseline, such as entering at a random bar's close with the same stop and target.</li>
+<li>Include costs and look at each year separately. Size each trade from the stop distance: see our <a href="../../position-sizing/">position sizing guide</a>.</li></ol>
+<h2>Mark it automatically</h2><p>The <a href="../../indicators/liquidity-map/">Liquidity Map</a> (£39) draws unswept swing highs and lows, labels a sweep when a bar trades through a live level and closes back inside, retires the level once it is swept or broken, and has alerts for sweeps of swing highs and lows. It also marks fair value gaps and order blocks. Pine Script v5, source included, 14-day refund.</p>
+<div class="btns"><a class="btn" href="../../indicators/liquidity-map/">See the Liquidity Map</a><a class="btn alt" href="../../free-kill-zones/">Free kill zones indicator</a></div>
+<h2>Related guides</h2><ul><li><a href="../wyckoff-spring-upthrust/">Wyckoff springs and upthrusts</a></li><li><a href="../break-of-structure-vs-change-of-character/">Break of structure vs change of character</a></li><li><a href="../order-block-vs-fair-value-gap/">Order block vs fair value gap</a></li></ul>
+<p class="notice">Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them.</p>
+<p class="muted"><a href="../">All guides</a></p></main><footer><div class="cols">
+<div><b style="color:var(--text)">Risk-First</b><br>Market-structure indicators and honest trading education for TradingView users. UK based.</div>
+<div><a href="../../indicators/">Indicators</a><br><a href="../../indicators/market-structure-suite/">Market Structure Suite</a><br><a href="../../free-kill-zones/">Free Kill Zones indicator</a><br><a href="../../free-risk-label/">Free Risk Label script</a></div>
+<div><a href="../../research/orb-backtest/">ORB backtest report</a><br><a href="../../position-sizing/">Position sizing</a><br><a href="../../why-backtests-lie/">Why backtests lie</a><br><a href="../../#calc">Position size calculator</a></div>
+<div><a href="../../about/">About and contact</a><br><a href="../../about/#refunds">14-day refunds</a><br><a href="../../about/#terms">Terms</a><br><a href="../../about/#privacy">Privacy</a></div>
+</div>
+<p class="disc"><b>Important:</b> Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Nothing on this site is a recommendation to buy, sell or hold any instrument, and we do not provide signals, managed accounts or personal advice. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them. Card payments are taken securely by Stripe; the checkout page and your card statement show our payment account name TradingView is a trademark of TradingView, Inc.; Risk-Firstquot;BuymeacoffeeTradingView is a trademark of TradingView, Inc.; Risk-Firstquot; with the reference RISKFIRST. TradingView is a trademark of TradingView, Inc.; Risk-First is not affiliated with TradingView. Some links may be affiliate links; where they are, the page says so next to the link.</p>
+</footer></div></body></html>
