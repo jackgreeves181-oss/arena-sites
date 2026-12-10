@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much to risk per trade: the 1% rule, losing streaks and drawdown maths | Risk-First</title><meta name="description" content="How much of your account to risk per trade, shown with the real maths of losing streaks: what 5, 10 and 20 losses in a row do at 0.5%, 1%, 2% and 5% risk, and how much you need to recover. Education only.">
+<link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/risk-first/learn/how-much-to-risk-per-trade/">
+<meta property="og:title" content="How much to risk per trade: the 1% rule, losing streaks and drawdown maths | Risk-First"><meta property="og:description" content="How much of your account to risk per trade, shown with the real maths of losing streaks: what 5, 10 and 20 losses in a row do at 0.5%, 1%, 2% and 5% risk, and how much you need to recover. Education only."><meta property="og:type" content="website">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/rf.css">
+</head><body><div class="risk"><div class="wrap"><b>Risk warning:</b> trading involves risk of loss. Education only, not financial advice. Backtested results are hypothetical.</div></div>
+<div class="wrap"><header class="top"><a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="30" height="30"><span>Risk-First <small>Trading tools</small></span></a><nav><a href="../../indicators/">Indicators</a><a href="../../free-kill-zones/">Free indicator</a><a href="../../research/orb-backtest/">Research</a><a href="../../learn/" class=on>Learn</a><a href="../../about/">About</a></nav></header><main><section class="hero"><span class="eyebrow">Learn</span>
+<h1>How much should you risk per trade? The losing-streak maths</h1><p class="lead">Every strategy has losing streaks. The amount you risk on each trade decides whether a bad run is an annoying dip or the end of the account. Here's the arithmetic, so you can choose a number on purpose.</p></section>
+<h2>Risk is what you lose if the stop is hit</h2>
+<p>"Risking 1%" means that if your stop-loss is hit, you lose 1% of your account, including costs. It is not the size of the position. A wide stop means a smaller position for the same risk. Our <a href="../../position-sizing/">position sizing guide</a> shows how to turn a risk amount into a position size, and the <a href="../../#free-calculator">free calculator</a> does it for you.</p>
+<h2>What a losing streak does</h2>
+<p>Drop in account size after losses in a row, risking a fixed percentage of the current balance each time:</p>
+<div class="tbl"><table><tr><th>Risk per trade</th><th>5 losses</th><th>10 losses</th><th>20 losses</th></tr>
+<tr><td>0.5%</td><td>-2.5%</td><td>-4.9%</td><td>-9.5%</td></tr>
+<tr><td>1%</td><td>-4.9%</td><td>-9.6%</td><td>-18.2%</td></tr>
+<tr><td>2%</td><td>-9.6%</td><td>-18.3%</td><td>-33.2%</td></tr>
+<tr><td>5%</td><td>-22.6%</td><td>-40.1%</td><td>-64.2%</td></tr></table></div>
+<p>Ten losses in a row sounds rare, but it isn't. In a simple simulation of independent trades, a strategy that wins 40% of the time had about a 70% chance of at least one 10-loss streak somewhere in 500 trades. At a 50% win rate, a streak of 7 or more losses had about a 70% chance of showing up within 300 trades.</p>
+<h2>Losses are harder to recover than they look</h2>
+<div class="tbl"><table><tr><th>Drawdown</th><th>Gain needed to get back</th></tr>
+<tr><td>10%</td><td>11.1%</td></tr><tr><td>20%</td><td>25%</td></tr><tr><td>30%</td><td>42.9%</td></tr><tr><td>50%</td><td>100%</td></tr></table></div>
+<h2>Choosing your number</h2><ol>
+<li>Find the worst losing streak and worst drawdown in an honest test of your rules (costs on, every year). Assume the future can be worse.</li>
+<li>Decide the biggest drawdown you could sit through without abandoning the plan, or that your prop-firm rules allow.</li>
+<li>Pick a risk per trade where a streak worse than your test's still stays inside that limit. Many traders land between 0.25% and 1%, but the right number is yours to work out.</li>
+<li>Write it down and size every trade from it, so the decision isn't made in the moment.</li></ol>
+<h2>Mark it automatically</h2><p>The <a href="../../#toolkit">Risk-First Toolkit</a> (£12) puts a position-size and ATR-stop panel on your TradingView chart: enter your account size and risk %, and it shows the position size for an ATR-based stop, with 1R and 2R targets, live. It also includes key levels, a multi-timeframe trend dashboard and an honest backtest template with costs and in/out-of-sample windows. Pine Script v5, source included, 14-day refund.</p>
+<div class="btns"><a class="btn" href="../../#toolkit">See the Toolkit</a><a class="btn alt" href="../../#free-calculator">Free position size calculator</a></div>
+<p class="notice">Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them.</p>
+<p class="muted"><a href="../">All guides</a></p></main><footer><div class="cols">
+<div><b style="color:var(--text)">Risk-First</b><br>Market-structure indicators and honest trading education for TradingView users. UK based.</div>
+<div><a href="../../indicators/">Indicators</a><br><a href="../../indicators/market-structure-suite/">Market Structure Suite</a><br><a href="../../free-kill-zones/">Free Kill Zones indicator</a><br><a href="../../free-risk-label/">Free Risk Label script</a></div>
+<div><a href="../../research/orb-backtest/">ORB backtest report</a><br><a href="../../position-sizing/">Position sizing</a><br><a href="../../why-backtests-lie/">Why backtests lie</a><br><a href="../../#calc">Position size calculator</a></div>
+<div><a href="../../about/">About and contact</a><br><a href="../../about/#refunds">14-day refunds</a><br><a href="../../about/#terms">Terms</a><br><a href="../../about/#privacy">Privacy</a></div>
+</div>
+<p class="disc"><b>Important:</b> Past performance does not indicate future results. Backtested results are hypothetical. Results are not guaranteed and will vary. This is educational material, not financial advice. Use at your own discretion; trading involves risk of loss. Nothing on this site is a recommendation to buy, sell or hold any instrument, and we do not provide signals, managed accounts or personal advice. Concept names such as fair value gaps, order blocks, kill zones, Wyckoff and quarterly theory refer to publicly discussed trading ideas. Risk-First is independent and is not affiliated with, endorsed by or connected to any trader, educator or brand associated with them. Card payments are taken securely by Stripe; the checkout page and your card statement show our payment account name TradingView is a trademark of TradingView, Inc.; Risk-Firstquot;BuymeacoffeeTradingView is a trademark of TradingView, Inc.; Risk-Firstquot; with the reference RISKFIRST. TradingView is a trademark of TradingView, Inc.; Risk-First is not affiliated with TradingView. Some links may be affiliate links; where they are, the page says so next to the link.</p>
+</footer></div></body></html>
