@@ -24,7 +24,7 @@ h3{font-size:1.1rem;margin:1.4em 0 .3em}
 .card h3{margin-top:0}.card p{margin:.4em 0}
 .price{font-size:1.6rem;font-weight:800}.price small{font-size:.9rem;color:var(--muted);font-weight:500}
 .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#1d2a37;color:var(--muted)}
-.tag.free{background:#123326;color:var(--accent)}.tag.best{background:#3a2e10;color:var(--gold)}
+.ladder .tag{align-self:flex-start}.tag.free{background:#123326;color:var(--accent)}.tag.best{background:#3a2e10;color:var(--gold)}
 .ladder .card{display:flex;flex-direction:column;gap:6px}.ladder .card .btn{margin-top:auto;text-align:center}
 .chart{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0f1419;margin:18px 0}
 .chart img{display:block;width:100%}
