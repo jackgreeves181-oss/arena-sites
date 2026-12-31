@@ -28,7 +28,7 @@
 <li>Open TradingView, then the <b>Pine Editor</b> tab at the bottom of the chart.</li>
 <li>Delete what's there, paste the code below, click <b>Save</b>, then <b>Add to chart</b>.</li>
 <li>Use a 1-hour chart or lower. Change times, colours and time zone in the settings.</li></ol>
-<p class="muted">Written for Pine Script v6. We checked it with an independent open-source Pine parser and runtime, and its counts match a separate Python version on Bitcoin and SPY data. We have not yet run it on TradingView itself.</p>
+<p class="muted">Written for Pine Script v6. We checked it with an independent open-source Pine parser and runtime, and its counts match a separate Python version on Bitcoin and SPY data. On 31 December 2026 we also ran it on TradingView, on a 15-minute Bitcoin chart, and it compiled without errors.</p>
 <p><button class="btn" id="copy" type="button">Copy the code</button> <span class="muted" id="copied"></span></p>
 <pre id="code">// This Pine Script source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
 // © Risk-First
@@ -39,7 +39,7 @@
 // The table counts how often that happened before the same window opened again. It is a tally of the
 // bars on your chart, not a signal or a forecast.
 //@version=6
-indicator(&quot;Risk-First Session Kill Zones&quot;, shorttitle=&quot;RF Kill Zones&quot;, overlay=true, max_boxes_count=500, max_lines_count=500)
+indicator(&quot;Risk-First Session Kill Zones&quot;, shorttitle=&quot;RF KZones&quot;, overlay=true, max_boxes_count=500, max_lines_count=500)
 
 tz = input.string(&quot;America/New_York&quot;, &quot;Session time zone&quot;, options=[&quot;America/New_York&quot;, &quot;Europe/London&quot;, &quot;UTC&quot;, &quot;Asia/Tokyo&quot;], tooltip=&quot;The session times below are read in this time zone. The defaults are New York times.&quot;)
 
