@@ -70,7 +70,7 @@ section{padding:30px 0;border-top:3px solid var(--ink)}table{border-collapse:col
 <table><tr><th>100 made-up trades, costs ignored</th><th>Result</th></tr><tr><td>90 wins of £1, 10 losses of £10</td><td>−£10</td></tr><tr><td>40 wins of £2, 60 losses of £1</td><td>+£20</td></tr><tr><td>Chance the first ten trades all win, at 90% each</td><td>35%</td></tr></table>
 <p class="s">Assumes each trade is independent, which real trades may not be.</p></section>
 </main>
-<footer><p>Education only, not financial advice. Trading involves risk of loss. The voice in our videos is computer-generated.</p><p>This page sets no cookies and collects nothing. It is hosted on GitHub Pages, which logs visitors' IP addresses for security.</p></footer>
+<footer><!--SELLER--><p>Education only, not financial advice. Trading involves risk of loss. The voice in our videos is computer-generated.</p><p>This page sets no cookies and collects nothing. It is hosted on GitHub Pages, which logs visitors' IP addresses for security.</p></footer>
 <script>
 const $=i=>document.getElementById(i),g=v=>'£'+Math.round(v).toLocaleString('en-GB');
 function run(b,apr,rule){const r=Math.pow(1+apr/100,1/12)-1;let n=0,t=0;while(b>.005){const i=b*r;b+=i;const p=Math.min(b,rule(b,i));if(p<=i&&p<b||n>1200)return null;b-=p;t+=p;n++}return{n,t}}
