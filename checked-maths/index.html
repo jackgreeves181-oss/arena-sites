@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checked Maths: the working behind the videos</title>
+<meta name="description" content="Popular money and odds claims, checked with real numbers. See the working behind each Checked Maths video, and check your own credit card.">
+<link rel="icon" href="favicon.svg"><link rel="canonical" href="https://jackgreeves181-oss.github.io/arena-sites/checked-maths/">
+<style>
+@font-face{font-family:Head;src:url(head.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Pen;src:url(pen.woff2);font-display:swap}
+:root{--ink:#16202b;--red:#d42339;--blue:#2b63d9;--mid:#4a525d;--paper:#f8f4e9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:500 18px/1.55 Head,system-ui,sans-serif;background:var(--paper);background-image:linear-gradient(#bcd3ea55 1px,transparent 1px),linear-gradient(90deg,#bcd3ea55 1px,transparent 1px);background-size:27px 27px}
+main,header,footer{max-width:760px;margin:auto;padding:0 22px}
+header{padding-top:30px}.brand{display:flex;gap:10px;align-items:center;font-weight:800}.brand img{width:34px}
+h1{font-size:clamp(36px,8.5vw,60px);line-height:1.05;letter-spacing:-.02em;margin:38px 0 14px;font-weight:800}
+h2{font-size:clamp(25px,5.5vw,34px);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+.pen{font:400 clamp(28px,7vw,40px)/1.1 Pen,cursive;color:var(--red);margin:4px 0 14px}
+.tool{background:#fff;border-radius:16px;padding:26px 24px;margin:34px 0 56px;box-shadow:0 10px 30px #141e2824}
+label{display:block;font-weight:700;margin-top:14px}input{width:100%;font:700 22px Head,system-ui;padding:11px 14px;border:2px solid #9aa1ab;border-radius:10px;margin-top:5px;color:var(--ink);background:#fff}
+input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.res{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.res div{border-top:5px solid var(--red);padding-top:10px}.res div+div{border-color:var(--blue)}.res b{display:block;font-size:clamp(22px,5.6vw,31px);line-height:1.15;font-weight:800}.res span{color:var(--mid);font-size:16px}
+#say{font-weight:800;font-size:20px;margin:22px 0 0}
+section{padding:30px 0;border-top:3px solid var(--ink)}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid #b9c3cf;vertical-align:top}th{font-weight:700;color:var(--mid);font-size:16px}td:last-child,th:last-child{text-align:right;padding-right:0;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{font-size:16px;color:var(--mid)}a{color:#1f4fb5}footer{padding-top:26px;padding-bottom:60px;border-top:3px solid var(--ink);font-size:16px;color:var(--mid)}
+@media(max-width:560px){.three{grid-template-columns:1fr;gap:0}}
+</style></head><body>
+<header><div class="brand"><img src="favicon.svg" alt="">Checked Maths</div>
+<h1>Popular claims, marked in red pen.</h1><p>Each video takes something people say about money or odds and tests it with real numbers. Here is the working.</p></header>
+<main>
+<div class="tool" id="card"><h2>Check your own credit card</h2><p>What the minimum payment costs you, against paying a fixed amount.</p>
+<div class="three"><label>Balance (£)<input id="b" inputmode="decimal" value="2000"></label><label>Rate a year (%)<input id="r" inputmode="decimal" value="25.09"></label><label>Fixed payment (£)<input id="f" inputmode="decimal" value="58"></label></div>
+<div class="res" aria-live="polite"><div><span>Paying the minimum</span><b id="m1"></b><span id="m2"></span></div><div><span>Paying the fixed amount</span><b id="f1"></b><span id="f2"></span></div></div><p id="say"></p>
+<p class="s">Minimum used here: that month's interest plus 1% of the balance, at least £25. Your card's rule may differ, so check your statement. Assumes no new spending and a rate that never changes. Never pay less than your statement asks for. Nothing you type leaves your device.</p></div>
+
+<section><h2>“I pay the minimum every month. I'm fine.”</h2><p class="pen">Freeze the number.</p>
+<table><tr><th>£2,000 at 25.09%, no new spending</th><th>Paid back</th></tr><tr><td>Minimum payment: 139 months</td><td>£4,645</td></tr><tr><td>Fixed £58 a month: 57 months</td><td>£3,258</td></tr></table>
+<p class="s">Rate: UK average quoted credit card rate for November 2026, <a href="https://www.bankofengland.co.uk/boeapps/database/">Bank of England</a> series IUMCCTL. Worried about debt? <a href="https://www.moneyhelper.org.uk/">MoneyHelper</a> and <a href="https://www.stepchange.org/">StepChange</a> are free.</p></section>
+
+<section><h2>“Buy a second ticket, double your chances.”</h2><p class="pen">True. Doubled from what?</p>
+<table><tr><th>UK Lotto, all six numbers, per draw night</th><th>Chance</th></tr><tr><td>One ticket</td><td>1 in 22,528,737</td></tr><tr><td>Two different tickets</td><td>1 in 11,264,369</td></tr><tr><td>Years for a 50% chance, one ticket twice a week</td><td>about 150,000</td></tr><tr><td>The same with two tickets</td><td>about 75,000</td></tr></table>
+<p class="s">Six from 59 gives 45,057,474 combinations. Since June 2026 every £2 line <a href="https://www.allwyn.co.uk/insights/double-your-luck-new-lotto-gives-players-two-chances-to-win-more-than-double-the-number-of-millionaires-expected-to-be-made">plays two rounds</a>. This is maths, not a reason to play. Over-18s only. National Gambling Helpline: <a href="tel:08088020133">0808 8020 133</a>. Not connected with the National Lottery.</p></section>
+
+<section><h2>“Save 1p today, 2p tomorrow. £668 a year.”</h2><p class="pen">What does it cost at the end?</p>
+<table><tr><th>The 1p saving challenge, 365 days</th><th>Set aside</th></tr><tr><td>January (1p to 31p a day)</td><td>£4.96</td></tr><tr><td>December (£3.35 to £3.65 a day)</td><td>£108.50</td></tr><tr><td>Whole year</td><td>£667.95</td></tr><tr><td>£1.83 every day for a year</td><td>£667.95</td></tr></table>
+<p class="s">1 + 2 + 3, up to 365, is 66,795 pence, and the average day is exactly £1.83. You pass halfway on day 258, 15 September. Running it backwards costs the same, with the big days in January. Interest is ignored. Add £3.66 in a leap year.</p></section>
+
+<section><h2>“Relax. It's only a 1% fee.”</h2><p class="pen">How many times will I pay it?</p>
+<table><tr><th>£10,000 for 30 years, 5% growth a year before fees</th><th>Final pot</th></tr><tr><td>No fee</td><td>£43,219</td></tr><tr><td>1% of the pot taken at the end of each year</td><td>£31,969</td></tr><tr><td>Difference</td><td>26%</td></tr></table>
+<p class="s">The 26% is the same at any steady growth rate: 0.99 multiplied by itself 30 times is 0.74. An example, not a forecast. Growth can be negative, and inflation and tax are ignored. A fee can be worth paying, so compare what you get for it.</p></section>
+
+<section><h2>“Five blacks in a row. Red is due.”</h2><p class="pen">Who's keeping count?</p>
+<table><tr><th>100 million simulated spins, single-zero wheel</th><th>Red</th></tr><tr><td>Next spin after five blacks (2.7 million cases)</td><td>48.7%</td></tr><tr><td>Any spin</td><td>48.7%</td></tr></table>
+<p class="s">Start with five blacks, add 995 ordinary spins, and black falls from 100% to 50.3% of the coloured results. On average it is still five ahead: the streak gets buried, not paid back. This is maths, not a reason to play. Over-18s only. National Gambling Helpline: <a href="tel:08088020133">0808 8020 133</a>.</p></section>
+
+<section><h2>“It averages 10% a year. So I'll make 10%.”</h2><p class="pen">What did £1,000 turn into?</p>
+<table><tr><th>£1,000 for ten years, made-up returns</th><th>Ends at</th></tr><tr><td>Up 60%, down 40%, repeated (average +10%)</td><td>£815</td></tr><tr><td>A steady 10% every year</td><td>£2,594</td></tr></table>
+<p class="s">1.6 × 0.6 = 0.96, so each pair of years loses 4% in any order. The swings are extreme on purpose. With smaller swings the gap is smaller, but it is there. Ask for the compound (annualised) return.</p></section>
+
+<section><h2>“Price always comes back to fill the gap.”</h2><p class="pen">Right number. Wrong reason.</p>
+<table><tr><th>4,207 gaps, Bitcoin 15-minute chart, 2025</th><th>In 24 hours</th></tr><tr><td>Far side of the gap</td><td>85.2%</td></tr><tr><td>A line the same distance away, with no gap</td><td>84.2%</td></tr></table>
+<p class="s">One market, one year, one definition. We left out gaps in the last week of the year. Risk-First's newer study leaves out only the last day, so it counts 4,279, with the same percentages. <a href="../risk-first/learn/fair-value-gap/">What a fair value gap is</a> (Risk-First, same owner as us).</p></section>
+
+<section><h2>“This strategy makes money.”</h2><p class="pen">Show your costs!</p>
+<table><tr><th>2,010 Bitcoin breakout trades, 2020 to 2025</th><th>Total*</th></tr><tr><td>No costs</td><td>+188</td></tr><tr><td>0.02% fee and 0.01% slippage, each way</td><td>−13</td></tr><tr><td>0.1% fee and 0.02% slippage, each way</td><td>−605</td></tr></table>
+<p class="s">*In multiples of the amount risked per trade. Hypothetical backtest. <a href="../risk-first/research/orb-backtest/">Full rules and results</a> (Risk-First, same owner as us).</p></section>
+
+<section><h2>“Lose 8 in a row?”</h2><p class="pen">Plan for this.</p>
+<table><tr><th>Losing streak in 200 coin-flip trades</th><th>Chance</th></tr><tr><td>5 in a row</td><td>97%</td></tr><tr><td>6 in a row</td><td>80%</td></tr><tr><td>8 in a row</td><td>32%</td></tr></table>
+<p class="s">Real trades aren't perfectly independent. <a href="../risk-first/learn/how-much-to-risk-per-trade/">How much to risk per trade</a> (Risk-First, same owner as us).</p></section>
+<section><h2>“This signal is right 90% of the time.”</h2><p class="pen">How big are the losses?</p>
+<table><tr><th>100 made-up trades, costs ignored</th><th>Result</th></tr><tr><td>90 wins of £1, 10 losses of £10</td><td>−£10</td></tr><tr><td>40 wins of £2, 60 losses of £1</td><td>+£20</td></tr><tr><td>Chance the first ten trades all win, at 90% each</td><td>35%</td></tr></table>
+<p class="s">Assumes each trade is independent, which real trades may not be.</p></section>
+</main>
+<footer><p>Education only, not financial advice. Trading involves risk of loss. The voice in our videos is computer-generated.</p><p>This page sets no cookies and collects nothing. It is hosted on GitHub Pages, which logs visitors' IP addresses for security.</p></footer>
+<script>
+const $=i=>document.getElementById(i),g=v=>'£'+Math.round(v).toLocaleString('en-GB');
+function run(b,apr,rule){const r=Math.pow(1+apr/100,1/12)-1;let n=0,t=0;while(b>.005){const i=b*r;b+=i;const p=Math.min(b,rule(b,i));if(p<=i&&p<b||n>1200)return null;b-=p;t+=p;n++}return{n,t}}
+const len=n=>{const y=Math.floor(n/12),m=n%12;return [y&&y+(y>1?' years':' year'),m&&m+(m>1?' months':' month')].filter(Boolean).join(' ')};
+function go(){const [b,r,f]=['b','r','f'].map(i=>parseFloat($(i).value.replace(/[£,%\s]/g,'')));const bad=!(b>0&&b<=1e5&&r>=0&&r<=200&&f>0);
+ if(bad){for(const i of['m1','f1'])$(i).textContent='–';for(const i of['m2','f2'])$(i).textContent='';$('say').textContent='Enter a balance up to £100,000, a rate and a payment.';return}
+ const m=run(b,r,(b,i)=>Math.max(25,i+.01*b)),x=run(b,r,()=>f),i0=b*(Math.pow(1+r/100,1/12)-1),first=Math.min(b+i0,Math.max(25,i0+.01*(b+i0)));
+ $('m1').textContent=len(m.n);$('m2').textContent=g(m.t)+' paid back';
+ $('f1').textContent=x?len(x.n):'Never clears';$('f2').textContent=x?g(x.t)+' paid back':"Doesn't cover the interest";
+ $('say').textContent=f<Math.floor(first)?`Your first minimum would be about ${g(first)}, so ${g(f)} is too low.`:!x?'':m.t-x.t>=1?`The fixed amount saves ${g(m.t-x.t)}.`:'No saving at this amount. Try a higher one.'}
+for(const i of['b','r','f'])$(i).addEventListener('input',go);go();
+</script></body></html>
