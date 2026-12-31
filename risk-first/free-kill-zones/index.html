@@ -16,11 +16,19 @@
 <tr><td>London close</td><td>10:00 to 12:00</td><td>15:00 to 17:00</td><td>14:00 to 16:00</td></tr></table></div>
 <p class="muted">New York is usually 5 hours behind the UK. The US changes clocks about three weeks before the UK in March and one week after it in October/November; in those gap weeks the difference is 4 hours. The indicator reads times in New York time by default, so TradingView handles this for you.</p>
 <div class="chart"><img src="../assets/charts/kill-zones.svg" alt="Session kill zones on BTCUSDT 15-minute" loading="lazy"></div>
-<p class="cap">What the indicator draws: each window's high and low, with dotted lines that stay until price trades through them. Illustration from real data.</p>
+<p class="cap">What the indicator draws: each window's high and low, with dotted lines that stay until price trades through them. Illustration from real data; it doesn't show the count table.</p>
+<h2>It also counts what happened next</h2>
+<p>Many traders are told that price "comes back for" a session's high or low. A small table counts it on your own chart: of the finished windows, how many had their high, low, both or neither traded through before the same window opened again. This is what it showed on BTCUSDT, 15-minute chart, 29 October to 31 December 2026:</p>
+<div class="tbl"><table><tr><th>Window</th><th>Count</th><th>High</th><th>Low</th><th>Both</th><th>Neither</th></tr>
+<tr><td>Asia</td><td>62</td><td>61%</td><td>77%</td><td>39%</td><td>0%</td></tr>
+<tr><td>London open</td><td>61</td><td>66%</td><td>79%</td><td>46%</td><td>2%</td></tr>
+<tr><td>New York open</td><td>61</td><td>64%</td><td>82%</td><td>48%</td><td>2%</td></tr></table></div>
+<p>In this sample price went through at least one side almost every time. That is not an edge: a window's high and low are close to the price, so most would be reached by ordinary movement. Two months of one market is a small sample, and the counts say nothing about the next window.</p>
 <h2>Get the free indicator</h2><ol>
 <li>Open TradingView, then the <b>Pine Editor</b> tab at the bottom of the chart.</li>
 <li>Delete what's there, paste the code below, click <b>Save</b>, then <b>Add to chart</b>.</li>
 <li>Use a 1-hour chart or lower. Change times, colours and time zone in the settings.</li></ol>
+<p class="muted">Written for Pine Script v6. We checked it with an independent open-source Pine parser and runtime, and its counts match a separate Python version on Bitcoin and SPY data. We have not yet run it on TradingView itself.</p>
 <p><button class="btn" id="copy" type="button">Copy the code</button> <span class="muted" id="copied"></span></p>
 <pre id="code">// This Pine Script source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
 // © Risk-First (risk-first tools for self-directed traders)
@@ -28,7 +36,9 @@
 // Marks four intraday &quot;kill zone&quot; sessions, a popular public concept that splits the day into
 // Asia, London open, New York open and London close windows. Boxes show each window&#x27;s high and low;
 // optional dotted lines carry those highs and lows forward until price trades through them.
-//@version=5
+// The table counts how often that happened before the same window opened again. It is a tally of the
+// bars on your chart, not a signal or a forecast.
+//@version=6
 indicator(&quot;Risk-First Session Kill Zones&quot;, shorttitle=&quot;RF Kill Zones&quot;, overlay=true, max_boxes_count=500, max_lines_count=500)
 
 tz = input.string(&quot;America/New_York&quot;, &quot;Session time zone&quot;, options=[&quot;America/New_York&quot;, &quot;Europe/London&quot;, &quot;UTC&quot;, &quot;Asia/Tokyo&quot;], tooltip=&quot;The session times below are read in this time zone. The defaults are New York times.&quot;)
@@ -50,6 +60,7 @@ colC = input.color(color.new(#f0b429, 85), &quot;&quot;, group=grpS, inline=&quo
 grpO = &quot;Options&quot;
 showLabels = input.bool(true, &quot;Show session names&quot;, group=grpO)
 extendLevels = input.bool(true, &quot;Extend each session&#x27;s high and low until traded through&quot;, group=grpO)
+showTable = input.bool(true, &quot;Show the count table&quot;, group=grpO, tooltip=&quot;Of the finished windows on this chart: how many had their high, low, both or neither traded through before the same window opened again.&quot;)
 keepDays = input.int(10, &quot;Sessions to keep on the chart (each)&quot;, minval=1, maxval=100, group=grpO)
 
 intraday = timeframe.isintraday and timeframe.in_seconds() &lt;= 3600
@@ -61,10 +72,33 @@ zone(bool show, string sess, color col, string name) =&gt;
     var line hiL = na
     var line loL = na
     var array&lt;box&gt; boxes = array.new&lt;box&gt;()
-    inS = show and intraday and not na(time(timeframe.period, sess, tz))
-    started = inS and not inS[1]
-    ended = not inS and inS[1]
+    var bool partial = false
+    var bool watching = false
+    var bool hiHit = false
+    var bool loHit = false
+    var int n = 0
+    var int nHi = 0
+    var int nLo = 0
+    var int nBoth = 0
+    var int nNone = 0
+    bool inS = show and intraday and not na(time(timeframe.period, sess, tz))
+    bool wasIn = inS[1]
+    // A gap of over four hours inside a window means a new day (stock charts have no overnight bars).
+    bool gap = bar_index &gt; 0 and time - nz(time[1], time) &gt; 4 * 60 * 60 * 1000
+    bool started = inS and (not wasIn or gap)
+    bool ended = not inS and wasIn
     if started
+        // The previous window is settled now: count it, unless the chart began part-way through it.
+        if watching and not partial
+            n += 1
+            nHi += hiHit ? 1 : 0
+            nLo += loHit ? 1 : 0
+            nBoth += hiHit and loHit ? 1 : 0
+            nNone += hiHit or loHit ? 0 : 1
+        watching := false
+        hiHit := false
+        loHit := false
+        partial := bar_index == 0
         hi := high
         lo := low
         bx := box.new(bar_index, high, bar_index, low, border_color=color.new(col, 30), bgcolor=col, text=showLabels ? name : &quot;&quot;, text_size=size.small, text_color=color.new(col, 10), text_halign=text.align_left, text_valign=text.align_top)
@@ -77,28 +111,51 @@ zone(bool show, string sess, color col, string name) =&gt;
         box.set_top(bx, hi)
         box.set_bottom(bx, lo)
         box.set_right(bx, bar_index)
-    if ended and extendLevels
-        hiL := line.new(bar_index - 1, hi, bar_index, hi, color=color.new(col, 0), style=line.style_dotted, width=1)
-        loL := line.new(bar_index - 1, lo, bar_index, lo, color=color.new(col, 0), style=line.style_dotted, width=1)
-    if not inS and not ended
-        if not na(hiL)
-            if high &gt; line.get_y1(hiL)
-                line.set_x2(hiL, bar_index)
-                hiL := na
-            else
-                line.set_x2(hiL, bar_index)
-        if not na(loL)
-            if low &lt; line.get_y1(loL)
-                line.set_x2(loL, bar_index)
-                loL := na
-            else
-                line.set_x2(loL, bar_index)
-    inS
+    if ended
+        watching := true
+        if extendLevels
+            hiL := line.new(bar_index - 1, hi, bar_index, hi, color=color.new(col, 0), style=line.style_dotted, width=1)
+            loL := line.new(bar_index - 1, lo, bar_index, lo, color=color.new(col, 0), style=line.style_dotted, width=1)
+    if watching and not inS
+        if extendLevels and not hiHit
+            line.set_x2(hiL, bar_index)
+        if extendLevels and not loHit
+            line.set_x2(loL, bar_index)
+        hiHit := hiHit or high &gt; hi
+        loHit := loHit or low &lt; lo
+    [inS, n, nHi, nLo, nBoth, nNone]
 
-inA = zone(showA, sessA, colA, &quot;Asia&quot;)
-inL = zone(showL, sessL, colL, &quot;London&quot;)
-inN = zone(showN, sessN, colN, &quot;New York&quot;)
-inC = zone(showC, sessC, colC, &quot;London close&quot;)
+[inA, nA, hA, lA, bA, zA] = zone(showA, sessA, colA, &quot;Asia&quot;)
+[inL, nL, hL, lL, bL, zL] = zone(showL, sessL, colL, &quot;London&quot;)
+[inN, nN, hN, lN, bN, zN] = zone(showN, sessN, colN, &quot;New York&quot;)
+[inC, nC, hC, lC, bC, zC] = zone(showC, sessC, colC, &quot;London close&quot;)
+
+pct(int k, int n) =&gt; n &gt; 0 ? str.tostring(100.0 * k / n, &quot;#&quot;) + &quot;%&quot; : &quot;-&quot;
+
+row(table t, int r, string name, color col, int n, int h, int l, int b, int z) =&gt;
+    table.cell(t, 0, r, name, text_color=color.new(col, 0), text_size=size.small, text_halign=text.align_left)
+    table.cell(t, 1, r, str.tostring(n), text_color=color.gray, text_size=size.small)
+    table.cell(t, 2, r, pct(h, n), text_color=color.gray, text_size=size.small)
+    table.cell(t, 3, r, pct(l, n), text_color=color.gray, text_size=size.small)
+    table.cell(t, 4, r, pct(b, n), text_color=color.gray, text_size=size.small)
+    table.cell(t, 5, r, pct(z, n), text_color=color.gray, text_size=size.small)
+
+if barstate.islast and showTable and intraday
+    var table t = table.new(position.top_right, 6, 5, bgcolor=color.new(color.gray, 90))
+    table.cell(t, 0, 0, &quot;Traded through&quot;, text_color=color.gray, text_size=size.small, text_halign=text.align_left)
+    table.cell(t, 1, 0, &quot;Windows&quot;, text_color=color.gray, text_size=size.small)
+    table.cell(t, 2, 0, &quot;High&quot;, text_color=color.gray, text_size=size.small)
+    table.cell(t, 3, 0, &quot;Low&quot;, text_color=color.gray, text_size=size.small)
+    table.cell(t, 4, 0, &quot;Both&quot;, text_color=color.gray, text_size=size.small)
+    table.cell(t, 5, 0, &quot;Neither&quot;, text_color=color.gray, text_size=size.small)
+    if showA
+        row(t, 1, &quot;Asia&quot;, colA, nA, hA, lA, bA, zA)
+    if showL
+        row(t, 2, &quot;London open&quot;, colL, nL, hL, lL, bL, zL)
+    if showN
+        row(t, 3, &quot;New York open&quot;, colN, nN, hN, lN, bN, zN)
+    if showC
+        row(t, 4, &quot;London close&quot;, colC, nC, hC, lC, bC, zC)
 
 alertcondition(inL and not inL[1], &quot;London window opened&quot;, &quot;London kill zone window has started&quot;)
 alertcondition(inN and not inN[1], &quot;New York window opened&quot;, &quot;New York kill zone window has started&quot;)
