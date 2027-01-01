@@ -33,7 +33,7 @@
 <li><b>95% interval:</b> from resampling whole weeks 4,000 times. For the overall figure, each week's windows from all markets were kept together, because markets move together.</li>
 <li><b>Rules first:</b> we wrote down the windows, the count and the comparison before looking at any results. Afterwards we fixed one counting error that had skipped up to three windows of each kind per market when the clocks changed.</li>
 <li><b>Other hours:</b> we ran the same test on windows starting at other hours, 2 to 4 hours long. Differences ranged from -4.0 to +3.0 points, so the kill zones don't stand out.</li>
-<li><b>Checks:</b> on random prices the method gave a difference of about zero, and a separately written count matched on Bitcoin and closely on Nasdaq futures. Both are in the <a href="kill_zone_validate.py">check script</a>. A second recount, written from the rules on this page, agreed on all 28 comparisons to within 0.5 points.</li>
+<li><b>Checks:</b> on random prices the method gave a difference of about zero, and a separately written count matched on Bitcoin and closely on Nasdaq futures. Both are in the <a href="kill_zone_validate.py">check script</a>. A <a href="recount.py">second recount</a>, written from the rules on this page, agreed on all 28 comparisons to within 0.5 points.</li>
 <li><b>Data:</b> Binance public data for Bitcoin and Ether, 15-minute bars, January 2024 to November 2026. Yahoo Finance hourly bars for the rest: currencies from March 2024, futures from August 2024, both to the end of December 2026.</li></ul>
 <h2>Limits</h2><ul>
 <li>Hourly bars are coarser than 15-minute bars, and Yahoo's prices can differ from your broker's.</li>
@@ -41,7 +41,7 @@
 <li>On seven US half-days, Yahoo's futures bars start at half past the hour, so the London close window is 30 minutes late. Leaving those days out changes its difference by 0.4 points or less and no conclusion.</li>
 <li>Markets that move together, such as Bitcoin and Ether or the Nasdaq and S&amp;P, aren't independent evidence.</li>
 <li>The test ignores costs and trades nothing. It only counts levels.</li></ul>
-<p>Rerun it yourself: <a href="kill_zone_study.py">Python code</a> <a href="results-kill-zones.json">raw results</a>, <a href="pooled.py">overall figure</a> and <a href="results-pooled.json">its results</a>. Yahoo only keeps about two years of hourly data, so a later rerun will differ slightly. You may quote these results with a link to this page.</p>
+<p>Rerun it yourself: <a href="kill_zone_study.py">Python code</a>, <a href="results-kill-zones.json">raw results</a>, <a href="pooled.py">overall figure</a> and <a href="results-pooled.json">its results</a>. Yahoo only keeps about two years of hourly data, so a later rerun will differ slightly. You may quote these results with a link to this page.</p>
 <p>Next: <a href="../fair-value-gaps/">the same test on fair value gaps</a>, or <a href="../../learn/kill-zone-times/">kill zone times in your time zone</a>.</p></main><footer><div class="cols">
 <div><b style="color:var(--text)">Risk-First</b><br>Market-structure indicators and honest trading education for TradingView users. UK based.</div>
 <div><a href="../../indicators/">Indicators</a><br><a href="../../indicators/market-structure-suite/">Market Structure Suite</a><br><a href="../../free-kill-zones/">Free Kill Zones indicator</a><br><a href="../../free-risk-label/">Free Risk Label script</a></div>
