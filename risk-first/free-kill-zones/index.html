@@ -9,7 +9,7 @@
 <h1>Kill zone times in New York and UK time, plus a free TradingView indicator</h1>
 <p class="lead">"Kill zones" are the session windows many intraday traders watch: the Asian range, the London open and the New York open. Here are the usual times, converted for the UK, and a free script that draws them for you.</p></section>
 <h2>Kill zone times</h2>
-<div class="tbl slim"><table><tr><th>Window</th><th>New York</th><th>UK</th><th>UK, gap weeks*</th></tr>
+<div class="tbl slim" tabindex="0" role="region" aria-label="Kill zone times: table"><table><tr><th>Window</th><th>New York</th><th>UK</th><th>UK, gap weeks*</th></tr>
 <tr><td>Asia</td><td>20:00 to 00:00</td><td>01:00 to 05:00</td><td>00:00 to 04:00</td></tr>
 <tr><td>London open</td><td>02:00 to 05:00</td><td>07:00 to 10:00</td><td>06:00 to 09:00</td></tr>
 <tr><td>New York open</td><td>07:00 to 10:00</td><td>12:00 to 15:00</td><td>11:00 to 14:00</td></tr>
@@ -19,7 +19,7 @@
 <p class="cap">What the indicator draws: each window's high and low, with dotted lines that stay until price trades through them. Illustration from real data; it doesn't show the count table.</p>
 <h2>It also counts what happened next</h2>
 <p>Many traders are told that price "comes back for" a session's high or low. A small table counts it on your own chart: of the finished windows, how many had their high, low, both or neither traded through before the same window opened again. This is what it showed on BTCUSDT, 15-minute chart, 29 October to 31 December 2026:</p>
-<div class="tbl slim"><table><tr><th>Window</th><th>Count</th><th>High</th><th>Low</th><th>Both</th><th>Neither</th></tr>
+<div class="tbl slim" tabindex="0" role="region" aria-label="It also counts what happened next: table"><table><tr><th>Window</th><th>Count</th><th>High</th><th>Low</th><th>Both</th><th>Neither</th></tr>
 <tr><td>Asia</td><td>62</td><td>61%</td><td>77%</td><td>39%</td><td>0%</td></tr>
 <tr><td>London open</td><td>61</td><td>66%</td><td>79%</td><td>46%</td><td>2%</td></tr>
 <tr><td>New York open</td><td>61</td><td>64%</td><td>82%</td><td>48%</td><td>2%</td></tr></table></div>
@@ -30,7 +30,7 @@
 <li>Use a 1-hour chart or lower. Change times, colours and time zone in the settings.</li></ol>
 <p class="muted">Written for Pine Script v6. We checked it with an independent open-source Pine parser and runtime, and its counts match a separate Python version on Bitcoin and SPY data. On 31 December 2026 we also ran it on TradingView, on a 15-minute Bitcoin chart, and it compiled without errors.</p>
 <p><button class="btn" id="copy" type="button">Copy the code</button> <span class="muted" id="copied"></span></p>
-<pre id="code">// This Pine Script source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+<pre id="code" tabindex="0" role="region" aria-label="Get the free indicator: code">// This Pine Script source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
 // © Risk-First
 // Educational tool only. Not financial advice. Trading involves risk of loss.
 // Marks four intraday &quot;kill zone&quot; sessions, a popular public concept that splits the day into
