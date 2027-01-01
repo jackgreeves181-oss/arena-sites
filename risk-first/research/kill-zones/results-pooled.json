@@ -1,0 +1,41 @@
+{
+ "this_run": {
+  "windows": 21419,
+  "high": 74.47,
+  "low": 72.73,
+  "both": 48.12,
+  "neither": 0.92,
+  "level": 73.6,
+  "mirror": 74.68,
+  "diff": -1.07,
+  "ci": [
+   -1.5,
+   -0.64
+  ]
+ },
+ "from_published_table": {
+  "windows": 21433,
+  "level": 73.61,
+  "mirror": 74.7,
+  "diff": -1.09,
+  "below_zero": 22,
+  "comparisons": 28
+ },
+ "without_half_days": {
+  "Nasdaq futures (NQ)": {
+   "days": 7,
+   "London close before": 0.5,
+   "London close after": 0.42
+  },
+  "S&P futures (ES)": {
+   "days": 7,
+   "London close before": 0.59,
+   "London close after": 0.25
+  },
+  "Gold futures (GC)": {
+   "days": 7,
+   "London close before": -0.42,
+   "London close after": -0.42
+  }
+ }
+}

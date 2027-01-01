@@ -1,0 +1,4264 @@
+{
+ "BTCUSDT": {
+  "from": "2024-01-01 00:00:00+00:00",
+  "to": "2026-11-30 23:45:00+00:00",
+  "bars": 102240,
+  "minutes": 15,
+  "windows": {
+   "Asia": {
+    "windows": 1064,
+    "high": 74.44,
+    "low": 72.37,
+    "both": 47.37,
+    "neither": 0.56,
+    "level": 73.4,
+    "mirror": 74.06,
+    "diff": -0.66,
+    "ci": [
+     -2.52,
+     1.17
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 366,
+      "high": 79.23,
+      "low": 69.95,
+      "both": 49.73,
+      "neither": 0.55,
+      "level": 74.59,
+      "mirror": 74.04,
+      "diff": 0.55
+     },
+     "2025": {
+      "windows": 365,
+      "high": 70.96,
+      "low": 71.78,
+      "both": 43.84,
+      "neither": 1.1,
+      "level": 71.37,
+      "mirror": 74.25,
+      "diff": -2.88
+     },
+     "2026": {
+      "windows": 332,
+      "high": 72.89,
+      "low": 75.6,
+      "both": 48.49,
+      "neither": 0.0,
+      "level": 74.25,
+      "mirror": 73.95,
+      "diff": 0.3
+     }
+    }
+   },
+   "London open": {
+    "windows": 1061,
+    "high": 80.21,
+    "low": 80.3,
+    "both": 60.89,
+    "neither": 0.38,
+    "level": 80.25,
+    "mirror": 80.96,
+    "diff": -0.71,
+    "ci": [
+     -2.31,
+     0.85
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 365,
+      "high": 83.84,
+      "low": 78.63,
+      "both": 62.74,
+      "neither": 0.27,
+      "level": 81.23,
+      "mirror": 81.64,
+      "diff": -0.41
+     },
+     "2025": {
+      "windows": 364,
+      "high": 80.22,
+      "low": 82.69,
+      "both": 62.91,
+      "neither": 0.0,
+      "level": 81.46,
+      "mirror": 81.04,
+      "diff": 0.41
+     },
+     "2026": {
+      "windows": 332,
+      "high": 76.2,
+      "low": 79.52,
+      "both": 56.63,
+      "neither": 0.9,
+      "level": 77.86,
+      "mirror": 80.12,
+      "diff": -2.26
+     }
+    }
+   },
+   "New York open": {
+    "windows": 1064,
+    "high": 73.03,
+    "low": 72.46,
+    "both": 46.05,
+    "neither": 0.56,
+    "level": 72.74,
+    "mirror": 73.64,
+    "diff": -0.89,
+    "ci": [
+     -2.58,
+     0.75
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 366,
+      "high": 74.32,
+      "low": 71.04,
+      "both": 45.9,
+      "neither": 0.55,
+      "level": 72.68,
+      "mirror": 73.5,
+      "diff": -0.82
+     },
+     "2025": {
+      "windows": 365,
+      "high": 73.42,
+      "low": 73.97,
+      "both": 47.4,
+      "neither": 0.0,
+      "level": 73.7,
+      "mirror": 74.66,
+      "diff": -0.96
+     },
+     "2026": {
+      "windows": 333,
+      "high": 71.17,
+      "low": 72.37,
+      "both": 44.74,
+      "neither": 1.2,
+      "level": 71.77,
+      "mirror": 72.67,
+      "diff": -0.9
+     }
+    }
+   },
+   "London close": {
+    "windows": 1064,
+    "high": 72.27,
+    "low": 71.71,
+    "both": 45.86,
+    "neither": 1.88,
+    "level": 71.99,
+    "mirror": 72.13,
+    "diff": -0.14,
+    "ci": [
+     -1.79,
+     1.55
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 366,
+      "high": 73.22,
+      "low": 70.22,
+      "both": 45.9,
+      "neither": 2.46,
+      "level": 71.72,
+      "mirror": 72.81,
+      "diff": -1.09
+     },
+     "2025": {
+      "windows": 365,
+      "high": 73.7,
+      "low": 71.78,
+      "both": 46.58,
+      "neither": 1.1,
+      "level": 72.74,
+      "mirror": 72.33,
+      "diff": 0.41
+     },
+     "2026": {
+      "windows": 333,
+      "high": 69.67,
+      "low": 73.27,
+      "both": 45.05,
+      "neither": 2.1,
+      "level": 71.47,
+      "mirror": 71.17,
+      "diff": 0.3
+     }
+    }
+   }
+  },
+  "by_hour": {
+   "2": {
+    "0": {
+     "windows": 1061,
+     "level": 84.83,
+     "mirror": 84.78,
+     "diff": 0.05
+    },
+    "1": {
+     "windows": 1058,
+     "level": 84.69,
+     "mirror": 84.5,
+     "diff": 0.19
+    },
+    "2": {
+     "windows": 1061,
+     "level": 84.26,
+     "mirror": 84.07,
+     "diff": 0.19
+    },
+    "3": {
+     "windows": 1064,
+     "level": 83.36,
+     "mirror": 84.21,
+     "diff": -0.85
+    },
+    "4": {
+     "windows": 1064,
+     "level": 84.12,
+     "mirror": 84.07,
+     "diff": 0.05
+    },
+    "5": {
+     "windows": 1064,
+     "level": 84.92,
+     "mirror": 84.96,
+     "diff": -0.05
+    },
+    "6": {
+     "windows": 1064,
+     "level": 85.24,
+     "mirror": 85.01,
+     "diff": 0.23
+    },
+    "7": {
+     "windows": 1064,
+     "level": 82.89,
+     "mirror": 83.08,
+     "diff": -0.19
+    },
+    "8": {
+     "windows": 1064,
+     "level": 75.56,
+     "mirror": 76.36,
+     "diff": -0.8
+    },
+    "9": {
+     "windows": 1064,
+     "level": 69.88,
+     "mirror": 70.91,
+     "diff": -1.03
+    },
+    "10": {
+     "windows": 1064,
+     "level": 71.99,
+     "mirror": 72.13,
+     "diff": -0.14
+    },
+    "11": {
+     "windows": 1064,
+     "level": 76.13,
+     "mirror": 75.85,
+     "diff": 0.28
+    },
+    "12": {
+     "windows": 1064,
+     "level": 78.43,
+     "mirror": 78.9,
+     "diff": -0.47
+    },
+    "13": {
+     "windows": 1064,
+     "level": 79.61,
+     "mirror": 80.55,
+     "diff": -0.94
+    },
+    "14": {
+     "windows": 1064,
+     "level": 80.59,
+     "mirror": 80.83,
+     "diff": -0.23
+    },
+    "15": {
+     "windows": 1064,
+     "level": 81.02,
+     "mirror": 80.45,
+     "diff": 0.56
+    },
+    "16": {
+     "windows": 1064,
+     "level": 80.22,
+     "mirror": 81.06,
+     "diff": -0.85
+    },
+    "17": {
+     "windows": 1064,
+     "level": 80.92,
+     "mirror": 81.58,
+     "diff": -0.66
+    },
+    "18": {
+     "windows": 1064,
+     "level": 82.8,
+     "mirror": 83.65,
+     "diff": -0.85
+    },
+    "19": {
+     "windows": 1064,
+     "level": 82.0,
+     "mirror": 81.67,
+     "diff": 0.33
+    },
+    "20": {
+     "windows": 1064,
+     "level": 80.59,
+     "mirror": 80.97,
+     "diff": -0.38
+    },
+    "21": {
+     "windows": 1064,
+     "level": 81.39,
+     "mirror": 81.11,
+     "diff": 0.28
+    },
+    "22": {
+     "windows": 1064,
+     "level": 82.42,
+     "mirror": 83.13,
+     "diff": -0.7
+    },
+    "23": {
+     "windows": 1064,
+     "level": 84.35,
+     "mirror": 84.16,
+     "diff": 0.19
+    }
+   },
+   "3": {
+    "0": {
+     "windows": 1058,
+     "level": 81.38,
+     "mirror": 81.43,
+     "diff": -0.05
+    },
+    "1": {
+     "windows": 1058,
+     "level": 80.48,
+     "mirror": 80.72,
+     "diff": -0.24
+    },
+    "2": {
+     "windows": 1061,
+     "level": 80.25,
+     "mirror": 80.96,
+     "diff": -0.71
+    },
+    "3": {
+     "windows": 1064,
+     "level": 79.93,
+     "mirror": 80.55,
+     "diff": -0.61
+    },
+    "4": {
+     "windows": 1064,
+     "level": 81.11,
+     "mirror": 80.92,
+     "diff": 0.19
+    },
+    "5": {
+     "windows": 1064,
+     "level": 81.34,
+     "mirror": 82.0,
+     "diff": -0.66
+    },
+    "6": {
+     "windows": 1064,
+     "level": 79.28,
+     "mirror": 80.31,
+     "diff": -1.03
+    },
+    "7": {
+     "windows": 1064,
+     "level": 72.74,
+     "mirror": 73.64,
+     "diff": -0.89
+    },
+    "8": {
+     "windows": 1064,
+     "level": 66.4,
+     "mirror": 67.67,
+     "diff": -1.27
+    },
+    "9": {
+     "windows": 1064,
+     "level": 64.66,
+     "mirror": 66.35,
+     "diff": -1.69
+    },
+    "10": {
+     "windows": 1064,
+     "level": 66.68,
+     "mirror": 68.05,
+     "diff": -1.36
+    },
+    "11": {
+     "windows": 1064,
+     "level": 71.43,
+     "mirror": 73.36,
+     "diff": -1.93
+    },
+    "12": {
+     "windows": 1064,
+     "level": 73.64,
+     "mirror": 74.72,
+     "diff": -1.08
+    },
+    "13": {
+     "windows": 1064,
+     "level": 74.72,
+     "mirror": 74.95,
+     "diff": -0.23
+    },
+    "14": {
+     "windows": 1064,
+     "level": 76.03,
+     "mirror": 76.03,
+     "diff": 0.0
+    },
+    "15": {
+     "windows": 1064,
+     "level": 75.47,
+     "mirror": 76.08,
+     "diff": -0.61
+    },
+    "16": {
+     "windows": 1064,
+     "level": 76.88,
+     "mirror": 77.07,
+     "diff": -0.19
+    },
+    "17": {
+     "windows": 1064,
+     "level": 77.3,
+     "mirror": 78.81,
+     "diff": -1.5
+    },
+    "18": {
+     "windows": 1064,
+     "level": 77.16,
+     "mirror": 76.93,
+     "diff": 0.23
+    },
+    "19": {
+     "windows": 1064,
+     "level": 77.11,
+     "mirror": 77.77,
+     "diff": -0.66
+    },
+    "20": {
+     "windows": 1064,
+     "level": 76.69,
+     "mirror": 75.94,
+     "diff": 0.75
+    },
+    "21": {
+     "windows": 1064,
+     "level": 77.49,
+     "mirror": 78.05,
+     "diff": -0.56
+    },
+    "22": {
+     "windows": 1064,
+     "level": 79.32,
+     "mirror": 78.9,
+     "diff": 0.42
+    },
+    "23": {
+     "windows": 1061,
+     "level": 80.4,
+     "mirror": 81.24,
+     "diff": -0.85
+    }
+   },
+   "4": {
+    "0": {
+     "windows": 1058,
+     "level": 77.55,
+     "mirror": 78.36,
+     "diff": -0.8
+    },
+    "1": {
+     "windows": 1058,
+     "level": 76.61,
+     "mirror": 78.12,
+     "diff": -1.51
+    },
+    "2": {
+     "windows": 1061,
+     "level": 77.19,
+     "mirror": 78.18,
+     "diff": -0.99
+    },
+    "3": {
+     "windows": 1064,
+     "level": 77.35,
+     "mirror": 77.49,
+     "diff": -0.14
+    },
+    "4": {
+     "windows": 1064,
+     "level": 77.87,
+     "mirror": 78.52,
+     "diff": -0.66
+    },
+    "5": {
+     "windows": 1064,
+     "level": 76.17,
+     "mirror": 77.49,
+     "diff": -1.32
+    },
+    "6": {
+     "windows": 1064,
+     "level": 70.11,
+     "mirror": 71.62,
+     "diff": -1.5
+    },
+    "7": {
+     "windows": 1064,
+     "level": 63.96,
+     "mirror": 65.46,
+     "diff": -1.5
+    },
+    "8": {
+     "windows": 1064,
+     "level": 61.33,
+     "mirror": 63.53,
+     "diff": -2.21
+    },
+    "9": {
+     "windows": 1064,
+     "level": 59.96,
+     "mirror": 62.12,
+     "diff": -2.16
+    },
+    "10": {
+     "windows": 1064,
+     "level": 63.11,
+     "mirror": 64.66,
+     "diff": -1.55
+    },
+    "11": {
+     "windows": 1064,
+     "level": 66.96,
+     "mirror": 69.13,
+     "diff": -2.16
+    },
+    "12": {
+     "windows": 1064,
+     "level": 69.45,
+     "mirror": 69.78,
+     "diff": -0.33
+    },
+    "13": {
+     "windows": 1064,
+     "level": 70.68,
+     "mirror": 70.54,
+     "diff": 0.14
+    },
+    "14": {
+     "windows": 1064,
+     "level": 71.29,
+     "mirror": 71.85,
+     "diff": -0.56
+    },
+    "15": {
+     "windows": 1064,
+     "level": 72.56,
+     "mirror": 73.4,
+     "diff": -0.85
+    },
+    "16": {
+     "windows": 1064,
+     "level": 73.73,
+     "mirror": 74.39,
+     "diff": -0.66
+    },
+    "17": {
+     "windows": 1064,
+     "level": 72.84,
+     "mirror": 73.45,
+     "diff": -0.61
+    },
+    "18": {
+     "windows": 1064,
+     "level": 73.12,
+     "mirror": 74.01,
+     "diff": -0.89
+    },
+    "19": {
+     "windows": 1064,
+     "level": 73.64,
+     "mirror": 72.89,
+     "diff": 0.75
+    },
+    "20": {
+     "windows": 1064,
+     "level": 73.4,
+     "mirror": 74.06,
+     "diff": -0.66
+    },
+    "21": {
+     "windows": 1064,
+     "level": 74.91,
+     "mirror": 75.23,
+     "diff": -0.33
+    },
+    "22": {
+     "windows": 1061,
+     "level": 76.06,
+     "mirror": 77.14,
+     "diff": -1.08
+    },
+    "23": {
+     "windows": 1058,
+     "level": 77.55,
+     "mirror": 78.88,
+     "diff": -1.32
+    }
+   }
+  }
+ },
+ "ETHUSDT": {
+  "from": "2024-01-01 00:00:00+00:00",
+  "to": "2026-11-30 23:45:00+00:00",
+  "bars": 102240,
+  "minutes": 15,
+  "windows": {
+   "Asia": {
+    "windows": 1064,
+    "high": 71.52,
+    "low": 69.83,
+    "both": 42.01,
+    "neither": 0.66,
+    "level": 70.68,
+    "mirror": 73.64,
+    "diff": -2.96,
+    "ci": [
+     -4.88,
+     -1.09
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 366,
+      "high": 73.22,
+      "low": 68.31,
+      "both": 42.35,
+      "neither": 0.82,
+      "level": 70.77,
+      "mirror": 72.81,
+      "diff": -2.05
+     },
+     "2025": {
+      "windows": 365,
+      "high": 70.14,
+      "low": 66.58,
+      "both": 37.53,
+      "neither": 0.82,
+      "level": 68.36,
+      "mirror": 74.38,
+      "diff": -6.03
+     },
+     "2026": {
+      "windows": 332,
+      "high": 71.08,
+      "low": 75.3,
+      "both": 46.69,
+      "neither": 0.3,
+      "level": 73.19,
+      "mirror": 73.8,
+      "diff": -0.6
+     }
+    }
+   },
+   "London open": {
+    "windows": 1061,
+    "high": 78.61,
+    "low": 79.64,
+    "both": 58.81,
+    "neither": 0.57,
+    "level": 79.12,
+    "mirror": 78.98,
+    "diff": 0.14,
+    "ci": [
+     -1.41,
+     1.74
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 365,
+      "high": 80.82,
+      "low": 78.63,
+      "both": 59.73,
+      "neither": 0.27,
+      "level": 79.73,
+      "mirror": 78.22,
+      "diff": 1.51
+     },
+     "2025": {
+      "windows": 364,
+      "high": 76.65,
+      "low": 82.42,
+      "both": 59.89,
+      "neither": 0.82,
+      "level": 79.53,
+      "mirror": 78.71,
+      "diff": 0.82
+     },
+     "2026": {
+      "windows": 332,
+      "high": 78.31,
+      "low": 77.71,
+      "both": 56.63,
+      "neither": 0.6,
+      "level": 78.01,
+      "mirror": 80.12,
+      "diff": -2.11
+     }
+    }
+   },
+   "New York open": {
+    "windows": 1064,
+    "high": 71.05,
+    "low": 74.53,
+    "both": 46.43,
+    "neither": 0.85,
+    "level": 72.79,
+    "mirror": 74.44,
+    "diff": -1.64,
+    "ci": [
+     -3.15,
+     -0.14
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 366,
+      "high": 72.95,
+      "low": 74.59,
+      "both": 48.09,
+      "neither": 0.55,
+      "level": 73.77,
+      "mirror": 74.86,
+      "diff": -1.09
+     },
+     "2025": {
+      "windows": 365,
+      "high": 72.88,
+      "low": 74.52,
+      "both": 48.49,
+      "neither": 1.1,
+      "level": 73.7,
+      "mirror": 75.34,
+      "diff": -1.64
+     },
+     "2026": {
+      "windows": 333,
+      "high": 66.97,
+      "low": 74.47,
+      "both": 42.34,
+      "neither": 0.9,
+      "level": 70.72,
+      "mirror": 72.97,
+      "diff": -2.25
+     }
+    }
+   },
+   "London close": {
+    "windows": 1064,
+    "high": 74.25,
+    "low": 70.39,
+    "both": 46.24,
+    "neither": 1.6,
+    "level": 72.32,
+    "mirror": 74.11,
+    "diff": -1.79,
+    "ci": [
+     -3.53,
+     -0.09
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 366,
+      "high": 78.42,
+      "low": 71.86,
+      "both": 51.09,
+      "neither": 0.82,
+      "level": 75.14,
+      "mirror": 75.41,
+      "diff": -0.27
+     },
+     "2025": {
+      "windows": 365,
+      "high": 74.25,
+      "low": 71.78,
+      "both": 47.12,
+      "neither": 1.1,
+      "level": 73.01,
+      "mirror": 73.84,
+      "diff": -0.82
+     },
+     "2026": {
+      "windows": 333,
+      "high": 69.67,
+      "low": 67.27,
+      "both": 39.94,
+      "neither": 3.0,
+      "level": 68.47,
+      "mirror": 72.97,
+      "diff": -4.5
+     }
+    }
+   }
+  },
+  "by_hour": {
+   "2": {
+    "0": {
+     "windows": 1061,
+     "level": 83.98,
+     "mirror": 84.12,
+     "diff": -0.14
+    },
+    "1": {
+     "windows": 1058,
+     "level": 83.55,
+     "mirror": 83.51,
+     "diff": 0.05
+    },
+    "2": {
+     "windows": 1061,
+     "level": 83.32,
+     "mirror": 83.65,
+     "diff": -0.33
+    },
+    "3": {
+     "windows": 1064,
+     "level": 82.8,
+     "mirror": 82.57,
+     "diff": 0.23
+    },
+    "4": {
+     "windows": 1064,
+     "level": 82.71,
+     "mirror": 83.46,
+     "diff": -0.75
+    },
+    "5": {
+     "windows": 1064,
+     "level": 84.35,
+     "mirror": 84.35,
+     "diff": 0.0
+    },
+    "6": {
+     "windows": 1064,
+     "level": 83.41,
+     "mirror": 84.96,
+     "diff": -1.55
+    },
+    "7": {
+     "windows": 1064,
+     "level": 81.77,
+     "mirror": 82.47,
+     "diff": -0.7
+    },
+    "8": {
+     "windows": 1064,
+     "level": 76.17,
+     "mirror": 77.02,
+     "diff": -0.85
+    },
+    "9": {
+     "windows": 1064,
+     "level": 70.72,
+     "mirror": 72.23,
+     "diff": -1.5
+    },
+    "10": {
+     "windows": 1064,
+     "level": 72.32,
+     "mirror": 74.11,
+     "diff": -1.79
+    },
+    "11": {
+     "windows": 1064,
+     "level": 75.56,
+     "mirror": 78.01,
+     "diff": -2.44
+    },
+    "12": {
+     "windows": 1064,
+     "level": 78.1,
+     "mirror": 78.29,
+     "diff": -0.19
+    },
+    "13": {
+     "windows": 1064,
+     "level": 79.28,
+     "mirror": 80.73,
+     "diff": -1.46
+    },
+    "14": {
+     "windows": 1064,
+     "level": 81.63,
+     "mirror": 82.19,
+     "diff": -0.56
+    },
+    "15": {
+     "windows": 1064,
+     "level": 82.05,
+     "mirror": 81.48,
+     "diff": 0.56
+    },
+    "16": {
+     "windows": 1064,
+     "level": 81.25,
+     "mirror": 81.44,
+     "diff": -0.19
+    },
+    "17": {
+     "windows": 1064,
+     "level": 81.06,
+     "mirror": 82.28,
+     "diff": -1.22
+    },
+    "18": {
+     "windows": 1064,
+     "level": 82.28,
+     "mirror": 83.04,
+     "diff": -0.75
+    },
+    "19": {
+     "windows": 1064,
+     "level": 80.78,
+     "mirror": 81.48,
+     "diff": -0.7
+    },
+    "20": {
+     "windows": 1064,
+     "level": 78.38,
+     "mirror": 78.95,
+     "diff": -0.56
+    },
+    "21": {
+     "windows": 1064,
+     "level": 78.24,
+     "mirror": 80.69,
+     "diff": -2.44
+    },
+    "22": {
+     "windows": 1064,
+     "level": 81.06,
+     "mirror": 82.89,
+     "diff": -1.83
+    },
+    "23": {
+     "windows": 1064,
+     "level": 83.22,
+     "mirror": 84.16,
+     "diff": -0.94
+    }
+   },
+   "3": {
+    "0": {
+     "windows": 1058,
+     "level": 79.54,
+     "mirror": 80.25,
+     "diff": -0.71
+    },
+    "1": {
+     "windows": 1058,
+     "level": 79.77,
+     "mirror": 79.49,
+     "diff": 0.28
+    },
+    "2": {
+     "windows": 1061,
+     "level": 79.12,
+     "mirror": 78.98,
+     "diff": 0.14
+    },
+    "3": {
+     "windows": 1064,
+     "level": 78.52,
+     "mirror": 78.95,
+     "diff": -0.42
+    },
+    "4": {
+     "windows": 1064,
+     "level": 79.51,
+     "mirror": 80.12,
+     "diff": -0.61
+    },
+    "5": {
+     "windows": 1064,
+     "level": 80.03,
+     "mirror": 81.39,
+     "diff": -1.36
+    },
+    "6": {
+     "windows": 1064,
+     "level": 78.01,
+     "mirror": 79.14,
+     "diff": -1.13
+    },
+    "7": {
+     "windows": 1064,
+     "level": 72.79,
+     "mirror": 74.44,
+     "diff": -1.64
+    },
+    "8": {
+     "windows": 1064,
+     "level": 67.81,
+     "mirror": 68.23,
+     "diff": -0.42
+    },
+    "9": {
+     "windows": 1064,
+     "level": 65.08,
+     "mirror": 67.81,
+     "diff": -2.73
+    },
+    "10": {
+     "windows": 1064,
+     "level": 67.06,
+     "mirror": 70.16,
+     "diff": -3.1
+    },
+    "11": {
+     "windows": 1064,
+     "level": 71.05,
+     "mirror": 73.31,
+     "diff": -2.26
+    },
+    "12": {
+     "windows": 1064,
+     "level": 73.17,
+     "mirror": 74.91,
+     "diff": -1.74
+    },
+    "13": {
+     "windows": 1064,
+     "level": 75.52,
+     "mirror": 76.46,
+     "diff": -0.94
+    },
+    "14": {
+     "windows": 1064,
+     "level": 77.21,
+     "mirror": 77.4,
+     "diff": -0.19
+    },
+    "15": {
+     "windows": 1064,
+     "level": 76.69,
+     "mirror": 76.5,
+     "diff": 0.19
+    },
+    "16": {
+     "windows": 1064,
+     "level": 76.5,
+     "mirror": 76.88,
+     "diff": -0.38
+    },
+    "17": {
+     "windows": 1064,
+     "level": 77.4,
+     "mirror": 78.81,
+     "diff": -1.41
+    },
+    "18": {
+     "windows": 1064,
+     "level": 76.36,
+     "mirror": 76.88,
+     "diff": -0.52
+    },
+    "19": {
+     "windows": 1064,
+     "level": 75.23,
+     "mirror": 75.52,
+     "diff": -0.28
+    },
+    "20": {
+     "windows": 1064,
+     "level": 73.64,
+     "mirror": 75.0,
+     "diff": -1.36
+    },
+    "21": {
+     "windows": 1064,
+     "level": 74.67,
+     "mirror": 77.73,
+     "diff": -3.05
+    },
+    "22": {
+     "windows": 1064,
+     "level": 77.58,
+     "mirror": 79.51,
+     "diff": -1.93
+    },
+    "23": {
+     "windows": 1061,
+     "level": 79.78,
+     "mirror": 80.58,
+     "diff": -0.8
+    }
+   },
+   "4": {
+    "0": {
+     "windows": 1058,
+     "level": 76.47,
+     "mirror": 76.89,
+     "diff": -0.43
+    },
+    "1": {
+     "windows": 1058,
+     "level": 75.9,
+     "mirror": 75.85,
+     "diff": 0.05
+    },
+    "2": {
+     "windows": 1061,
+     "level": 75.31,
+     "mirror": 75.97,
+     "diff": -0.66
+    },
+    "3": {
+     "windows": 1064,
+     "level": 75.56,
+     "mirror": 76.46,
+     "diff": -0.89
+    },
+    "4": {
+     "windows": 1064,
+     "level": 75.7,
+     "mirror": 77.16,
+     "diff": -1.46
+    },
+    "5": {
+     "windows": 1064,
+     "level": 75.23,
+     "mirror": 76.03,
+     "diff": -0.8
+    },
+    "6": {
+     "windows": 1064,
+     "level": 69.92,
+     "mirror": 71.9,
+     "diff": -1.97
+    },
+    "7": {
+     "windows": 1064,
+     "level": 65.08,
+     "mirror": 65.74,
+     "diff": -0.66
+    },
+    "8": {
+     "windows": 1064,
+     "level": 62.08,
+     "mirror": 64.33,
+     "diff": -2.26
+    },
+    "9": {
+     "windows": 1064,
+     "level": 60.43,
+     "mirror": 64.38,
+     "diff": -3.95
+    },
+    "10": {
+     "windows": 1064,
+     "level": 63.06,
+     "mirror": 65.7,
+     "diff": -2.63
+    },
+    "11": {
+     "windows": 1064,
+     "level": 66.68,
+     "mirror": 69.31,
+     "diff": -2.63
+    },
+    "12": {
+     "windows": 1064,
+     "level": 69.83,
+     "mirror": 71.62,
+     "diff": -1.79
+    },
+    "13": {
+     "windows": 1064,
+     "level": 71.71,
+     "mirror": 72.65,
+     "diff": -0.94
+    },
+    "14": {
+     "windows": 1064,
+     "level": 72.6,
+     "mirror": 72.27,
+     "diff": 0.33
+    },
+    "15": {
+     "windows": 1064,
+     "level": 72.7,
+     "mirror": 73.26,
+     "diff": -0.56
+    },
+    "16": {
+     "windows": 1064,
+     "level": 73.5,
+     "mirror": 75.28,
+     "diff": -1.79
+    },
+    "17": {
+     "windows": 1064,
+     "level": 72.51,
+     "mirror": 73.78,
+     "diff": -1.27
+    },
+    "18": {
+     "windows": 1064,
+     "level": 71.85,
+     "mirror": 72.32,
+     "diff": -0.47
+    },
+    "19": {
+     "windows": 1064,
+     "level": 71.01,
+     "mirror": 71.9,
+     "diff": -0.89
+    },
+    "20": {
+     "windows": 1064,
+     "level": 70.68,
+     "mirror": 73.64,
+     "diff": -2.96
+    },
+    "21": {
+     "windows": 1064,
+     "level": 71.95,
+     "mirror": 74.81,
+     "diff": -2.87
+    },
+    "22": {
+     "windows": 1061,
+     "level": 74.84,
+     "mirror": 75.97,
+     "diff": -1.13
+    },
+    "23": {
+     "windows": 1058,
+     "level": 75.85,
+     "mirror": 77.17,
+     "diff": -1.32
+    }
+   }
+  }
+ },
+ "EURUSD": {
+  "from": "2024-03-18 00:00:00+00:00",
+  "to": "2027-01-01 04:29:45+00:00",
+  "bars": 17228,
+  "minutes": 60,
+  "windows": {
+   "Asia": {
+    "windows": 723,
+    "high": 79.11,
+    "low": 81.33,
+    "both": 60.72,
+    "neither": 0.28,
+    "level": 80.22,
+    "mirror": 80.77,
+    "diff": -0.55,
+    "ci": [
+     -2.64,
+     1.53
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 206,
+      "high": 82.52,
+      "low": 84.47,
+      "both": 66.99,
+      "neither": 0.0,
+      "level": 83.5,
+      "mirror": 82.52,
+      "diff": 0.97
+     },
+     "2025": {
+      "windows": 259,
+      "high": 80.69,
+      "low": 78.38,
+      "both": 59.46,
+      "neither": 0.39,
+      "level": 79.54,
+      "mirror": 80.31,
+      "diff": -0.77
+     },
+     "2026": {
+      "windows": 258,
+      "high": 74.81,
+      "low": 81.78,
+      "both": 56.98,
+      "neither": 0.39,
+      "level": 78.29,
+      "mirror": 79.84,
+      "diff": -1.55
+     }
+    }
+   },
+   "London open": {
+    "windows": 720,
+    "high": 68.89,
+    "low": 71.11,
+    "both": 40.97,
+    "neither": 0.97,
+    "level": 70.0,
+    "mirror": 72.64,
+    "diff": -2.64,
+    "ci": [
+     -4.7,
+     -0.55
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 206,
+      "high": 68.45,
+      "low": 69.9,
+      "both": 39.81,
+      "neither": 1.46,
+      "level": 69.17,
+      "mirror": 70.63,
+      "diff": -1.46
+     },
+     "2025": {
+      "windows": 259,
+      "high": 71.43,
+      "low": 68.34,
+      "both": 40.93,
+      "neither": 1.16,
+      "level": 69.88,
+      "mirror": 72.39,
+      "diff": -2.51
+     },
+     "2026": {
+      "windows": 255,
+      "high": 66.67,
+      "low": 74.9,
+      "both": 41.96,
+      "neither": 0.39,
+      "level": 70.78,
+      "mirror": 74.51,
+      "diff": -3.73
+     }
+    }
+   },
+   "New York open": {
+    "windows": 722,
+    "high": 62.88,
+    "low": 66.07,
+    "both": 32.13,
+    "neither": 3.19,
+    "level": 64.47,
+    "mirror": 67.66,
+    "diff": -3.19,
+    "ci": [
+     -5.53,
+     -0.83
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 206,
+      "high": 60.19,
+      "low": 66.5,
+      "both": 30.58,
+      "neither": 3.88,
+      "level": 63.35,
+      "mirror": 63.83,
+      "diff": -0.49
+     },
+     "2025": {
+      "windows": 259,
+      "high": 67.95,
+      "low": 62.93,
+      "both": 33.98,
+      "neither": 3.09,
+      "level": 65.44,
+      "mirror": 68.92,
+      "diff": -3.47
+     },
+     "2026": {
+      "windows": 257,
+      "high": 59.92,
+      "low": 68.87,
+      "both": 31.52,
+      "neither": 2.72,
+      "level": 64.4,
+      "mirror": 69.46,
+      "diff": -5.06
+     }
+    }
+   },
+   "London close": {
+    "windows": 721,
+    "high": 70.74,
+    "low": 75.31,
+    "both": 46.74,
+    "neither": 0.69,
+    "level": 73.02,
+    "mirror": 74.76,
+    "diff": -1.73,
+    "ci": [
+     -3.93,
+     0.41
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 206,
+      "high": 71.36,
+      "low": 71.84,
+      "both": 43.69,
+      "neither": 0.49,
+      "level": 71.6,
+      "mirror": 73.79,
+      "diff": -2.18
+     },
+     "2025": {
+      "windows": 259,
+      "high": 74.9,
+      "low": 74.52,
+      "both": 50.58,
+      "neither": 1.16,
+      "level": 74.71,
+      "mirror": 73.55,
+      "diff": 1.16
+     },
+     "2026": {
+      "windows": 256,
+      "high": 66.02,
+      "low": 78.91,
+      "both": 45.31,
+      "neither": 0.39,
+      "level": 72.46,
+      "mirror": 76.76,
+      "diff": -4.3
+     }
+    }
+   }
+  },
+  "by_hour": {
+   "2": {
+    "0": {
+     "windows": 725,
+     "level": 84.14,
+     "mirror": 85.59,
+     "diff": -1.45
+    },
+    "1": {
+     "windows": 724,
+     "level": 78.87,
+     "mirror": 82.04,
+     "diff": -3.18
+    },
+    "2": {
+     "windows": 722,
+     "level": 74.93,
+     "mirror": 78.25,
+     "diff": -3.32
+    },
+    "3": {
+     "windows": 720,
+     "level": 74.72,
+     "mirror": 76.25,
+     "diff": -1.53
+    },
+    "4": {
+     "windows": 720,
+     "level": 77.01,
+     "mirror": 79.58,
+     "diff": -2.57
+    },
+    "5": {
+     "windows": 722,
+     "level": 79.02,
+     "mirror": 81.02,
+     "diff": -2.01
+    },
+    "6": {
+     "windows": 722,
+     "level": 78.25,
+     "mirror": 79.71,
+     "diff": -1.45
+    },
+    "7": {
+     "windows": 722,
+     "level": 72.99,
+     "mirror": 73.55,
+     "diff": -0.55
+    },
+    "8": {
+     "windows": 722,
+     "level": 68.63,
+     "mirror": 70.64,
+     "diff": -2.01
+    },
+    "9": {
+     "windows": 722,
+     "level": 69.39,
+     "mirror": 70.57,
+     "diff": -1.18
+    },
+    "10": {
+     "windows": 721,
+     "level": 73.02,
+     "mirror": 74.76,
+     "diff": -1.73
+    },
+    "11": {
+     "windows": 721,
+     "level": 78.02,
+     "mirror": 79.82,
+     "diff": -1.8
+    },
+    "12": {
+     "windows": 721,
+     "level": 81.48,
+     "mirror": 81.9,
+     "diff": -0.42
+    },
+    "13": {
+     "windows": 722,
+     "level": 83.8,
+     "mirror": 84.0,
+     "diff": -0.21
+    },
+    "14": {
+     "windows": 723,
+     "level": 85.75,
+     "mirror": 87.0,
+     "diff": -1.24
+    },
+    "15": {
+     "windows": 723,
+     "level": 87.97,
+     "mirror": 88.24,
+     "diff": -0.28
+    },
+    "16": {
+     "windows": 724,
+     "level": 86.88,
+     "mirror": 85.98,
+     "diff": 0.9
+    },
+    "17": {
+     "windows": 581,
+     "level": 87.35,
+     "mirror": 86.92,
+     "diff": 0.43
+    },
+    "18": {
+     "windows": 579,
+     "level": 88.51,
+     "mirror": 90.07,
+     "diff": -1.55
+    },
+    "19": {
+     "windows": 713,
+     "level": 85.2,
+     "mirror": 84.22,
+     "diff": 0.98
+    },
+    "20": {
+     "windows": 723,
+     "level": 84.92,
+     "mirror": 85.13,
+     "diff": -0.21
+    },
+    "21": {
+     "windows": 725,
+     "level": 84.97,
+     "mirror": 85.79,
+     "diff": -0.83
+    },
+    "22": {
+     "windows": 724,
+     "level": 87.36,
+     "mirror": 88.19,
+     "diff": -0.83
+    },
+    "23": {
+     "windows": 725,
+     "level": 87.45,
+     "mirror": 88.14,
+     "diff": -0.69
+    }
+   },
+   "3": {
+    "0": {
+     "windows": 724,
+     "level": 77.35,
+     "mirror": 80.11,
+     "diff": -2.76
+    },
+    "1": {
+     "windows": 722,
+     "level": 72.51,
+     "mirror": 75.62,
+     "diff": -3.12
+    },
+    "2": {
+     "windows": 720,
+     "level": 70.0,
+     "mirror": 72.64,
+     "diff": -2.64
+    },
+    "3": {
+     "windows": 720,
+     "level": 70.07,
+     "mirror": 73.61,
+     "diff": -3.54
+    },
+    "4": {
+     "windows": 720,
+     "level": 72.36,
+     "mirror": 74.31,
+     "diff": -1.94
+    },
+    "5": {
+     "windows": 722,
+     "level": 73.55,
+     "mirror": 75.07,
+     "diff": -1.52
+    },
+    "6": {
+     "windows": 722,
+     "level": 68.63,
+     "mirror": 68.84,
+     "diff": -0.21
+    },
+    "7": {
+     "windows": 722,
+     "level": 64.47,
+     "mirror": 67.66,
+     "diff": -3.19
+    },
+    "8": {
+     "windows": 722,
+     "level": 60.73,
+     "mirror": 61.57,
+     "diff": -0.83
+    },
+    "9": {
+     "windows": 721,
+     "level": 65.46,
+     "mirror": 66.44,
+     "diff": -0.97
+    },
+    "10": {
+     "windows": 721,
+     "level": 68.59,
+     "mirror": 70.32,
+     "diff": -1.73
+    },
+    "11": {
+     "windows": 721,
+     "level": 74.41,
+     "mirror": 74.06,
+     "diff": 0.35
+    },
+    "12": {
+     "windows": 721,
+     "level": 78.36,
+     "mirror": 78.64,
+     "diff": -0.28
+    },
+    "13": {
+     "windows": 722,
+     "level": 81.23,
+     "mirror": 82.06,
+     "diff": -0.83
+    },
+    "14": {
+     "windows": 723,
+     "level": 83.47,
+     "mirror": 84.3,
+     "diff": -0.83
+    },
+    "15": {
+     "windows": 723,
+     "level": 83.4,
+     "mirror": 83.47,
+     "diff": -0.07
+    },
+    "16": {
+     "windows": 579,
+     "level": 86.53,
+     "mirror": 85.15,
+     "diff": 1.38
+    },
+    "17": {
+     "windows": 580,
+     "level": 84.83,
+     "mirror": 85.09,
+     "diff": -0.26
+    },
+    "18": {
+     "windows": 579,
+     "level": 83.77,
+     "mirror": 82.99,
+     "diff": 0.78
+    },
+    "19": {
+     "windows": 712,
+     "level": 81.95,
+     "mirror": 82.16,
+     "diff": -0.21
+    },
+    "20": {
+     "windows": 724,
+     "level": 81.63,
+     "mirror": 82.46,
+     "diff": -0.83
+    },
+    "21": {
+     "windows": 724,
+     "level": 83.29,
+     "mirror": 84.53,
+     "diff": -1.24
+    },
+    "22": {
+     "windows": 724,
+     "level": 84.25,
+     "mirror": 85.36,
+     "diff": -1.1
+    },
+    "23": {
+     "windows": 724,
+     "level": 82.6,
+     "mirror": 84.05,
+     "diff": -1.45
+    }
+   },
+   "4": {
+    "0": {
+     "windows": 722,
+     "level": 71.33,
+     "mirror": 74.38,
+     "diff": -3.05
+    },
+    "1": {
+     "windows": 720,
+     "level": 68.12,
+     "mirror": 70.35,
+     "diff": -2.22
+    },
+    "2": {
+     "windows": 720,
+     "level": 66.32,
+     "mirror": 69.24,
+     "diff": -2.92
+    },
+    "3": {
+     "windows": 720,
+     "level": 65.97,
+     "mirror": 68.19,
+     "diff": -2.22
+    },
+    "4": {
+     "windows": 720,
+     "level": 68.47,
+     "mirror": 71.18,
+     "diff": -2.71
+    },
+    "5": {
+     "windows": 722,
+     "level": 65.24,
+     "mirror": 66.34,
+     "diff": -1.11
+    },
+    "6": {
+     "windows": 722,
+     "level": 61.29,
+     "mirror": 64.54,
+     "diff": -3.25
+    },
+    "7": {
+     "windows": 722,
+     "level": 56.86,
+     "mirror": 58.38,
+     "diff": -1.52
+    },
+    "8": {
+     "windows": 721,
+     "level": 56.93,
+     "mirror": 56.93,
+     "diff": 0.0
+    },
+    "9": {
+     "windows": 721,
+     "level": 61.17,
+     "mirror": 63.38,
+     "diff": -2.22
+    },
+    "10": {
+     "windows": 721,
+     "level": 65.12,
+     "mirror": 66.16,
+     "diff": -1.04
+    },
+    "11": {
+     "windows": 721,
+     "level": 71.78,
+     "mirror": 72.75,
+     "diff": -0.97
+    },
+    "12": {
+     "windows": 721,
+     "level": 76.35,
+     "mirror": 78.16,
+     "diff": -1.8
+    },
+    "13": {
+     "windows": 722,
+     "level": 79.16,
+     "mirror": 79.99,
+     "diff": -0.83
+    },
+    "14": {
+     "windows": 723,
+     "level": 80.01,
+     "mirror": 80.08,
+     "diff": -0.07
+    },
+    "15": {
+     "windows": 578,
+     "level": 82.96,
+     "mirror": 82.87,
+     "diff": 0.09
+    },
+    "16": {
+     "windows": 578,
+     "level": 84.17,
+     "mirror": 84.34,
+     "diff": -0.17
+    },
+    "17": {
+     "windows": 580,
+     "level": 81.12,
+     "mirror": 79.48,
+     "diff": 1.64
+    },
+    "18": {
+     "windows": 578,
+     "level": 80.88,
+     "mirror": 81.06,
+     "diff": -0.17
+    },
+    "19": {
+     "windows": 713,
+     "level": 78.89,
+     "mirror": 79.87,
+     "diff": -0.98
+    },
+    "20": {
+     "windows": 723,
+     "level": 80.22,
+     "mirror": 80.77,
+     "diff": -0.55
+    },
+    "21": {
+     "windows": 724,
+     "level": 80.73,
+     "mirror": 81.7,
+     "diff": -0.97
+    },
+    "22": {
+     "windows": 724,
+     "level": 80.18,
+     "mirror": 81.56,
+     "diff": -1.38
+    },
+    "23": {
+     "windows": 723,
+     "level": 76.49,
+     "mirror": 79.11,
+     "diff": -2.63
+    }
+   }
+  }
+ },
+ "GBPUSD": {
+  "from": "2024-03-18 00:00:00+00:00",
+  "to": "2027-01-01 04:30:45+00:00",
+  "bars": 17233,
+  "minutes": 60,
+  "windows": {
+   "Asia": {
+    "windows": 724,
+    "high": 81.22,
+    "low": 80.39,
+    "both": 61.74,
+    "neither": 0.14,
+    "level": 80.8,
+    "mirror": 81.49,
+    "diff": -0.69,
+    "ci": [
+     -2.7,
+     1.47
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 207,
+      "high": 81.16,
+      "low": 84.54,
+      "both": 65.7,
+      "neither": 0.0,
+      "level": 82.85,
+      "mirror": 81.64,
+      "diff": 1.21
+     },
+     "2025": {
+      "windows": 259,
+      "high": 83.78,
+      "low": 78.76,
+      "both": 62.55,
+      "neither": 0.0,
+      "level": 81.27,
+      "mirror": 82.82,
+      "diff": -1.54
+     },
+     "2026": {
+      "windows": 258,
+      "high": 78.68,
+      "low": 78.68,
+      "both": 57.75,
+      "neither": 0.39,
+      "level": 78.68,
+      "mirror": 80.04,
+      "diff": -1.36
+     }
+    }
+   },
+   "London open": {
+    "windows": 719,
+    "high": 72.6,
+    "low": 70.1,
+    "both": 43.39,
+    "neither": 0.7,
+    "level": 71.35,
+    "mirror": 71.07,
+    "diff": 0.28,
+    "ci": [
+     -1.86,
+     2.5
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 206,
+      "high": 73.3,
+      "low": 70.87,
+      "both": 45.15,
+      "neither": 0.97,
+      "level": 72.09,
+      "mirror": 70.39,
+      "diff": 1.7
+     },
+     "2025": {
+      "windows": 258,
+      "high": 75.58,
+      "low": 65.5,
+      "both": 41.86,
+      "neither": 0.78,
+      "level": 70.54,
+      "mirror": 70.16,
+      "diff": 0.39
+     },
+     "2026": {
+      "windows": 255,
+      "high": 69.02,
+      "low": 74.12,
+      "both": 43.53,
+      "neither": 0.39,
+      "level": 71.57,
+      "mirror": 72.55,
+      "diff": -0.98
+     }
+    }
+   },
+   "New York open": {
+    "windows": 722,
+    "high": 65.93,
+    "low": 65.65,
+    "both": 33.52,
+    "neither": 1.94,
+    "level": 65.79,
+    "mirror": 67.24,
+    "diff": -1.45,
+    "ci": [
+     -3.67,
+     0.76
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 206,
+      "high": 65.05,
+      "low": 61.17,
+      "both": 27.67,
+      "neither": 1.46,
+      "level": 63.11,
+      "mirror": 65.78,
+      "diff": -2.67
+     },
+     "2025": {
+      "windows": 259,
+      "high": 68.34,
+      "low": 65.64,
+      "both": 35.52,
+      "neither": 1.54,
+      "level": 66.99,
+      "mirror": 67.76,
+      "diff": -0.77
+     },
+     "2026": {
+      "windows": 257,
+      "high": 64.2,
+      "low": 69.26,
+      "both": 36.19,
+      "neither": 2.72,
+      "level": 66.73,
+      "mirror": 67.9,
+      "diff": -1.17
+     }
+    }
+   },
+   "London close": {
+    "windows": 721,
+    "high": 70.04,
+    "low": 73.37,
+    "both": 44.11,
+    "neither": 0.69,
+    "level": 71.71,
+    "mirror": 72.82,
+    "diff": -1.11,
+    "ci": [
+     -3.43,
+     1.18
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 206,
+      "high": 68.93,
+      "low": 69.9,
+      "both": 40.29,
+      "neither": 1.46,
+      "level": 69.42,
+      "mirror": 73.06,
+      "diff": -3.64
+     },
+     "2025": {
+      "windows": 259,
+      "high": 76.06,
+      "low": 72.2,
+      "both": 48.65,
+      "neither": 0.39,
+      "level": 74.13,
+      "mirror": 73.94,
+      "diff": 0.19
+     },
+     "2026": {
+      "windows": 256,
+      "high": 64.84,
+      "low": 77.34,
+      "both": 42.58,
+      "neither": 0.39,
+      "level": 71.09,
+      "mirror": 71.48,
+      "diff": -0.39
+     }
+    }
+   }
+  },
+  "by_hour": {
+   "2": {
+    "0": {
+     "windows": 725,
+     "level": 85.24,
+     "mirror": 86.28,
+     "diff": -1.03
+    },
+    "1": {
+     "windows": 724,
+     "level": 80.32,
+     "mirror": 81.01,
+     "diff": -0.69
+    },
+    "2": {
+     "windows": 721,
+     "level": 76.42,
+     "mirror": 78.09,
+     "diff": -1.66
+    },
+    "3": {
+     "windows": 719,
+     "level": 76.5,
+     "mirror": 76.63,
+     "diff": -0.14
+    },
+    "4": {
+     "windows": 720,
+     "level": 80.0,
+     "mirror": 81.18,
+     "diff": -1.18
+    },
+    "5": {
+     "windows": 722,
+     "level": 80.89,
+     "mirror": 79.78,
+     "diff": 1.11
+    },
+    "6": {
+     "windows": 722,
+     "level": 78.81,
+     "mirror": 79.16,
+     "diff": -0.35
+    },
+    "7": {
+     "windows": 722,
+     "level": 74.03,
+     "mirror": 73.06,
+     "diff": 0.97
+    },
+    "8": {
+     "windows": 722,
+     "level": 70.36,
+     "mirror": 72.02,
+     "diff": -1.66
+    },
+    "9": {
+     "windows": 722,
+     "level": 69.18,
+     "mirror": 69.6,
+     "diff": -0.42
+    },
+    "10": {
+     "windows": 721,
+     "level": 71.71,
+     "mirror": 72.82,
+     "diff": -1.11
+    },
+    "11": {
+     "windows": 721,
+     "level": 79.54,
+     "mirror": 78.36,
+     "diff": 1.18
+    },
+    "12": {
+     "windows": 721,
+     "level": 83.43,
+     "mirror": 80.51,
+     "diff": 2.91
+    },
+    "13": {
+     "windows": 722,
+     "level": 85.32,
+     "mirror": 82.96,
+     "diff": 2.35
+    },
+    "14": {
+     "windows": 723,
+     "level": 88.31,
+     "mirror": 87.34,
+     "diff": 0.97
+    },
+    "15": {
+     "windows": 723,
+     "level": 90.04,
+     "mirror": 88.59,
+     "diff": 1.45
+    },
+    "16": {
+     "windows": 724,
+     "level": 88.26,
+     "mirror": 87.36,
+     "diff": 0.9
+    },
+    "17": {
+     "windows": 584,
+     "level": 88.1,
+     "mirror": 87.59,
+     "diff": 0.51
+    },
+    "18": {
+     "windows": 580,
+     "level": 90.78,
+     "mirror": 90.17,
+     "diff": 0.6
+    },
+    "19": {
+     "windows": 713,
+     "level": 87.24,
+     "mirror": 86.4,
+     "diff": 0.84
+    },
+    "20": {
+     "windows": 723,
+     "level": 84.58,
+     "mirror": 86.72,
+     "diff": -2.14
+    },
+    "21": {
+     "windows": 725,
+     "level": 85.31,
+     "mirror": 87.31,
+     "diff": -2.0
+    },
+    "22": {
+     "windows": 725,
+     "level": 88.0,
+     "mirror": 87.45,
+     "diff": 0.55
+    },
+    "23": {
+     "windows": 726,
+     "level": 87.74,
+     "mirror": 88.22,
+     "diff": -0.48
+    }
+   },
+   "3": {
+    "0": {
+     "windows": 724,
+     "level": 78.38,
+     "mirror": 79.97,
+     "diff": -1.59
+    },
+    "1": {
+     "windows": 721,
+     "level": 73.16,
+     "mirror": 75.38,
+     "diff": -2.22
+    },
+    "2": {
+     "windows": 719,
+     "level": 71.35,
+     "mirror": 71.07,
+     "diff": 0.28
+    },
+    "3": {
+     "windows": 719,
+     "level": 72.46,
+     "mirror": 73.99,
+     "diff": -1.53
+    },
+    "4": {
+     "windows": 720,
+     "level": 74.51,
+     "mirror": 73.26,
+     "diff": 1.25
+    },
+    "5": {
+     "windows": 722,
+     "level": 75.42,
+     "mirror": 74.31,
+     "diff": 1.11
+    },
+    "6": {
+     "windows": 722,
+     "level": 70.15,
+     "mirror": 69.11,
+     "diff": 1.04
+    },
+    "7": {
+     "windows": 722,
+     "level": 65.79,
+     "mirror": 67.24,
+     "diff": -1.45
+    },
+    "8": {
+     "windows": 722,
+     "level": 61.5,
+     "mirror": 62.81,
+     "diff": -1.32
+    },
+    "9": {
+     "windows": 721,
+     "level": 64.91,
+     "mirror": 66.23,
+     "diff": -1.32
+    },
+    "10": {
+     "windows": 721,
+     "level": 68.1,
+     "mirror": 68.03,
+     "diff": 0.07
+    },
+    "11": {
+     "windows": 721,
+     "level": 75.8,
+     "mirror": 72.88,
+     "diff": 2.91
+    },
+    "12": {
+     "windows": 721,
+     "level": 80.24,
+     "mirror": 78.22,
+     "diff": 2.01
+    },
+    "13": {
+     "windows": 722,
+     "level": 83.31,
+     "mirror": 82.96,
+     "diff": 0.35
+    },
+    "14": {
+     "windows": 723,
+     "level": 85.68,
+     "mirror": 83.96,
+     "diff": 1.73
+    },
+    "15": {
+     "windows": 723,
+     "level": 84.99,
+     "mirror": 84.37,
+     "diff": 0.62
+    },
+    "16": {
+     "windows": 582,
+     "level": 86.86,
+     "mirror": 86.17,
+     "diff": 0.69
+    },
+    "17": {
+     "windows": 581,
+     "level": 86.66,
+     "mirror": 86.06,
+     "diff": 0.6
+    },
+    "18": {
+     "windows": 579,
+     "level": 86.18,
+     "mirror": 84.97,
+     "diff": 1.21
+    },
+    "19": {
+     "windows": 712,
+     "level": 83.01,
+     "mirror": 84.69,
+     "diff": -1.69
+    },
+    "20": {
+     "windows": 724,
+     "level": 82.04,
+     "mirror": 82.87,
+     "diff": -0.83
+    },
+    "21": {
+     "windows": 725,
+     "level": 83.66,
+     "mirror": 84.28,
+     "diff": -0.62
+    },
+    "22": {
+     "windows": 725,
+     "level": 85.24,
+     "mirror": 85.03,
+     "diff": 0.21
+    },
+    "23": {
+     "windows": 725,
+     "level": 83.24,
+     "mirror": 84.55,
+     "diff": -1.31
+    }
+   },
+   "4": {
+    "0": {
+     "windows": 721,
+     "level": 72.05,
+     "mirror": 74.06,
+     "diff": -2.01
+    },
+    "1": {
+     "windows": 719,
+     "level": 68.36,
+     "mirror": 69.4,
+     "diff": -1.04
+    },
+    "2": {
+     "windows": 719,
+     "level": 67.73,
+     "mirror": 69.61,
+     "diff": -1.88
+    },
+    "3": {
+     "windows": 719,
+     "level": 67.52,
+     "mirror": 68.22,
+     "diff": -0.7
+    },
+    "4": {
+     "windows": 720,
+     "level": 70.28,
+     "mirror": 68.89,
+     "diff": 1.39
+    },
+    "5": {
+     "windows": 722,
+     "level": 67.31,
+     "mirror": 65.93,
+     "diff": 1.39
+    },
+    "6": {
+     "windows": 722,
+     "level": 62.74,
+     "mirror": 64.27,
+     "diff": -1.52
+    },
+    "7": {
+     "windows": 722,
+     "level": 57.34,
+     "mirror": 59.07,
+     "diff": -1.73
+    },
+    "8": {
+     "windows": 721,
+     "level": 57.56,
+     "mirror": 58.74,
+     "diff": -1.18
+    },
+    "9": {
+     "windows": 721,
+     "level": 61.3,
+     "mirror": 62.14,
+     "diff": -0.83
+    },
+    "10": {
+     "windows": 721,
+     "level": 64.98,
+     "mirror": 63.38,
+     "diff": 1.6
+    },
+    "11": {
+     "windows": 721,
+     "level": 73.37,
+     "mirror": 72.61,
+     "diff": 0.76
+    },
+    "12": {
+     "windows": 721,
+     "level": 78.43,
+     "mirror": 78.16,
+     "diff": 0.28
+    },
+    "13": {
+     "windows": 722,
+     "level": 80.96,
+     "mirror": 79.85,
+     "diff": 1.11
+    },
+    "14": {
+     "windows": 723,
+     "level": 81.67,
+     "mirror": 80.64,
+     "diff": 1.04
+    },
+    "15": {
+     "windows": 581,
+     "level": 84.17,
+     "mirror": 83.39,
+     "diff": 0.77
+    },
+    "16": {
+     "windows": 579,
+     "level": 85.49,
+     "mirror": 84.97,
+     "diff": 0.52
+    },
+    "17": {
+     "windows": 580,
+     "level": 83.36,
+     "mirror": 81.47,
+     "diff": 1.9
+    },
+    "18": {
+     "windows": 578,
+     "level": 82.35,
+     "mirror": 84.34,
+     "diff": -1.99
+    },
+    "19": {
+     "windows": 713,
+     "level": 80.79,
+     "mirror": 81.0,
+     "diff": -0.21
+    },
+    "20": {
+     "windows": 724,
+     "level": 80.8,
+     "mirror": 81.49,
+     "diff": -0.69
+    },
+    "21": {
+     "windows": 725,
+     "level": 81.59,
+     "mirror": 81.79,
+     "diff": -0.21
+    },
+    "22": {
+     "windows": 725,
+     "level": 81.31,
+     "mirror": 81.79,
+     "diff": -0.48
+    },
+    "23": {
+     "windows": 724,
+     "level": 77.21,
+     "mirror": 78.31,
+     "diff": -1.1
+    }
+   }
+  }
+ },
+ "Nasdaq futures (NQ)": {
+  "from": "2024-08-09 04:00:00+00:00",
+  "to": "2026-12-31 21:00:00+00:00",
+  "bars": 13734,
+  "minutes": 60,
+  "windows": {
+   "Asia": {
+    "windows": 594,
+    "high": 85.52,
+    "low": 80.47,
+    "both": 66.16,
+    "neither": 0.17,
+    "level": 83.0,
+    "mirror": 83.16,
+    "diff": -0.17,
+    "ci": [
+     -2.25,
+     1.89
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 87.76,
+      "low": 82.65,
+      "both": 70.41,
+      "neither": 0.0,
+      "level": 85.2,
+      "mirror": 82.14,
+      "diff": 3.06
+     },
+     "2025": {
+      "windows": 248,
+      "high": 87.9,
+      "low": 82.66,
+      "both": 70.56,
+      "neither": 0.0,
+      "level": 85.28,
+      "mirror": 85.28,
+      "diff": 0.0
+     },
+     "2026": {
+      "windows": 248,
+      "high": 82.26,
+      "low": 77.42,
+      "both": 60.08,
+      "neither": 0.4,
+      "level": 79.84,
+      "mirror": 81.45,
+      "diff": -1.61
+     }
+    }
+   },
+   "London open": {
+    "windows": 596,
+    "high": 84.73,
+    "low": 79.36,
+    "both": 64.09,
+    "neither": 0.0,
+    "level": 82.05,
+    "mirror": 83.14,
+    "diff": -1.09,
+    "ci": [
+     -3.54,
+     1.43
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 82.65,
+      "low": 79.59,
+      "both": 62.24,
+      "neither": 0.0,
+      "level": 81.12,
+      "mirror": 82.65,
+      "diff": -1.53
+     },
+     "2025": {
+      "windows": 251,
+      "high": 86.06,
+      "low": 79.28,
+      "both": 65.34,
+      "neither": 0.0,
+      "level": 82.67,
+      "mirror": 83.86,
+      "diff": -1.2
+     },
+     "2026": {
+      "windows": 247,
+      "high": 84.21,
+      "low": 79.35,
+      "both": 63.56,
+      "neither": 0.0,
+      "level": 81.78,
+      "mirror": 82.59,
+      "diff": -0.81
+     }
+    }
+   },
+   "New York open": {
+    "windows": 597,
+    "high": 70.52,
+    "low": 65.33,
+    "both": 36.52,
+    "neither": 0.67,
+    "level": 67.92,
+    "mirror": 70.52,
+    "diff": -2.6,
+    "ci": [
+     -5.41,
+     0.08
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 67.35,
+      "low": 62.24,
+      "both": 29.59,
+      "neither": 0.0,
+      "level": 64.8,
+      "mirror": 67.35,
+      "diff": -2.55
+     },
+     "2025": {
+      "windows": 251,
+      "high": 73.31,
+      "low": 65.74,
+      "both": 39.04,
+      "neither": 0.0,
+      "level": 69.52,
+      "mirror": 71.31,
+      "diff": -1.79
+     },
+     "2026": {
+      "windows": 248,
+      "high": 68.95,
+      "low": 66.13,
+      "both": 36.69,
+      "neither": 1.61,
+      "level": 67.54,
+      "mirror": 70.97,
+      "diff": -3.43
+     }
+    }
+   },
+   "London close": {
+    "windows": 599,
+    "high": 72.29,
+    "low": 61.77,
+    "both": 36.06,
+    "neither": 2.0,
+    "level": 67.03,
+    "mirror": 66.61,
+    "diff": 0.42,
+    "ci": [
+     -2.13,
+     2.92
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 69.39,
+      "low": 57.14,
+      "both": 32.65,
+      "neither": 6.12,
+      "level": 63.27,
+      "mirror": 67.35,
+      "diff": -4.08
+     },
+     "2025": {
+      "windows": 251,
+      "high": 72.51,
+      "low": 60.16,
+      "both": 35.06,
+      "neither": 2.39,
+      "level": 66.33,
+      "mirror": 67.53,
+      "diff": -1.2
+     },
+     "2026": {
+      "windows": 250,
+      "high": 73.2,
+      "low": 65.2,
+      "both": 38.4,
+      "neither": 0.0,
+      "level": 69.2,
+      "mirror": 65.4,
+      "diff": 3.8
+     }
+    }
+   }
+  },
+  "by_hour": {
+   "2": {
+    "0": {
+     "windows": 597,
+     "level": 89.45,
+     "mirror": 91.54,
+     "diff": -2.09
+    },
+    "1": {
+     "windows": 597,
+     "level": 87.77,
+     "mirror": 89.2,
+     "diff": -1.42
+    },
+    "2": {
+     "windows": 596,
+     "level": 85.49,
+     "mirror": 86.49,
+     "diff": -1.01
+    },
+    "3": {
+     "windows": 596,
+     "level": 84.23,
+     "mirror": 85.15,
+     "diff": -0.92
+    },
+    "4": {
+     "windows": 596,
+     "level": 85.74,
+     "mirror": 88.0,
+     "diff": -2.27
+    },
+    "5": {
+     "windows": 597,
+     "level": 87.69,
+     "mirror": 87.6,
+     "diff": 0.08
+    },
+    "6": {
+     "windows": 597,
+     "level": 85.59,
+     "mirror": 86.43,
+     "diff": -0.84
+    },
+    "7": {
+     "windows": 597,
+     "level": 81.32,
+     "mirror": 81.32,
+     "diff": 0.0
+    },
+    "8": {
+     "windows": 597,
+     "level": 70.18,
+     "mirror": 72.28,
+     "diff": -2.09
+    },
+    "9": {
+     "windows": 599,
+     "level": 63.11,
+     "mirror": 60.1,
+     "diff": 3.01
+    },
+    "10": {
+     "windows": 599,
+     "level": 67.03,
+     "mirror": 66.61,
+     "diff": 0.42
+    },
+    "11": {
+     "windows": 599,
+     "level": 74.71,
+     "mirror": 76.46,
+     "diff": -1.75
+    },
+    "12": {
+     "windows": 596,
+     "level": 78.61,
+     "mirror": 78.36,
+     "diff": 0.25
+    },
+    "13": {
+     "windows": 589,
+     "level": 79.46,
+     "mirror": 79.88,
+     "diff": -0.42
+    },
+    "14": {
+     "windows": 589,
+     "level": 78.86,
+     "mirror": 76.74,
+     "diff": 2.12
+    },
+    "15": {
+     "windows": 589,
+     "level": 80.56,
+     "mirror": 79.03,
+     "diff": 1.53
+    },
+    "18": {
+     "windows": 593,
+     "level": 86.26,
+     "mirror": 86.26,
+     "diff": 0.0
+    },
+    "19": {
+     "windows": 593,
+     "level": 85.58,
+     "mirror": 86.26,
+     "diff": -0.67
+    },
+    "20": {
+     "windows": 594,
+     "level": 86.03,
+     "mirror": 86.95,
+     "diff": -0.93
+    },
+    "21": {
+     "windows": 594,
+     "level": 87.54,
+     "mirror": 89.06,
+     "diff": -1.52
+    },
+    "22": {
+     "windows": 594,
+     "level": 89.65,
+     "mirror": 91.16,
+     "diff": -1.52
+    },
+    "23": {
+     "windows": 579,
+     "level": 91.11,
+     "mirror": 91.11,
+     "diff": 0.0
+    }
+   },
+   "3": {
+    "0": {
+     "windows": 597,
+     "level": 86.18,
+     "mirror": 87.35,
+     "diff": -1.17
+    },
+    "1": {
+     "windows": 596,
+     "level": 82.63,
+     "mirror": 83.72,
+     "diff": -1.09
+    },
+    "2": {
+     "windows": 596,
+     "level": 82.05,
+     "mirror": 83.14,
+     "diff": -1.09
+    },
+    "3": {
+     "windows": 596,
+     "level": 81.8,
+     "mirror": 83.89,
+     "diff": -2.1
+    },
+    "4": {
+     "windows": 596,
+     "level": 83.05,
+     "mirror": 84.23,
+     "diff": -1.17
+    },
+    "5": {
+     "windows": 597,
+     "level": 83.17,
+     "mirror": 84.25,
+     "diff": -1.09
+    },
+    "6": {
+     "windows": 597,
+     "level": 79.15,
+     "mirror": 79.65,
+     "diff": -0.5
+    },
+    "7": {
+     "windows": 597,
+     "level": 67.92,
+     "mirror": 70.52,
+     "diff": -2.6
+    },
+    "8": {
+     "windows": 592,
+     "level": 59.38,
+     "mirror": 57.26,
+     "diff": 2.11
+    },
+    "9": {
+     "windows": 599,
+     "level": 56.09,
+     "mirror": 55.68,
+     "diff": 0.42
+    },
+    "10": {
+     "windows": 599,
+     "level": 62.77,
+     "mirror": 63.27,
+     "diff": -0.5
+    },
+    "11": {
+     "windows": 596,
+     "level": 70.3,
+     "mirror": 70.97,
+     "diff": -0.67
+    },
+    "12": {
+     "windows": 589,
+     "level": 73.85,
+     "mirror": 74.11,
+     "diff": -0.25
+    },
+    "13": {
+     "windows": 589,
+     "level": 74.02,
+     "mirror": 72.67,
+     "diff": 1.36
+    },
+    "14": {
+     "windows": 589,
+     "level": 75.38,
+     "mirror": 73.68,
+     "diff": 1.7
+    },
+    "18": {
+     "windows": 593,
+     "level": 82.12,
+     "mirror": 82.38,
+     "diff": -0.25
+    },
+    "19": {
+     "windows": 593,
+     "level": 83.47,
+     "mirror": 84.49,
+     "diff": -1.01
+    },
+    "20": {
+     "windows": 594,
+     "level": 84.18,
+     "mirror": 84.43,
+     "diff": -0.25
+    },
+    "21": {
+     "windows": 594,
+     "level": 85.77,
+     "mirror": 86.78,
+     "diff": -1.01
+    },
+    "22": {
+     "windows": 579,
+     "level": 88.0,
+     "mirror": 89.03,
+     "diff": -1.04
+    },
+    "23": {
+     "windows": 579,
+     "level": 87.91,
+     "mirror": 89.55,
+     "diff": -1.64
+    }
+   },
+   "4": {
+    "0": {
+     "windows": 596,
+     "level": 81.46,
+     "mirror": 82.05,
+     "diff": -0.59
+    },
+    "1": {
+     "windows": 596,
+     "level": 79.36,
+     "mirror": 81.29,
+     "diff": -1.93
+    },
+    "2": {
+     "windows": 596,
+     "level": 79.7,
+     "mirror": 82.21,
+     "diff": -2.52
+    },
+    "3": {
+     "windows": 596,
+     "level": 79.61,
+     "mirror": 80.03,
+     "diff": -0.42
+    },
+    "4": {
+     "windows": 596,
+     "level": 79.53,
+     "mirror": 80.37,
+     "diff": -0.84
+    },
+    "5": {
+     "windows": 597,
+     "level": 77.14,
+     "mirror": 78.39,
+     "diff": -1.26
+    },
+    "6": {
+     "windows": 597,
+     "level": 66.67,
+     "mirror": 68.68,
+     "diff": -2.01
+    },
+    "7": {
+     "windows": 592,
+     "level": 57.77,
+     "mirror": 55.66,
+     "diff": 2.11
+    },
+    "8": {
+     "windows": 592,
+     "level": 52.62,
+     "mirror": 52.87,
+     "diff": -0.25
+    },
+    "9": {
+     "windows": 599,
+     "level": 52.25,
+     "mirror": 53.34,
+     "diff": -1.09
+    },
+    "10": {
+     "windows": 596,
+     "level": 58.81,
+     "mirror": 59.48,
+     "diff": -0.67
+    },
+    "11": {
+     "windows": 589,
+     "level": 67.23,
+     "mirror": 67.74,
+     "diff": -0.51
+    },
+    "12": {
+     "windows": 589,
+     "level": 69.44,
+     "mirror": 66.98,
+     "diff": 2.46
+    },
+    "13": {
+     "windows": 589,
+     "level": 70.97,
+     "mirror": 69.52,
+     "diff": 1.44
+    },
+    "18": {
+     "windows": 593,
+     "level": 80.44,
+     "mirror": 81.2,
+     "diff": -0.76
+    },
+    "19": {
+     "windows": 593,
+     "level": 81.79,
+     "mirror": 82.29,
+     "diff": -0.51
+    },
+    "20": {
+     "windows": 594,
+     "level": 83.0,
+     "mirror": 83.16,
+     "diff": -0.17
+    },
+    "21": {
+     "windows": 579,
+     "level": 84.54,
+     "mirror": 85.66,
+     "diff": -1.12
+    },
+    "22": {
+     "windows": 579,
+     "level": 85.41,
+     "mirror": 87.05,
+     "diff": -1.64
+    },
+    "23": {
+     "windows": 579,
+     "level": 84.63,
+     "mirror": 84.8,
+     "diff": -0.17
+    }
+   }
+  }
+ },
+ "S&P futures (ES)": {
+  "from": "2024-08-09 04:00:00+00:00",
+  "to": "2026-12-31 21:00:00+00:00",
+  "bars": 13734,
+  "minutes": 60,
+  "windows": {
+   "Asia": {
+    "windows": 594,
+    "high": 88.05,
+    "low": 79.12,
+    "both": 67.17,
+    "neither": 0.0,
+    "level": 83.59,
+    "mirror": 83.42,
+    "diff": 0.17,
+    "ci": [
+     -2.12,
+     2.57
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 89.8,
+      "low": 82.65,
+      "both": 72.45,
+      "neither": 0.0,
+      "level": 86.22,
+      "mirror": 87.24,
+      "diff": -1.02
+     },
+     "2025": {
+      "windows": 248,
+      "high": 89.52,
+      "low": 80.24,
+      "both": 69.76,
+      "neither": 0.0,
+      "level": 84.88,
+      "mirror": 83.87,
+      "diff": 1.01
+     },
+     "2026": {
+      "windows": 248,
+      "high": 85.89,
+      "low": 76.61,
+      "both": 62.5,
+      "neither": 0.0,
+      "level": 81.25,
+      "mirror": 81.45,
+      "diff": -0.2
+     }
+    }
+   },
+   "London open": {
+    "windows": 596,
+    "high": 85.23,
+    "low": 80.03,
+    "both": 65.27,
+    "neither": 0.0,
+    "level": 82.63,
+    "mirror": 83.56,
+    "diff": -0.92,
+    "ci": [
+     -3.55,
+     1.76
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 90.82,
+      "low": 79.59,
+      "both": 70.41,
+      "neither": 0.0,
+      "level": 85.2,
+      "mirror": 82.14,
+      "diff": 3.06
+     },
+     "2025": {
+      "windows": 251,
+      "high": 85.26,
+      "low": 79.68,
+      "both": 64.94,
+      "neither": 0.0,
+      "level": 82.47,
+      "mirror": 83.07,
+      "diff": -0.6
+     },
+     "2026": {
+      "windows": 247,
+      "high": 83.0,
+      "low": 80.57,
+      "both": 63.56,
+      "neither": 0.0,
+      "level": 81.78,
+      "mirror": 84.62,
+      "diff": -2.83
+     }
+    }
+   },
+   "New York open": {
+    "windows": 597,
+    "high": 70.35,
+    "low": 68.84,
+    "both": 40.2,
+    "neither": 1.01,
+    "level": 69.6,
+    "mirror": 71.86,
+    "diff": -2.26,
+    "ci": [
+     -4.91,
+     0.25
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 70.41,
+      "low": 69.39,
+      "both": 40.82,
+      "neither": 1.02,
+      "level": 69.9,
+      "mirror": 71.94,
+      "diff": -2.04
+     },
+     "2025": {
+      "windows": 251,
+      "high": 71.31,
+      "low": 69.72,
+      "both": 41.83,
+      "neither": 0.8,
+      "level": 70.52,
+      "mirror": 72.11,
+      "diff": -1.59
+     },
+     "2026": {
+      "windows": 248,
+      "high": 69.35,
+      "low": 67.74,
+      "both": 38.31,
+      "neither": 1.21,
+      "level": 68.55,
+      "mirror": 71.57,
+      "diff": -3.02
+     }
+    }
+   },
+   "London close": {
+    "windows": 599,
+    "high": 72.95,
+    "low": 61.94,
+    "both": 36.39,
+    "neither": 1.5,
+    "level": 67.45,
+    "mirror": 66.78,
+    "diff": 0.67,
+    "ci": [
+     -1.76,
+     3.08
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 70.41,
+      "low": 62.24,
+      "both": 32.65,
+      "neither": 0.0,
+      "level": 66.33,
+      "mirror": 66.33,
+      "diff": 0.0
+     },
+     "2025": {
+      "windows": 251,
+      "high": 75.3,
+      "low": 61.35,
+      "both": 38.65,
+      "neither": 1.99,
+      "level": 68.33,
+      "mirror": 68.53,
+      "diff": -0.2
+     },
+     "2026": {
+      "windows": 250,
+      "high": 71.6,
+      "low": 62.4,
+      "both": 35.6,
+      "neither": 1.6,
+      "level": 67.0,
+      "mirror": 65.2,
+      "diff": 1.8
+     }
+    }
+   }
+  },
+  "by_hour": {
+   "2": {
+    "0": {
+     "windows": 597,
+     "level": 89.87,
+     "mirror": 90.37,
+     "diff": -0.5
+    },
+    "1": {
+     "windows": 597,
+     "level": 87.69,
+     "mirror": 89.03,
+     "diff": -1.34
+    },
+    "2": {
+     "windows": 596,
+     "level": 86.24,
+     "mirror": 85.91,
+     "diff": 0.34
+    },
+    "3": {
+     "windows": 596,
+     "level": 85.15,
+     "mirror": 85.15,
+     "diff": 0.0
+    },
+    "4": {
+     "windows": 596,
+     "level": 86.74,
+     "mirror": 87.5,
+     "diff": -0.76
+    },
+    "5": {
+     "windows": 597,
+     "level": 87.69,
+     "mirror": 86.52,
+     "diff": 1.17
+    },
+    "6": {
+     "windows": 597,
+     "level": 85.01,
+     "mirror": 85.59,
+     "diff": -0.59
+    },
+    "7": {
+     "windows": 597,
+     "level": 80.9,
+     "mirror": 80.07,
+     "diff": 0.84
+    },
+    "8": {
+     "windows": 597,
+     "level": 71.78,
+     "mirror": 73.7,
+     "diff": -1.93
+    },
+    "9": {
+     "windows": 599,
+     "level": 64.44,
+     "mirror": 62.52,
+     "diff": 1.92
+    },
+    "10": {
+     "windows": 599,
+     "level": 67.45,
+     "mirror": 66.78,
+     "diff": 0.67
+    },
+    "11": {
+     "windows": 599,
+     "level": 73.87,
+     "mirror": 74.04,
+     "diff": -0.17
+    },
+    "12": {
+     "windows": 596,
+     "level": 76.68,
+     "mirror": 76.93,
+     "diff": -0.25
+    },
+    "13": {
+     "windows": 589,
+     "level": 77.93,
+     "mirror": 77.59,
+     "diff": 0.34
+    },
+    "14": {
+     "windows": 589,
+     "level": 78.01,
+     "mirror": 76.49,
+     "diff": 1.53
+    },
+    "15": {
+     "windows": 589,
+     "level": 79.97,
+     "mirror": 78.78,
+     "diff": 1.19
+    },
+    "18": {
+     "windows": 593,
+     "level": 86.68,
+     "mirror": 87.1,
+     "diff": -0.42
+    },
+    "19": {
+     "windows": 593,
+     "level": 86.42,
+     "mirror": 87.69,
+     "diff": -1.26
+    },
+    "20": {
+     "windows": 594,
+     "level": 86.62,
+     "mirror": 88.3,
+     "diff": -1.68
+    },
+    "21": {
+     "windows": 594,
+     "level": 88.97,
+     "mirror": 88.97,
+     "diff": 0.0
+    },
+    "22": {
+     "windows": 594,
+     "level": 90.15,
+     "mirror": 90.15,
+     "diff": 0.0
+    },
+    "23": {
+     "windows": 579,
+     "level": 90.93,
+     "mirror": 90.93,
+     "diff": 0.0
+    }
+   },
+   "3": {
+    "0": {
+     "windows": 597,
+     "level": 86.1,
+     "mirror": 87.86,
+     "diff": -1.76
+    },
+    "1": {
+     "windows": 596,
+     "level": 83.81,
+     "mirror": 83.56,
+     "diff": 0.25
+    },
+    "2": {
+     "windows": 596,
+     "level": 82.63,
+     "mirror": 83.56,
+     "diff": -0.92
+    },
+    "3": {
+     "windows": 596,
+     "level": 82.72,
+     "mirror": 83.72,
+     "diff": -1.01
+    },
+    "4": {
+     "windows": 596,
+     "level": 83.64,
+     "mirror": 83.56,
+     "diff": 0.08
+    },
+    "5": {
+     "windows": 597,
+     "level": 82.91,
+     "mirror": 83.0,
+     "diff": -0.08
+    },
+    "6": {
+     "windows": 597,
+     "level": 78.56,
+     "mirror": 77.81,
+     "diff": 0.75
+    },
+    "7": {
+     "windows": 597,
+     "level": 69.6,
+     "mirror": 71.86,
+     "diff": -2.26
+    },
+    "8": {
+     "windows": 592,
+     "level": 61.06,
+     "mirror": 58.95,
+     "diff": 2.11
+    },
+    "9": {
+     "windows": 599,
+     "level": 58.35,
+     "mirror": 57.26,
+     "diff": 1.09
+    },
+    "10": {
+     "windows": 599,
+     "level": 62.1,
+     "mirror": 62.02,
+     "diff": 0.08
+    },
+    "11": {
+     "windows": 596,
+     "level": 68.88,
+     "mirror": 68.04,
+     "diff": 0.84
+    },
+    "12": {
+     "windows": 589,
+     "level": 71.14,
+     "mirror": 72.41,
+     "diff": -1.27
+    },
+    "13": {
+     "windows": 589,
+     "level": 72.24,
+     "mirror": 69.95,
+     "diff": 2.29
+    },
+    "14": {
+     "windows": 589,
+     "level": 74.36,
+     "mirror": 73.51,
+     "diff": 0.85
+    },
+    "18": {
+     "windows": 593,
+     "level": 82.8,
+     "mirror": 83.22,
+     "diff": -0.42
+    },
+    "19": {
+     "windows": 593,
+     "level": 84.23,
+     "mirror": 85.67,
+     "diff": -1.43
+    },
+    "20": {
+     "windows": 594,
+     "level": 84.93,
+     "mirror": 84.76,
+     "diff": 0.17
+    },
+    "21": {
+     "windows": 594,
+     "level": 86.87,
+     "mirror": 87.12,
+     "diff": -0.25
+    },
+    "22": {
+     "windows": 579,
+     "level": 88.69,
+     "mirror": 87.82,
+     "diff": 0.86
+    },
+    "23": {
+     "windows": 579,
+     "level": 87.82,
+     "mirror": 89.03,
+     "diff": -1.21
+    }
+   },
+   "4": {
+    "0": {
+     "windows": 596,
+     "level": 82.47,
+     "mirror": 82.63,
+     "diff": -0.17
+    },
+    "1": {
+     "windows": 596,
+     "level": 80.37,
+     "mirror": 81.96,
+     "diff": -1.59
+    },
+    "2": {
+     "windows": 596,
+     "level": 80.45,
+     "mirror": 81.8,
+     "diff": -1.34
+    },
+    "3": {
+     "windows": 596,
+     "level": 80.54,
+     "mirror": 80.79,
+     "diff": -0.25
+    },
+    "4": {
+     "windows": 596,
+     "level": 79.87,
+     "mirror": 80.29,
+     "diff": -0.42
+    },
+    "5": {
+     "windows": 597,
+     "level": 77.05,
+     "mirror": 76.3,
+     "diff": 0.75
+    },
+    "6": {
+     "windows": 597,
+     "level": 68.43,
+     "mirror": 70.18,
+     "diff": -1.76
+    },
+    "7": {
+     "windows": 592,
+     "level": 59.12,
+     "mirror": 56.84,
+     "diff": 2.28
+    },
+    "8": {
+     "windows": 592,
+     "level": 54.73,
+     "mirror": 53.63,
+     "diff": 1.1
+    },
+    "9": {
+     "windows": 599,
+     "level": 53.51,
+     "mirror": 53.42,
+     "diff": 0.08
+    },
+    "10": {
+     "windows": 596,
+     "level": 57.55,
+     "mirror": 56.54,
+     "diff": 1.01
+    },
+    "11": {
+     "windows": 589,
+     "level": 63.84,
+     "mirror": 64.77,
+     "diff": -0.93
+    },
+    "12": {
+     "windows": 589,
+     "level": 66.3,
+     "mirror": 64.26,
+     "diff": 2.04
+    },
+    "13": {
+     "windows": 589,
+     "level": 69.27,
+     "mirror": 67.74,
+     "diff": 1.53
+    },
+    "18": {
+     "windows": 593,
+     "level": 80.94,
+     "mirror": 81.53,
+     "diff": -0.59
+    },
+    "19": {
+     "windows": 593,
+     "level": 82.72,
+     "mirror": 81.87,
+     "diff": 0.84
+    },
+    "20": {
+     "windows": 594,
+     "level": 83.59,
+     "mirror": 83.42,
+     "diff": 0.17
+    },
+    "21": {
+     "windows": 579,
+     "level": 85.92,
+     "mirror": 84.46,
+     "diff": 1.47
+    },
+    "22": {
+     "windows": 579,
+     "level": 86.18,
+     "mirror": 86.18,
+     "diff": 0.0
+    },
+    "23": {
+     "windows": 579,
+     "level": 84.37,
+     "mirror": 85.32,
+     "diff": -0.95
+    }
+   }
+  }
+ },
+ "Gold futures (GC)": {
+  "from": "2024-08-09 04:00:00+00:00",
+  "to": "2026-12-31 21:00:00+00:00",
+  "bars": 13733,
+  "minutes": 60,
+  "windows": {
+   "Asia": {
+    "windows": 592,
+    "high": 72.13,
+    "low": 68.75,
+    "both": 41.72,
+    "neither": 0.84,
+    "level": 70.44,
+    "mirror": 72.3,
+    "diff": -1.86,
+    "ci": [
+     -4.51,
+     0.77
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 79.59,
+      "low": 70.41,
+      "both": 50.0,
+      "neither": 0.0,
+      "level": 75.0,
+      "mirror": 77.55,
+      "diff": -2.55
+     },
+     "2025": {
+      "windows": 248,
+      "high": 75.81,
+      "low": 68.55,
+      "both": 45.56,
+      "neither": 1.21,
+      "level": 72.18,
+      "mirror": 75.0,
+      "diff": -2.82
+     },
+     "2026": {
+      "windows": 246,
+      "high": 65.45,
+      "low": 68.29,
+      "both": 34.55,
+      "neither": 0.81,
+      "level": 66.87,
+      "mirror": 67.48,
+      "diff": -0.61
+     }
+    }
+   },
+   "London open": {
+    "windows": 593,
+    "high": 80.1,
+    "low": 75.04,
+    "both": 55.14,
+    "neither": 0.0,
+    "level": 77.57,
+    "mirror": 79.76,
+    "diff": -2.19,
+    "ci": [
+     -4.86,
+     0.5
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 83.67,
+      "low": 72.45,
+      "both": 56.12,
+      "neither": 0.0,
+      "level": 78.06,
+      "mirror": 74.49,
+      "diff": 3.57
+     },
+     "2025": {
+      "windows": 250,
+      "high": 84.8,
+      "low": 70.0,
+      "both": 54.8,
+      "neither": 0.0,
+      "level": 77.4,
+      "mirror": 79.8,
+      "diff": -2.4
+     },
+     "2026": {
+      "windows": 245,
+      "high": 73.88,
+      "low": 81.22,
+      "both": 55.1,
+      "neither": 0.0,
+      "level": 77.55,
+      "mirror": 81.84,
+      "diff": -4.29
+     }
+    }
+   },
+   "New York open": {
+    "windows": 596,
+    "high": 65.6,
+    "low": 65.6,
+    "both": 33.72,
+    "neither": 2.52,
+    "level": 65.6,
+    "mirror": 65.6,
+    "diff": 0.0,
+    "ci": [
+     -2.18,
+     2.0
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 98,
+      "high": 58.16,
+      "low": 56.12,
+      "both": 17.35,
+      "neither": 3.06,
+      "level": 57.14,
+      "mirror": 58.67,
+      "diff": -1.53
+     },
+     "2025": {
+      "windows": 251,
+      "high": 69.32,
+      "low": 61.35,
+      "both": 33.07,
+      "neither": 2.39,
+      "level": 65.34,
+      "mirror": 66.53,
+      "diff": -1.2
+     },
+     "2026": {
+      "windows": 247,
+      "high": 64.78,
+      "low": 73.68,
+      "both": 40.89,
+      "neither": 2.43,
+      "level": 69.23,
+      "mirror": 67.41,
+      "diff": 1.82
+     }
+    }
+   },
+   "London close": {
+    "windows": 602,
+    "high": 76.41,
+    "low": 69.1,
+    "both": 46.51,
+    "neither": 1.0,
+    "level": 72.76,
+    "mirror": 73.17,
+    "diff": -0.42,
+    "ci": [
+     -2.92,
+     1.99
+    ],
+    "by_year": {
+     "2024": {
+      "windows": 100,
+      "high": 81.0,
+      "low": 67.0,
+      "both": 49.0,
+      "neither": 1.0,
+      "level": 74.0,
+      "mirror": 71.0,
+      "diff": 3.0
+     },
+     "2025": {
+      "windows": 254,
+      "high": 78.74,
+      "low": 61.42,
+      "both": 41.73,
+      "neither": 1.57,
+      "level": 70.08,
+      "mirror": 72.64,
+      "diff": -2.56
+     },
+     "2026": {
+      "windows": 248,
+      "high": 72.18,
+      "low": 77.82,
+      "both": 50.4,
+      "neither": 0.4,
+      "level": 75.0,
+      "mirror": 74.6,
+      "diff": 0.4
+     }
+    }
+   }
+  },
+  "by_hour": {
+   "2": {
+    "0": {
+     "windows": 594,
+     "level": 83.08,
+     "mirror": 82.32,
+     "diff": 0.76
+    },
+    "1": {
+     "windows": 593,
+     "level": 81.79,
+     "mirror": 81.96,
+     "diff": -0.17
+    },
+    "2": {
+     "windows": 593,
+     "level": 80.44,
+     "mirror": 82.04,
+     "diff": -1.6
+    },
+    "3": {
+     "windows": 594,
+     "level": 81.82,
+     "mirror": 83.0,
+     "diff": -1.18
+    },
+    "4": {
+     "windows": 594,
+     "level": 84.18,
+     "mirror": 83.08,
+     "diff": 1.09
+    },
+    "5": {
+     "windows": 596,
+     "level": 84.65,
+     "mirror": 83.05,
+     "diff": 1.59
+    },
+    "6": {
+     "windows": 596,
+     "level": 81.38,
+     "mirror": 83.89,
+     "diff": -2.52
+    },
+    "7": {
+     "windows": 596,
+     "level": 75.08,
+     "mirror": 75.08,
+     "diff": 0.0
+    },
+    "8": {
+     "windows": 596,
+     "level": 68.46,
+     "mirror": 68.46,
+     "diff": 0.0
+    },
+    "9": {
+     "windows": 603,
+     "level": 66.92,
+     "mirror": 68.82,
+     "diff": -1.91
+    },
+    "10": {
+     "windows": 602,
+     "level": 72.76,
+     "mirror": 73.17,
+     "diff": -0.42
+    },
+    "11": {
+     "windows": 602,
+     "level": 78.65,
+     "mirror": 78.32,
+     "diff": 0.33
+    },
+    "12": {
+     "windows": 601,
+     "level": 82.03,
+     "mirror": 82.78,
+     "diff": -0.75
+    },
+    "13": {
+     "windows": 595,
+     "level": 84.37,
+     "mirror": 83.87,
+     "diff": 0.5
+    },
+    "14": {
+     "windows": 593,
+     "level": 84.49,
+     "mirror": 85.75,
+     "diff": -1.26
+    },
+    "15": {
+     "windows": 593,
+     "level": 86.34,
+     "mirror": 85.75,
+     "diff": 0.59
+    },
+    "18": {
+     "windows": 591,
+     "level": 82.66,
+     "mirror": 83.25,
+     "diff": -0.59
+    },
+    "19": {
+     "windows": 591,
+     "level": 79.19,
+     "mirror": 80.8,
+     "diff": -1.61
+    },
+    "20": {
+     "windows": 593,
+     "level": 76.05,
+     "mirror": 78.67,
+     "diff": -2.61
+    },
+    "21": {
+     "windows": 593,
+     "level": 77.82,
+     "mirror": 79.85,
+     "diff": -2.02
+    },
+    "22": {
+     "windows": 592,
+     "level": 81.93,
+     "mirror": 82.69,
+     "diff": -0.76
+    },
+    "23": {
+     "windows": 579,
+     "level": 85.32,
+     "mirror": 84.2,
+     "diff": 1.12
+    }
+   },
+   "3": {
+    "0": {
+     "windows": 593,
+     "level": 78.75,
+     "mirror": 79.76,
+     "diff": -1.01
+    },
+    "1": {
+     "windows": 593,
+     "level": 76.64,
+     "mirror": 77.74,
+     "diff": -1.1
+    },
+    "2": {
+     "windows": 593,
+     "level": 77.57,
+     "mirror": 79.76,
+     "diff": -2.19
+    },
+    "3": {
+     "windows": 594,
+     "level": 78.54,
+     "mirror": 78.79,
+     "diff": -0.25
+    },
+    "4": {
+     "windows": 594,
+     "level": 80.13,
+     "mirror": 79.46,
+     "diff": 0.67
+    },
+    "5": {
+     "windows": 596,
+     "level": 78.52,
+     "mirror": 80.2,
+     "diff": -1.68
+    },
+    "6": {
+     "windows": 596,
+     "level": 72.15,
+     "mirror": 72.4,
+     "diff": -0.25
+    },
+    "7": {
+     "windows": 596,
+     "level": 65.6,
+     "mirror": 65.6,
+     "diff": 0.0
+    },
+    "8": {
+     "windows": 596,
+     "level": 59.82,
+     "mirror": 62.58,
+     "diff": -2.77
+    },
+    "9": {
+     "windows": 602,
+     "level": 62.38,
+     "mirror": 64.95,
+     "diff": -2.57
+    },
+    "10": {
+     "windows": 602,
+     "level": 68.85,
+     "mirror": 69.52,
+     "diff": -0.66
+    },
+    "11": {
+     "windows": 601,
+     "level": 74.96,
+     "mirror": 76.04,
+     "diff": -1.08
+    },
+    "12": {
+     "windows": 594,
+     "level": 78.87,
+     "mirror": 79.55,
+     "diff": -0.67
+    },
+    "13": {
+     "windows": 593,
+     "level": 80.69,
+     "mirror": 82.04,
+     "diff": -1.35
+    },
+    "14": {
+     "windows": 593,
+     "level": 81.62,
+     "mirror": 82.63,
+     "diff": -1.01
+    },
+    "18": {
+     "windows": 591,
+     "level": 75.04,
+     "mirror": 75.72,
+     "diff": -0.68
+    },
+    "19": {
+     "windows": 591,
+     "level": 73.18,
+     "mirror": 76.23,
+     "diff": -3.05
+    },
+    "20": {
+     "windows": 593,
+     "level": 72.43,
+     "mirror": 75.04,
+     "diff": -2.61
+    },
+    "21": {
+     "windows": 592,
+     "level": 75.59,
+     "mirror": 76.69,
+     "diff": -1.1
+    },
+    "22": {
+     "windows": 579,
+     "level": 79.1,
+     "mirror": 80.57,
+     "diff": -1.47
+    },
+    "23": {
+     "windows": 579,
+     "level": 80.48,
+     "mirror": 79.88,
+     "diff": 0.6
+    }
+   },
+   "4": {
+    "0": {
+     "windows": 593,
+     "level": 74.37,
+     "mirror": 75.55,
+     "diff": -1.18
+    },
+    "1": {
+     "windows": 593,
+     "level": 74.2,
+     "mirror": 76.9,
+     "diff": -2.7
+    },
+    "2": {
+     "windows": 593,
+     "level": 74.37,
+     "mirror": 76.14,
+     "diff": -1.77
+    },
+    "3": {
+     "windows": 594,
+     "level": 75.51,
+     "mirror": 76.18,
+     "diff": -0.67
+    },
+    "4": {
+     "windows": 594,
+     "level": 75.08,
+     "mirror": 77.27,
+     "diff": -2.19
+    },
+    "5": {
+     "windows": 596,
+     "level": 70.47,
+     "mirror": 70.39,
+     "diff": 0.08
+    },
+    "6": {
+     "windows": 596,
+     "level": 63.42,
+     "mirror": 63.93,
+     "diff": -0.5
+    },
+    "7": {
+     "windows": 596,
+     "level": 57.13,
+     "mirror": 60.15,
+     "diff": -3.02
+    },
+    "8": {
+     "windows": 595,
+     "level": 55.88,
+     "mirror": 59.16,
+     "diff": -3.28
+    },
+    "9": {
+     "windows": 602,
+     "level": 58.8,
+     "mirror": 60.71,
+     "diff": -1.91
+    },
+    "10": {
+     "windows": 601,
+     "level": 66.22,
+     "mirror": 65.72,
+     "diff": 0.5
+    },
+    "11": {
+     "windows": 594,
+     "level": 72.9,
+     "mirror": 73.32,
+     "diff": -0.42
+    },
+    "12": {
+     "windows": 592,
+     "level": 76.1,
+     "mirror": 77.87,
+     "diff": -1.77
+    },
+    "13": {
+     "windows": 593,
+     "level": 78.75,
+     "mirror": 78.41,
+     "diff": 0.34
+    },
+    "18": {
+     "windows": 591,
+     "level": 69.8,
+     "mirror": 73.69,
+     "diff": -3.89
+    },
+    "19": {
+     "windows": 591,
+     "level": 70.05,
+     "mirror": 72.67,
+     "diff": -2.62
+    },
+    "20": {
+     "windows": 592,
+     "level": 70.44,
+     "mirror": 72.3,
+     "diff": -1.86
+    },
+    "21": {
+     "windows": 579,
+     "level": 73.49,
+     "mirror": 75.04,
+     "diff": -1.55
+    },
+    "22": {
+     "windows": 579,
+     "level": 75.39,
+     "mirror": 76.25,
+     "diff": -0.86
+    },
+    "23": {
+     "windows": 578,
+     "level": 76.73,
+     "mirror": 77.51,
+     "diff": -0.78
+    }
+   }
+  }
+ }
+}
