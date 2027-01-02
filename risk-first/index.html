@@ -40,12 +40,18 @@
 const $=id=>document.getElementById(id);
 function fmt(n,d){return isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:d}):'-'}
 function calc(){
- const a=+$('acct').value,r=+$('risk').value,e=+$('entry').value,s=+$('stop').value,pv=+$('pv').value||1,whole=$('round').value==='1';
- const dist=Math.abs(e-s),budget=a*r/100;
- if(!(dist>0)||!(budget>0)){$('result').textContent='Enter an entry and a stop that differ, and a risk above zero.';return}
- let size=budget/(dist*pv); if(whole) size=Math.floor(size);
- const real=size*dist*pv,val=size*e*pv,side=s<e?'long':'short';
- $('result').innerHTML=`Size: <b>${fmt(size,4)}</b> units (${side}). Risk if stopped: <b>${fmt(real,2)}</b> of ${fmt(budget,2)} budget. Position value: ${fmt(val,2)}`+(val>a?' <span style="color:#f0b429">(bigger than your account: that needs leverage, which raises risk)</span>':'');
+ const num=id=>$(id).value.trim()===''?NaN:+$(id).value,say=t=>{$('result').textContent=t};
+ const a=num('acct'),r=num('risk'),e=num('entry'),s=num('stop'),pv=num('pv'),whole=$('round').value==='1';
+ if(![a,r,e,s,pv].every(isFinite)){say('Fill in every box to see a size.');return}
+ if(!(a>0)||!(r>0)||!(pv>0)){say('Account size, risk and the value of a 1.0 move must all be above zero.');return}
+ const dist=Math.abs(e-s),budget=a*r/100,per=dist*pv,side=s<e?'long':'short';
+ if(!(dist>0)){say('Enter an entry and a stop that differ.');return}
+ // Round down, but don't let 99.99999999 (a computer rounding error) become 99.
+ const step=whole?1:1e8,raw=budget/per*step,near=Math.round(raw);
+ const size=(Math.abs(raw-near)<=1e-9*Math.max(1,raw)?near:Math.floor(raw))/step;
+ if(size===0){say(`Size: 0 units (${side}). `+(whole?`One whole unit would risk ${fmt(per,2)}, more than your ${fmt(budget,2)} budget.`:'Your budget is too small for this stop.'));return}
+ const real=size*per,val=size*e*pv;
+ $('result').innerHTML=`Size: <b>${fmt(size,8)}</b> units (${side}). Risk if stopped: <b>${fmt(real,2)}</b> of ${fmt(budget,2)} budget. Position value: ${fmt(val,2)}`+(val>a?' <span style="color:#f0b429">(bigger than your account: that needs leverage, which raises risk)</span>':'');
 }
 document.querySelectorAll('#calc input,#calc select').forEach(el=>el.addEventListener('input',calc));calc();
 </script>
