@@ -28,6 +28,7 @@
 <li>Open TradingView, then the <b>Pine Editor</b> tab at the bottom of the chart.</li>
 <li>Delete what's there, paste the code below, click <b>Save</b>, then <b>Add to chart</b>.</li>
 <li>Use a 1-hour chart or lower. Change times, colours and time zone in the settings.</li></ol>
+<p class="muted"><b>Known issue (2 January 2027):</b> old dotted lines stay on the chart even after their box is removed. To hide the dotted lines, turn off &quot;Extend each session's high and low until traded through&quot; in the settings. The counts aren't affected. A fix is written and will be released once it has been tested on TradingView.</p>
 <p class="muted">Written for Pine Script v6. We checked it with an independent open-source Pine parser and runtime, and its counts match a separate Python version on Bitcoin and SPY data. On 31 December 2026 we also ran it on TradingView, on a 15-minute Bitcoin chart, and it compiled without errors.</p>
 <p><button class="btn" id="copy" type="button">Copy the code</button> <span class="muted" id="copied"></span></p>
 <pre id="code" tabindex="0" role="region" aria-label="Get the free indicator: code">// This Pine Script source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
